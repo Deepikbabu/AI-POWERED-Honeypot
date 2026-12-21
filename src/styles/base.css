@@ -1,0 +1,28 @@
+/* Shared government-portal styles. Colours: blue #163E7A, dark #0B2550, gold #C8962C. */
+body{margin:0;background:#E9EDF2;font-family:'Noto Sans','Noto Sans Tamil',system-ui,sans-serif;color:#1B2733}
+a{color:#163E7A}a:hover{color:#0B2550}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #C8962C;outline-offset:2px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.panel{background:#fff;border:1px solid #C9D2DE}
+.ph{background:#163E7A;color:#fff;padding:10px 16px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ph a,.ph .lt{color:#fff;font-weight:400;font-size:13px}
+.pb{padding:16px}
+.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.gt th{background:#EEF2F7;color:#1B2733;text-align:left;font-weight:600;padding:10px 12px;border-bottom:2px solid #C9D2DE}
+.gt td{padding:11px 12px;border-bottom:1px solid #E1E6ED;vertical-align:top;line-height:1.45}
+.gt tbody tr:last-child td{border-bottom:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #163E7A;background:#fff;color:#163E7A;font:600 14px 'Noto Sans','Noto Sans Tamil',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn.pri{background:#163E7A;color:#fff}
+.btn.red{background:#B3261E;border-color:#B3261E;color:#fff}
+.btn.ol-red{color:#B3261E;border-color:#B3261E}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13px}
+.tag{display:inline-block;padding:2px 8px;font-size:12px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.lb input,.lb select,.lb textarea{font:400 14px 'Noto Sans','Noto Sans Tamil',sans-serif;border:1px solid #8A9AB0;padding:0 10px;min-height:40px;color:#1B2733;background:#fff;box-sizing:border-box;width:100%}
+.hint{font-size:13px;color:#4A5868;font-weight:400}
+.req{color:#B3261E}
+.nav a{display:block;padding:13px 18px;color:#fff;text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.nav a:hover{background:#0B2550}
+.nav a.on{border-bottom-color:#C8962C;background:#0B2550;font-weight:600}
+.lnk{background:none;border:0;padding:2px 0;font:600 13px 'Noto Sans',sans-serif;color:#163E7A;text-decoration:underline;cursor:pointer}
+.acc{background:none;border:1px solid #5E7598;color:#fff;min-width:32px;min-height:28px;cursor:pointer;font:600 13px 'Noto Sans','Noto Sans Tamil',sans-serif;padding:0 8px}
