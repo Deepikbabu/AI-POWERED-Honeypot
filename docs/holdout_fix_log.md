@@ -200,6 +200,6 @@ stress test I fed every SMS to the loss rule as if a victim had written it. indi
 Lost (2009)", "Raiders of the Lost Ark (1981)", "27,000 soldiers lost their lives", "paid 25,000 soldiers"); after
 fixing titles, years in brackets, "lost their lives/job/way" and head counts: 1 hit, a genuine "A/c debited Rs49,990".
 
-Tests: `test_loss.py` (145), `test_references.py` (91), `test_handles_wallets.py` (69), `test_tamil_amounts.py` (54) and the
+Tests: `test_loss.py` (139), `test_references.py` (91), `test_handles_wallets.py` (69), `test_tamil_amounts.py` (52) and the
 existing suites: 823 pass. Mutation checks: loss rule 9 mutants (the "future/wish ignored" one first survived, then a
 test was added), reference rule 9 mutants (2 first survived, tests added), handles/wallets 2, Tamil 6; all caught.
