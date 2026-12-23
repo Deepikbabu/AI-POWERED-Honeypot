@@ -116,3 +116,58 @@ lower-cased; hosts written `syn-bankkyc [dot] example` or `syn-tradeguru dot exa
 Still open on the hold-out after (c): amounts (group d), 4 references (`KYC/2026/4471`, `SML/8841/26`, `SYN7000445566`,
 `LN/55/2026`), 1 Ethereum-style wallet, and the `@admin` handle look-alike. The references, the wallet and `@admin` are
 not in groups a to d; I will list them for approval rather than fix them without asking.
+
+## (d) Amounts ("45k", "1.2L", "rs45000", Tamil number words)
+
+All hold-out figures below are **not blind (used for fixing)**. The official blind score is still the first run, 55.0%.
+
+First-run misses: 41 of 42 gold amounts after (c) were still missing or only partly read. Forms not read: `45k`, `1.2L`,
+`rs45000`, `Rs.2,500`, `Rs 1,79,300`, `rupees 5000`, `₹` with a multiplier word, lakh/crore with no currency sign, bare
+numbers next to "send/pay/fee", `ரூ`/`ரூபாய்`, and Tamil number words (`ஒன்பது லட்சம்`, `ஐம்பதாயிரம்`).
+
+- **Currency sign or word:** `₹`, `Rs`, `Rs.`, `INR`, `ரூ`, `ரூ.` before the number; `rupees`, `rs`, `inr`, `ரூபாய்`, `ரூ`
+  after it; multiplier words and `k`, `L`, `cr` suffixes.
+- **lakh / lac / crore** without a currency sign are amounts.
+- **`45k`, `1.2L`** need a money word within 40 characters before or 25 after (salary, bonus, balance, fee, prize, send ...).
+  `401k`, followers, steps and km are not amounts.
+- **Grouped numbers:** Indian grouping (`1,79,300`) is always accepted. Western grouping (`50,000`) needs a money word
+  nearby. A number right after `$`, `£` or `€` is never an amount (foreign money).
+- **Bare numbers (4 to 7 digits)** are amounts only next to a send/pay/fee/transfer/deposit word (English, Tanglish or Tamil
+  verb). An OTP next to "send" is still an OTP: secrets are checked first.
+- **Tamil number words** are built from parts in `extraction/tamil_numbers.py` (units, teens, tens, hundreds, thousand, lakh,
+  crore, and the fused forms such as `ஐம்பதாயிரம்`). A word run is an amount only with a thousand/lakh/crore multiplier or a
+  rupee word next to it. A lone `ஆயிரம்` / `லட்சம்` is not an amount, and `நூறு பேர்` ("100 people") is not.
+- Generic file names (`app.apk`, `update.apk`, `setup.apk`) are no longer reported as an app name. This surfaced when (c)
+  started reading links, and one older test was updated to use `rupeefast.apk`.
+- Tests: `tests/test_amounts.py` (97 cases, including 30+ look-alikes). Mutation checks: money-context rule off, 10 fail;
+  Tamil words off, 1 fails; bare-number verb rule off, 2 fail; lone `ஆயிரம்` accepted, 4 fail; `$£€` exclusion off, 4 fail.
+  The `$£€` mutation first survived all tests because the existing cases had no money word nearby. I added 4 cases with a
+  money word next to a foreign-currency figure, and it is now caught.
+
+| Set | Before (c) | After (d) |
+|---|---|---|
+| Tuning set (29) | recall 100%, precision 100% | unchanged, leaks 0 |
+| Hold-out (not blind) | recall 71.7% (86/120), precision 95.6% (86/90) | **recall 95.0% (114/120), precision 98.3% (114/116)**; amount 41/42, url 13/13, domain 2/2, phone 11/11, bank account 6/6, upi 13/13, ifsc 6/6; leaks 0; evidence checks failed 0; near-miss wrongly extracted 1 of 28 |
+| india-spam-sms (20,010) | - | 0 new amount hits, 0 disappeared |
+| ScamShield-IN (8,066) | - | 35 new amount hits (371 on my first, looser version of the rule) |
+
+**False matches on the public SMS sets (reviewed by hand).** The sets have no gold labels, so I counted hits that are new
+compared with the code before (d). Of the 35 new ScamShield-IN hits, about 29 are real amounts (25 lakh/crore prices and 6
+salary or premium `k` amounts). About 7 are wrong, all in encyclopedia-style prose, not SMS: "9,000 verses", "paid 25,000
+soldiers", "27,000 French soldiers lost", "500,000 personnel", "crore passengers" (2 hits), "usage-30p/50K". The first,
+looser version of the rule produced 371 new hits on this set. I tightened it (money word must be near the number, not just
+anywhere in the message; `$£€` excluded; 4+ digits for a bare number; `401k` excluded) before keeping it.
+
+**Known limits**
+- Tanglish number words (`pathu ayiram`, `onbathu latcham`) are not read.
+- The Tamil forms were generated from rules and have **not** been checked by a native speaker.
+- A count with a money word nearby ("paid 25,000 soldiers") can still be read as an amount.
+- Amounts written by the `ai_persona` or officer are not scored. The hold-out gold lists `Rs.2,500` (HOLD-0014, written by
+  the persona) under identifiers, so it shows as a miss. That is a gold/scorer convention gap, not an extraction miss.
+
+**Still open on the hold-out after (d), for your approval, not fixed:**
+- 4 references: `KYC/2026/4471`, `SML/8841/26`, `SYN7000445566`, `LN/55/2026`.
+- The Ethereum-style wallet `0x9fA3...`: it is found, but my validator lower-cases it while the gold says "as written".
+- The look-alike handle `@admin` (1 of 28 near-miss wrongly extracted).
+- The persona-written `Rs.2,500` gold/scorer gap above.
+- Loss detection, 2 of 8 (outside a to d): it needs a loss phrase in English, Tanglish or Tamil.

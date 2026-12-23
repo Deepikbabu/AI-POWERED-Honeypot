@@ -94,14 +94,14 @@ def test_a_link_without_a_usable_host_is_still_reported_but_marked_invalid():
 
 
 def test_spans_of_obfuscated_links_point_at_the_original_characters():
-    text = "ok syn-bankkyc [dot] example/verify and syn-cash-loan[dot]example/app.apk bye"
+    text = "ok syn-bankkyc [dot] example/verify and syn-cash-loan[dot]example/rupeefast.apk bye"
     c = {"conversation_id": "T", "platform": "sms", "synthetic": True, "messages": [{
         "message_id": "T-M001", "index": 1, "ts": "2026-12-20T10:00:00+05:30", "role": "suspect", "text": text,
         "sha256": hashlib.sha256(text.encode()).hexdigest()}]}
     res = run_extraction(c)
     urls = [i for i in res.identifiers if i.type == "url"]
-    assert [i.raw for i in urls] == ["syn-bankkyc [dot] example/verify", "syn-cash-loan[dot]example/app.apk"]
-    assert [i.normalized for i in urls] == ["https://syn-bankkyc.example/verify", "https://syn-cash-loan.example/app.apk"]
+    assert [i.raw for i in urls] == ["syn-bankkyc [dot] example/verify", "syn-cash-loan[dot]example/rupeefast.apk"]
+    assert [i.normalized for i in urls] == ["https://syn-bankkyc.example/verify", "https://syn-cash-loan.example/rupeefast.apk"]
     assert all(text[i.start:i.end] == i.raw for i in urls)
     assert verify_result(c, res) == []
     assert any(i.type == "app_name" for i in res.identifiers)       # the .apk name is still read from the link
@@ -109,3 +109,11 @@ def test_spans_of_obfuscated_links_point_at_the_original_characters():
 
 def test_a_second_link_in_the_same_message_is_not_swallowed():
     assert len(one("a syn-a.example/x1 and syn-b.example/y2", "url")) == 2
+
+
+def test_a_generic_apk_file_name_is_not_an_app_name():
+    for name in ("app", "install", "update", "base", "release"):
+        h = hits(f"get syn-x.example/{name}.apk now")
+        assert [x for x in h if x.type == "app_name"] == [], name
+        assert [x.normalized for x in h if x.type == "url"] == [f"https://syn-x.example/{name}.apk"]
+    assert [x.normalized for x in hits("get syn-x.example/rupeefast.apk") if x.type == "app_name"] == ["rupeefast"]

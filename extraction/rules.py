@@ -15,6 +15,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
+from extraction.tamil_numbers import parse_amounts as parse_tamil_amounts
 from extraction.validators import fold_digits, normalize_url, validate_identifier
 
 # ---- result types ------------------------------------------------------------------
@@ -67,7 +68,7 @@ REMOTE_ACCESS_APPS = {"anydesk": "anydesk", "teamviewer": "teamviewer", "quicksu
                       "rustdesk": "rustdesk", "airdroid": "airdroid", "ultraviewer": "ultraviewer"}
 BARE_DOMAIN_TLDS = "example|com|in|net|org|co|xyz|top|online|site|info|shop|store|app|me|cc"
 
-_CURRENCY_BEFORE = re.compile(r"(?i)(?:₹|\brs\.?|\binr)\s*$")
+_CURRENCY_BEFORE = re.compile(r"(?i)(?:₹|\brs\.?|\binr|ரூ\.?)\s*$")
 _ACCOUNT_WORDS = re.compile(r"(a/c|a\.c\b|\bacc\b|acct|account|bank ac|கணக்கு|खाता)", re.I)
 # words that say "this number is where money moved": an account, not a card, when no card word is near
 _TXN_WORDS = re.compile(r"(?i)\b(?:debited|credited|debit(?:ed)?\s+(?:from|in)|credit(?:ed)?\s+(?:to|in)|withdrawn\s+from|transferred\s+to|deposited\s+(?:in|to))\b")
@@ -111,10 +112,41 @@ _WALLET_STRICT_RE = re.compile(
 _WALLET_CTX_RE = re.compile(
     r"(?i)\b(?:wallet|usdt|trc-?20|erc-?20|btc|bitcoin|ethereum|crypto(?:currency)?\s+address|address)\b[^A-Za-z0-9\n]{0,25}"
     r"([A-Za-z0-9]{26,64})(?![A-Za-z0-9])")
+# a currency sign or word in front of the number: ₹ / Rs / Rs. / INR / ரூ / ரூ.   (also "rs45000", "Rs 45k", "₹2L")
 _AMOUNT_SYMBOL_RE = re.compile(
-    r"(?i)(?:₹|\brs\.?|\binr\b)\s*(\d[\d,]*(?:\.\d+)?)(?:\s*(lakhs?|lacs?|crores?|thousand)\b)?")
+    r"(?i)(?:₹|\brs\.?|\binr\b|ரூ\.?)\s*(\d[\d,]*(?:\.\d+)?)(?:\s*(lakhs?|lacs?|crores?|thousand)\b|(k|l|cr)\b)?")
+# the currency word after the number: "45000 rs", "45,000 rupees", "4500 ரூபாய்"
 _AMOUNT_WORD_RE = re.compile(
-    r"(?i)\b(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|thousand)?\s*(?:rupees|rs\b)")
+    r"(?i)(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|thousand)?\s*(?:rupees?\b|rs\b|inr\b|ரூபாய்|ரூ(?![\u0B80-\u0BFF]))")
+# no currency written, but the unit says it is money in India: "1.2 lakh", "5 crore"
+_AMOUNT_LAKH_RE = re.compile(r"(?i)(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s?(lakhs?|lacs?|crores?)\b")
+# "45k", "1.5k" (thousands); not "10k followers / steps / km"
+_AMOUNT_K_RE = re.compile(
+    r"(?<![\w.,])(\d{1,4}(?:\.\d+)?)\s?[kK]\b(?!\s*(?:views?|followers?|subscribers?|subs\b|steps?|likes?|km|mah|hz|run))")
+# "1.2L", "5L" (lakhs): only in a message that is clearly about money, because "5L" is also five litres
+_AMOUNT_L_RE = re.compile(r"(?<![\w.,])(\d{1,3}(?:\.\d+)?)\s?[lL]\b")
+_MONEY_CONTEXT = re.compile(
+    r"(?i)(?:₹|\brs\b|rupee|\binr\b|\bpay\w*|\bpaid\b|\bsend\b|\bsent\b|\btransfer\w*|\bamount\b|\bfee\b|\bdeposit\w*|"
+    r"\binvest\w*|\bprofit\b|\bloss\b|\blost\b|\brefund\b|\bloan\b|\bsalary\b|\bwithdraw\w*|\bbhej\w*|\bkattu\w*|"
+    r"\baccount\b|\ba/c\b|\bbank\b|\bbalance\b|\bdebit\w*|\bcredit\w*|\beduth\w*|\bwithdrew\b|\btook\b|"
+    r"\bcash\b|\bsal(?:ary)?\b|\bin-?hand\b|\bincome\b|\bearn\w*|\bbonus\b|\bprice\b|\bcost\b|\bprem(?:ium)?\b|"
+    r"\bcharges?\b|\bstipend\b|\bpackage\b|\bctc\b|\bpayment\b|\bwon\b|\bprize\b|\breward\b|\bgift\b|\bcommission\b|"
+    r"ரூ|பணம்|அனுப்ப|கட்ட|செலுத்த)")
+# a number written with thousands separators and no sign: "2,40,000", "45,000", "1,250.50" (not after $ / pound / euro)
+_AMOUNT_GROUPED_RE = re.compile(
+    r"(?<![\w.,$£€])(\d{1,3}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?(?![\w,%]|\.\d)")
+
+
+def _money_near(scan: str, start: int, end: int) -> bool:
+    """A word about money within 40 characters before or 25 after the number. (Anywhere in the message is too loose:
+    a long article mentions 'price' or 'bank' somewhere, and every count in it would become an amount.)"""
+    return bool(_MONEY_CONTEXT.search(scan[max(0, start - 40):end + 25]))
+# a bare 3-7 digit number right next to a word for sending money: "send 12000", "12000 அனுப்புங்க"
+_BARE_BEFORE = re.compile(r"(?i)(?:\bsend|\bsent|\bpay|\bpaid|\btransfer(?:red)?|\bdeposit(?:ed)?|\bfee|\bcharges?|\bamount|\bkattu\w*)\W{0,3}$")
+_BARE_AFTER = re.compile(r"^\s{0,2}(?:அனுப்ப|கட்ட|செலுத்த|போட்ட|bhej|kattu)")
+_BARE_NOT_MONEY_AFTER = re.compile(r"(?i)^\s*(?:%|am\b|pm\b|days?\b|hrs?\b|hours?\b|min\w*\b|people\b|members\b|items\b|pcs\b|kg\b|gb\b|mb\b|km\b|times\b)")
+_BARE_NOT_MONEY_BEFORE = re.compile(r"(?i)(?:\bno\.?|number|\bid|code|otp|pin|ref|order|ticket|case|#)\s*$")
+_BARE_AMOUNT_RE = re.compile(r"(?<![\w.:/,\-$£€])(\d{4,7})(?![\w.:/,\-]\d|\w)")
 _TAMIL_NUM = {"ஒன்று": 1, "இரண்டு": 2, "மூன்று": 3, "நான்கு": 4, "ஐந்து": 5, "ஆறு": 6, "ஏழு": 7,
               "எட்டு": 8, "ஒன்பது": 9, "பத்து": 10}
 _TAMIL_MULT = {"ஆயிரம்": 1_000, "லட்சம்": 100_000, "கோடி": 10_000_000}
@@ -127,6 +159,9 @@ _REF_WORDS = re.compile(r"(?i)\b(?:ticket|ref(?:erence)?|case|note|id|order|txn|
 _REF_CODE_RE = re.compile(r"\b[A-Z]{2,6}-\d{2,6}(?:-\d{2,4})?\b")
 _APP_NAMED_RE = re.compile(r"(?:செயலி|\bapp\s+called|\bapp\s+named|\bapplication\s+called)\s+([A-Z][A-Za-z0-9]{3,24})\b")
 _APK_RE = re.compile(r"(?i)([A-Za-z0-9_\-]{3,40})\.apk\b")
+# file names that say nothing about which app it is ("app.apk", "install.apk"): not reported as an app name
+_GENERIC_APK_NAMES = {"app", "apk", "base", "install", "installer", "update", "download", "release", "setup", "main",
+                      "file", "new", "latest", "client", "application"}
 _REMOTE_APP_RE = re.compile(r"(?i)\b(" + "|".join(REMOTE_ACCESS_APPS) + r")\b")
 _BARE_DOMAIN_RE = re.compile(
     rf"(?i)(?<![\w@./\-])((?:[a-z0-9][a-z0-9\-]*\.)+(?:{BARE_DOMAIN_TLDS}))(?![\w@\-]|\.[a-z0-9])")
@@ -338,7 +373,7 @@ def _amount_value(num: str, mult: str | None) -> int | None:
     except ValueError:
         return None
     m = {"lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000, "crore": 10_000_000,
-         "crores": 10_000_000, "thousand": 1_000}.get((mult or "").lower(), 1)
+         "crores": 10_000_000, "thousand": 1_000, "k": 1_000, "l": 100_000, "cr": 10_000_000}.get((mult or "").lower(), 1)
     return int(round(v * m))
 
 
@@ -376,7 +411,7 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
             hits.append(_make_hit("url", orig(m.start(), m.start() + len(raw2)), message, sha, normalized=norm,
                                   validation=v.validation, note=v.note, synthetic=v.synthetic, extra=extra))
             am = _APK_RE.search(raw2)
-            if am:
+            if am and am.group(1).lower() not in _GENERIC_APK_NAMES:
                 hits.append(_make_hit("app_name", orig(m.start() + am.start(1), m.start() + am.end(1)), message, sha,
                                       normalized=am.group(1).lower(), validation="unchecked",
                                       note="Read from the .apk file name.", extra={"nested_in_url": True}))
@@ -461,13 +496,42 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
 
     # -- amounts ------------------------------------------------------------------------------
     for m in _AMOUNT_SYMBOL_RE.finditer(scan):
-        val = _amount_value(m.group(1), m.group(2))
+        val = _amount_value(m.group(1), m.group(2) or m.group(3))
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
     for m in _AMOUNT_WORD_RE.finditer(scan):
         val = _amount_value(m.group(1), m.group(2))
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_LAKH_RE.finditer(scan):
+        val = _amount_value(m.group(1), m.group(2))
+        if val is not None:
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_K_RE.finditer(scan):
+        if m.group(1) == "401" or not _money_near(scan, m.start(), m.end()):
+            continue                          # "401k" is a US retirement plan; "4K video" is a resolution
+        val = _amount_value(m.group(1), "k")
+        if val is not None:
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_L_RE.finditer(scan):
+        if not _money_near(scan, m.start(), m.end()):
+            continue                          # "5L" is also five litres
+        val = _amount_value(m.group(1), "l")
+        if val is not None:
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_GROUPED_RE.finditer(scan):
+        if not re.search(r",\d{2},", m.group(1)) and not _money_near(scan, m.start(), m.end()):
+            continue                          # "population 2,356,000", "8,840 m": a plain count, not money
+        hits.append(_make_hit("amount", (m.start(1), m.end(1)), message, sha, normalized=str(int(m.group(1).replace(",", ""))),
+                              note="No currency written; read from the thousands separators."))
+    for m in _BARE_AMOUNT_RE.finditer(scan):
+        if (_BARE_BEFORE.search(scan[max(0, m.start() - 14):m.start()]) or _BARE_AFTER.search(scan[m.end():m.end() + 14])) \
+                and not _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 14]) \
+                and not _BARE_NOT_MONEY_BEFORE.search(scan[max(0, m.start() - 12):m.start()]):
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(int(m.group(1))),
+                                  note="No currency written; read from the word for sending money next to it."))
+    for s_, e_, val in parse_tamil_amounts(text):
+        hits.append(_make_hit("amount", (s_, e_), message, sha, normalized=str(val), note="Amount written in Tamil words."))
     for m in _AMOUNT_TAMIL_RE.finditer(text):
         val = _TAMIL_NUM[m.group(1)] * _TAMIL_MULT[m.group(2)]
         hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val),
