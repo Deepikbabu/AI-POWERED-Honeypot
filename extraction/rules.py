@@ -68,7 +68,10 @@ REMOTE_ACCESS_APPS = {"anydesk": "anydesk", "teamviewer": "teamviewer", "quicksu
 BARE_DOMAIN_TLDS = "example|com|in|net|org|co|xyz|top|online|site|info|shop|store|app|me|cc"
 
 _CURRENCY_BEFORE = re.compile(r"(?i)(?:₹|\brs\.?|\binr)\s*$")
-_ACCOUNT_WORDS = re.compile(r"(a/c|acct|account|bank ac|கணக்கு|खाता)", re.I)
+_ACCOUNT_WORDS = re.compile(r"(a/c|a\.c\b|\bacc\b|acct|account|bank ac|கணக்கு|खाता)", re.I)
+# words that say "this number is where money moved": an account, not a card, when no card word is near
+_TXN_WORDS = re.compile(r"(?i)\b(?:debited|credited|debit(?:ed)?\s+(?:from|in)|credit(?:ed)?\s+(?:to|in)|withdrawn\s+from|transferred\s+to|deposited\s+(?:in|to))\b")
+_REF_WORDS_NEAR = re.compile(r"(?i)\b(?:ref(?:erence)?|utr|rrn|txn|transaction|order|id)\b")
 _AADHAAR_WORDS = re.compile(r"(aadhaar|aadhar|ஆதார்|आधार)", re.I)
 
 _UPI_PSP = "|".join(sorted(KNOWN_PSP, key=len, reverse=True))
@@ -120,7 +123,9 @@ _CVV_RE = re.compile(r"(?i)\b(?:cvv2?|cvc2?|cvn)\b[^\d\n]{0,10}?(\d{3,4})\b")
 _PASSWORD_RE = re.compile(r"(?i)\b(?:password|passwd|pwd)\s*(?:is|:|=)\s*(\S{3,})")
 # "password abc123" / "pwd - abc123" without a joining word: only when the value has a digit in it
 _PASSWORD_LOOSE_RE = re.compile(r"(?i)\b(?:password|passwd|pwd)\b[\s:=\-]{1,4}((?=\S*\d)\S{4,})")
-_CARD_WORDS = re.compile(r"(?i)(?:card|debit|credit|\batm\b|கார்டு|கார்ட்|கார்டை)")
+# Only the word "card" itself (or its Tamil spelling) makes a number a card number. "debit"/"credit"/"ATM" alone do
+# not: "debited from a/c ..." is an account.
+_CARD_WORD = re.compile(r"(?i)\bcards?\b|கார்டு|கார்ட்|கார்டை")
 _CARD_RE = re.compile(r"(?<![\w\-])(?:\d[ \-]?){13,19}(?![\w\-])")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ \-]?\d{4}[ \-]?\d{4}(?!\d)")
@@ -166,6 +171,16 @@ def _luhn_ok(digits: str) -> bool:
     return total % 10 == 0
 
 
+def _txn_word_near(scan: str, start: int, end: int) -> bool:
+    """'debited from' / 'credited to' just before a number (or 'debited' just after it). A reference word between
+    the two ('credited ... UPI Ref 4123...') means the number is a transaction reference, not an account."""
+    before = scan[max(0, start - 30):start]
+    hits = list(_TXN_WORDS.finditer(before))
+    if hits and not _REF_WORDS_NEAR.search(before[hits[-1].end():]):
+        return True
+    return bool(_TXN_WORDS.search(scan[end:end + 20]))
+
+
 def scan_secrets(message: dict) -> list[SecretSpan]:
     """Find secret VALUES (OTP, PIN, CVV, password, card, Aadhaar, PAN). Used to redact, never to keep."""
     text = message["text"]
@@ -197,9 +212,12 @@ def scan_secrets(message: dict) -> list[SecretSpan]:
         d = re.sub(r"\D", "", m.group(0))
         # A real card number passes the Luhn check; a mistyped or made-up one does not, so a card word
         # next to 13-19 digits is enough. Over-redacting a number is safe; leaking a card number is not.
-        near_card_word = (_CARD_WORDS.search(scan[max(0, m.start() - 25):m.start()])
-                          or _CARD_WORDS.search(scan[m.end():m.end() + 12]))
-        if 13 <= len(d) <= 19 and (_luhn_ok(d) or near_card_word):
+        near_card_word = (_CARD_WORD.search(scan[max(0, m.start() - 25):m.start()])
+                          or _CARD_WORD.search(scan[m.end():m.end() + 12]))
+        account_context = (_ACCOUNT_WORDS.search(scan[max(0, m.start() - 40):m.start()])
+                           or _txn_word_near(scan, m.start(), m.end())
+                           or _IFSC_RE.search(scan[m.end():m.end() + 40]))
+        if 13 <= len(d) <= 19 and (near_card_word or (_luhn_ok(d) and not account_context)):
             out.append(SecretSpan("card_number", mid, idx, m.start(), m.end()))
     return _merge_overlapping_secrets(out)
 
@@ -402,6 +420,7 @@ def _classify_number_run(scan: str, m: re.Match, message: dict, sha: str, hits: 
     near = bool(_ACCOUNT_WORDS.search(scan[max(0, m.start() - 30):m.start()]))
     wide = bool(_ACCOUNT_WORDS.search(scan[max(0, m.start() - 60):m.start()]))
     ifsc_after = bool(_IFSC_RE.search(scan[m.end():m.end() + 40]))
+    txn = _txn_word_near(scan, m.start(), m.end())
     i = 0
     while i < len(groups):
         found = None
@@ -415,7 +434,7 @@ def _classify_number_run(scan: str, m: re.Match, message: dict, sha: str, hits: 
             if v.validation == "valid" and not (near or ifsc_after):
                 found = ("phone", s, e, v.normalized, v.synthetic)
                 break
-            if (near or ifsc_after or (wide and v.validation != "valid")) and 9 <= len(digits) <= 18:
+            if (near or ifsc_after or ((wide or txn) and v.validation != "valid")) and 9 <= len(digits) <= 18:
                 found = ("bank_account", s, e, digits, digits.startswith("9000") or digits.startswith("90000"))
                 break
         if found:

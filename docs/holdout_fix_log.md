@@ -30,3 +30,24 @@ Tests: `tests/test_secret_guard.py` (114 cases). With the fix removed, 23 of the
 | Tuning set (29) | recall 100%, precision 100%, leaks 0 | recall 100%, precision 100%, leaks 0 |
 | Hold-out (not blind) | recall 55.0%, precision 84.6%, leaks 3 (all false alarms), secrets 12/12 by message | recall 55.0%, precision 84.6%, **leaks 0, secrets 12/12 by type** |
 | 28,076 public SMS | - | **0 new hits, 0 disappeared**; one more password value detected (redacted) in ScamShield-IN |
+
+## (a2) The card rule must not swallow bank account numbers
+
+Found by checking my own (a) fix: it listed `debit`, `credit` and `ATM` as card words on their own, and "debited" contains
+"debit". Before this change, 5 of 9 account messages such as `debited from a/c 9000 1234 5678 90`, `credited to account ...`,
+`debit from acc no ...`, `A/c ... debited` and `pay to a/c 4111 1111 1111 1111 ifsc ...` (a Luhn-valid number) came out as a
+card-number secret and no bank_account.
+
+- Only the word **card** itself (debit card, credit card, ATM card, card no/number, Tamil கார்டு) makes a number a card number.
+- A number that passes the Luhn check with no card word is a secret only if no account context is near (`a/c`, `acc`, `account`,
+  `debited`, `credited`, `debit from`, `credit to`, an IFSC after it).
+- `acc no` / `acc` / `A.C.` now count as account words. `debited`/`credited` near 9-18 digits make a bank account, but only
+  when the number is not a valid phone ("credited to +91 90000 41414" stays a phone), and a reference word in between
+  ("credited ... UPI Ref 4123...") means a transaction reference, not an account.
+- Tests: `tests/test_card_vs_account.py` (23 cases, both sides).
+
+| Set | Result |
+|---|---|
+| Tuning set (29) | unchanged: recall 100%, precision 100%, leaks 0 |
+| Hold-out (not blind) | recall and precision unchanged, leaks 0 |
+| 28,076 public SMS vs the code before this change | 0 new hits, 0 disappeared. **Neither dataset has any bank_account hit, so real SMS cannot test this rule; the unit tests do.** |
