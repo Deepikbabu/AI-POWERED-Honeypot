@@ -28,9 +28,19 @@ SECRET_TYPES = ("otp", "pin", "cvv", "password", "card_number", "aadhaar", "pan"
 Label = Literal["written_by_them", "they_claim", "ai_guess"]
 
 
+class IdentifierPart(BaseModel):
+    """One piece of an identifier that was typed across several messages ('9000 0' then '53183')."""
+    message_id: str
+    index: int
+    start: int
+    end: int
+    text: str                                  # exactly as written in that message
+    sha256: str                                # SHA-256 of that whole message
+
+
 class ExtractedIdentifier(BaseModel):
     type: str
-    raw: str                                   # exactly as written in the message
+    raw: str                                   # exactly as written; for a split value, the parts joined by one space
     normalized: str | None
     label: Literal["written_by_them"] | None   # only for values written in a suspect message
     source_role: str                           # suspect | victim | ai_persona | officer
@@ -46,6 +56,7 @@ class ExtractedIdentifier(BaseModel):
     validation_note: str = ""
     synthetic: bool = False
     partial: bool = False
+    parts: list[IdentifierPart] = []           # only for a value split across messages; message_id/index/start/end = first part
 
 
 class Claim(BaseModel):

@@ -10,7 +10,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from contracts.extraction import ExtractedIdentifier, ExtractionResult, Outcome, SecretSeen
+from contracts.extraction import ExtractedIdentifier, ExtractionResult, IdentifierPart, Outcome, SecretSeen
 from extraction.checks import CheckedAnswer, check_answer, rule_outcome
 from extraction.guard import guard_secrets
 from extraction.llm import LLMClient, LLMDisabledError, LLMError
@@ -49,7 +49,8 @@ def _to_identifier(conv_msgs: dict[int, dict], spans: dict[int, list[tuple[int, 
         type=h.type, raw=h.raw, normalized=h.normalized, label=h.label, source_role=h.source_role, role=role,
         message_id=h.message_id, index=h.index, start=h.start, end=h.end,
         evidence=_evidence(msg, h, spans.get(h.index, [])), sha256=h.sha256, found_by=h.found_by,
-        validation=h.validation, validation_note=h.validation_note, synthetic=h.synthetic, partial=h.partial)
+        validation=h.validation, validation_note=h.validation_note, synthetic=h.synthetic, partial=h.partial,
+        parts=[IdentifierPart(**p) for p in h.extra.get("parts", [])])
 
 
 def run_extraction(conv: dict, llm: LLMClient | None = None, *, now: datetime | None = None) -> ExtractionResult:

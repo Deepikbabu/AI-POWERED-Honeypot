@@ -88,7 +88,17 @@ _UPI_SPACED_RE = re.compile(
     rf"(?<![\w.@\-])([A-Za-z0-9][A-Za-z0-9._\-]{{1,48}})\s?@\s?({_UPI_PSP})(?![\w@\-]|\.[A-Za-z0-9])", re.I)
 _HANDLE_RE = re.compile(r"(?<![\w@./])@([A-Za-z][A-Za-z0-9_.]{2,31})")
 _IFSC_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])")
-_NUMRUN_RE = re.compile(r"(?<![\w+@./\-])\+?[0-9Oo][0-9Oo \-]{7,24}[0-9Oo](?![\w@])")
+_NUMRUN_RE = re.compile(r"(?<![\w+@./\-])\+?[0-9Oo][0-9Oo \-\r\n]{7,24}[0-9Oo](?![\w@])")
+# "+91.90000.55213": dots between groups are accepted only after an explicit +country code (version numbers,
+# decimals and dates must not become phones)
+_NUMRUN_DOT_RE = re.compile(r"(?<![\w+@./\-])\+[0-9]{1,3}(?:\.[0-9Oo]{2,6}){2,4}(?![\w@]|\.[0-9])")
+# "synmegaloto at ybl", "name (at) ybl", "name[at]ybl": only with a known PSP handle, and the name must look like an ID
+# (digit, dot, underscore, hyphen or the synthetic 'syn' start) so "pay at paytm" is not an ID
+_UPI_AT_RE = re.compile(
+    rf"(?<![\w.@\-])([A-Za-z0-9][A-Za-z0-9._\-]{{1,48}})\s*(?:\(at\)|\[at\]|\bat\b)\s*({_UPI_PSP})(?![\w@\-]|\.[A-Za-z0-9])", re.I)
+# an IFSC written in lower case or with a space/hyphen after the bank letters: only right after the word IFSC
+_IFSC_LOOSE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{4})[ \-]?0([A-Za-z0-9]{6})(?![A-Za-z0-9])")
+_IFSC_WORD = re.compile(r"(?i)(?:ifsc|ifs\s*code|bank\s*code)")
 _ACCT_ENDING_RE = re.compile(r"(?i)\b(?:account|a/c)\s+(?:number\s+)?ending\s+(?:in\s+|with\s+)?(\d{4})\b")
 _WALLET_STRICT_RE = re.compile(
     r"(?<![A-Za-z0-9])(?:0x[0-9a-fA-F]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|bc1[a-z0-9]{25,60}|[13][1-9A-HJ-NP-Za-km-z]{25,34})(?![A-Za-z0-9])")
@@ -258,6 +268,39 @@ def _make_hit(kind: str, scan_span: tuple[int, int], message: dict, sha: str, *,
                label="written_by_them" if role == "suspect" else None, extra=extra or {})
 
 
+# digits spoken as words (voice notes): English, Tamil script and Tamil in Latin letters
+_DIGIT_WORDS = {
+    **{w: "0" for w in ("zero", "பூஜ்யம்", "பூஜ்ஜியம்", "சுன்னம்", "poojyam", "pujyam", "sooniyam", "soonyam")},
+    **{w: "1" for w in ("one", "ஒன்று", "ஒண்ணு", "ஒன்னு", "ondru", "onnu", "ondre")},
+    **{w: "2" for w in ("two", "இரண்டு", "ரெண்டு", "rendu", "irandu")},
+    **{w: "3" for w in ("three", "மூன்று", "மூணு", "moonu", "moondru")},
+    **{w: "4" for w in ("four", "நான்கு", "நாலு", "naalu", "nangu")},
+    **{w: "5" for w in ("five", "ஐந்து", "அஞ்சு", "anju", "ainthu")},
+    **{w: "6" for w in ("six", "ஆறு", "aaru")},
+    **{w: "7" for w in ("seven", "ஏழு", "ezhu", "yezhu", "elu")},
+    **{w: "8" for w in ("eight", "எட்டு", "ettu")},
+    **{w: "9" for w in ("nine", "ஒன்பது", "ஒம்பது", "onbadhu", "onbathu", "ombodhu")},
+}
+
+
+def _word_digit_phones(scan: str, text: str, message: dict, sha: str, hits: list) -> None:
+    """A phone number spoken digit by digit: ten digit-words in a row (or twelve starting 'nine one')."""
+    toks = list(re.finditer(r"[^\s,.\-\u2013\u2014;:|/]+", scan))
+    i = 0
+    while i < len(toks):
+        j, digits = i, []
+        while j < len(toks) and toks[j].group(0).lower() in _DIGIT_WORDS:
+            digits.append(_DIGIT_WORDS[toks[j].group(0).lower()])
+            j += 1
+        if len(digits) in (10, 12):
+            v = validate_identifier("phone", "".join(digits))
+            if v.validation == "valid":
+                hits.append(_make_hit("phone", (toks[i].start(), toks[j - 1].end()), message, sha,
+                                      normalized=v.normalized, synthetic=v.synthetic,
+                                      note="Spoken digit by digit (digit words)."))
+        i = max(j, i + 1)
+
+
 def _amount_value(num: str, mult: str | None) -> int | None:
     try:
         v = float(num.replace(",", "").rstrip("."))
@@ -309,8 +352,13 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
 
     # -- UPI IDs ---------------------------------------------------------------------
     seen_upi: set[tuple[int, int]] = set()
-    for rx in (_UPI_PLAIN_RE, _UPI_SPACED_RE):
+    for rx in (_UPI_PLAIN_RE, _UPI_SPACED_RE, _UPI_AT_RE):
         for m in rx.finditer(scan):
+            if rx is _UPI_AT_RE and not (re.search(r"[\d._\-]", m.group(1)) or m.group(1).lower().startswith("syn")):
+                continue
+            if rx is _UPI_PLAIN_RE and m.group(2).lower() not in KNOWN_PSP and not (
+                    len(m.group(1)) >= 5 and (re.search(r"[\d._\-]", m.group(1)) or m.group(1).lower().startswith("syn"))):
+                continue                      # "name@domain", "syn@kyc": a word with @ and no real handle is not a UPI ID
             span = (m.start(), m.end())
             if span in seen_upi:
                 continue
@@ -318,7 +366,7 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
             raw = m.group(0)
             if re.search(r"(?i)\.(?:com|in|net|org|co|example)$", m.group(1)):
                 continue
-            v = validate_identifier("upi", raw)
+            v = validate_identifier("upi", f"{m.group(1)}@{m.group(2)}" if rx is _UPI_AT_RE else raw)
             if v.validation == "valid":
                 hits.append(_make_hit("upi", span, message, sha, normalized=v.normalized, synthetic=v.synthetic))
 
@@ -336,6 +384,15 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
     for m in _IFSC_RE.finditer(scan):
         hits.append(_make_hit("ifsc", (m.start(), m.end()), message, sha, normalized=m.group(0),
                               synthetic=m.group(0).startswith("SYNR")))
+
+    for m in _IFSC_LOOSE_RE.finditer(scan):
+        raw = m.group(0)
+        code = (m.group(1) + "0" + m.group(2)).upper()
+        if raw == code or not _IFSC_WORD.search(scan[max(0, m.start() - 30):m.start()]):
+            continue                                  # the strict upper-case form is handled above
+        if sum(ch.isdigit() for ch in m.group(2)) < 3:
+            continue
+        hits.append(_make_hit("ifsc", (m.start(), m.end()), message, sha, normalized=code, synthetic=code.startswith("SYNR")))
 
     # -- crypto wallets --------------------------------------------------------------------
     for m in _WALLET_STRICT_RE.finditer(text):
@@ -359,6 +416,9 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
     # -- phone numbers and bank accounts (digit runs) -----------------------------------------
     for m in _NUMRUN_RE.finditer(scan):
         _classify_number_run(scan, m, message, sha, hits)
+    for m in _NUMRUN_DOT_RE.finditer(scan):
+        _classify_number_run(scan, m, message, sha, hits)
+    _word_digit_phones(scan, text, message, sha, hits)
 
     # -- amounts ------------------------------------------------------------------------------
     for m in _AMOUNT_SYMBOL_RE.finditer(scan):
@@ -469,6 +529,88 @@ def _contained(h: Hit, k: Hit) -> bool:
 
 # ---- conversation level ---------------------------------------------------------------------
 
+_DIGITISH_TOKEN = re.compile(r"^\+?[0-9Oo.\-]*[0-9][0-9Oo.\-]*$")
+SPLIT_MAX_GAP_SECONDS = 600          # two pieces of one number are typed within a few minutes of each other
+
+
+def _edge_digit_tokens(scan: str, tail: bool) -> tuple[int, int] | None:
+    """Span of the digit-like tokens at the very END (tail) or very START (head) of a message."""
+    toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", scan)]
+    picked = []
+    for t in (reversed(toks) if tail else toks):
+        if not _DIGITISH_TOKEN.match(fold_digits(t[2])):
+            break
+        picked.append(t)
+    if not picked:
+        return None
+    picked.sort()
+    return picked[0][0], picked[-1][1]
+
+
+def _seconds_apart(a: dict, b: dict) -> float | None:
+    from datetime import datetime
+    try:
+        return abs((datetime.fromisoformat(b["ts"]) - datetime.fromisoformat(a["ts"])).total_seconds())
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def _split_number_hits(conv: dict, secrets: list[SecretSpan], known: list[Hit]) -> list[Hit]:
+    """A phone number or bank account typed in two messages in a row by the same writer ('9000 0' / '53183').
+
+    The end of one message and the start of the next are joined and put through the same phone/account rules as a
+    single message (account words before, IFSC after, valid mobile shape). Only a result that really needs BOTH
+    pieces is kept, and it records each piece (message, offsets, SHA-256) as a part."""
+    out: list[Hit] = []
+    msgs = conv["messages"]
+    secret_spans = [(x.index, x.start, x.end) for x in secrets]
+    seen = {(h.type, h.normalized) for h in known}
+    for first, second in zip(msgs, msgs[1:]):
+        if first["role"] != second["role"] or second["index"] != first["index"] + 1:
+            continue
+        gap = _seconds_apart(first, second)
+        if gap is not None and gap > SPLIT_MAX_GAP_SECONDS:
+            continue
+        s1, s2 = fold_digits(first["text"]), fold_digits(second["text"])
+        tail, head = _edge_digit_tokens(s1.rstrip(), True), _edge_digit_tokens(s2.lstrip(), False)
+        if not tail or not head:
+            continue
+        head = (head[0] + (len(s2) - len(s2.lstrip())), head[1] + (len(s2) - len(s2.lstrip())))
+        (a, b), (c, d) = tail, head
+        before, after = s1[max(0, a - 60):a], s2[d:d + 40]
+        virt = before + s1[a:b] + " " + s2[c:d] + after
+        ta = len(before)
+        tb, hc = ta + (b - a), ta + (b - a) + 1
+        hd = hc + (d - c)
+        if any(i == first["index"] and x < b and y > a for i, x, y in secret_spans) or \
+           any(i == second["index"] and x < d and y > c for i, x, y in secret_spans):
+            continue
+        dummy = {"message_id": first["message_id"], "index": first["index"], "text": virt, "role": first["role"]}
+        for m in _NUMRUN_RE.finditer(virt):
+            if not (m.start() < tb and m.end() > hc):
+                continue
+            tmp: list[Hit] = []
+            _classify_number_run(virt, m, dummy, "", tmp)
+            for h in tmp:
+                if not (h.start < tb and h.end > hc) or (h.type, h.normalized) in seen:
+                    continue
+                s_in_first = a + (max(h.start, ta) - ta)
+                e_in_second = c + (min(h.end, hd) - hc)
+                parts = [
+                    {"message_id": first["message_id"], "index": first["index"], "start": s_in_first, "end": b,
+                     "text": first["text"][s_in_first:b], "sha256": message_sha256(first["text"])},
+                    {"message_id": second["message_id"], "index": second["index"], "start": c, "end": e_in_second,
+                     "text": second["text"][c:e_in_second], "sha256": message_sha256(second["text"])}]
+                seen.add((h.type, h.normalized))
+                out.append(Hit(type=h.type, raw=" ".join(p["text"] for p in parts), normalized=h.normalized,
+                               message_id=first["message_id"], index=first["index"], source_role=first["role"],
+                               start=s_in_first, end=b, sha256=message_sha256(first["text"]), validation=h.validation,
+                               validation_note="Written across two messages.", synthetic=h.synthetic,
+                               label="written_by_them" if first["role"] == "suspect" else None,
+                               extra={"parts": parts}))
+    return out
+
+
 def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
     hits: list[Hit] = []
     secrets: list[SecretSpan] = []
@@ -476,6 +618,7 @@ def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
         h, s = extract_message(msg)
         hits.extend(h)
         secrets.extend(s)
+    hits.extend(_split_number_hits(conv, secrets, hits))
     return hits, secrets
 
 

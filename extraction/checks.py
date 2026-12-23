@@ -387,8 +387,19 @@ def verify_result(conv: dict, result) -> list[str]:
     for i in result.identifiers:
         check("identifier", i.index, i.message_id, i.evidence)
         m = msgs.get(i.index)
+        for p in i.parts:                                  # a value split across messages: every part must check out
+            pm = msgs.get(p.index)
+            if pm is None or pm["message_id"] != p.message_id:
+                problems.append(f"identifier part: message {p.index}/{p.message_id} does not exist")
+            elif pm["text"][p.start:p.end] != p.text or p.sha256 != message_sha256(pm["text"]):
+                problems.append(f"identifier part: offsets or SHA-256 wrong in message {p.index}")
+        if i.parts and " ".join(p.text for p in i.parts) != i.raw:
+            problems.append(f"identifier: raw value is not its parts joined, in message {i.index}")
         if m is not None:
-            if m["text"][i.start:i.end] != i.raw:
+            if i.parts:
+                if (i.start, i.end) != (i.parts[0].start, i.parts[0].end):
+                    problems.append(f"identifier: first part does not match offsets in message {i.index}")
+            elif m["text"][i.start:i.end] != i.raw:
                 problems.append(f"identifier: offsets {i.start}-{i.end} in message {i.index} do not give the raw value")
             if i.sha256 != message_sha256(m["text"]):
                 problems.append(f"identifier: wrong SHA-256 for message {i.index}")

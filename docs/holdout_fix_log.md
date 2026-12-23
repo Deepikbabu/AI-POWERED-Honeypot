@@ -51,3 +51,36 @@ card-number secret and no bank_account.
 | Tuning set (29) | unchanged: recall 100%, precision 100%, leaks 0 |
 | Hold-out (not blind) | recall and precision unchanged, leaks 0 |
 | 28,076 public SMS vs the code before this change | 0 new hits, 0 disappeared. **Neither dataset has any bank_account hit, so real SMS cannot test this rule; the unit tests do.** |
+
+## (b) Split numbers and spaced / broken identifiers
+
+Hold-out misses behind this group (all in the first-run report): phone `9000 0` + `53183` and account `9000 0055` + `1234`
+typed in two messages; accounts with a newline between digit groups; a phone as Tamil digit words; `+91.90000.55213`;
+UPI `synmegaloto at ybl`.
+
+- **Split across messages** (`_split_number_hits`): the end of one message and the start of the next are joined when the
+  two are by the same writer, next to each other, within 10 minutes, and the joined text goes through the same phone /
+  account rules as a single message (account words before, IFSC after, valid mobile shape, not after a rupee sign). Only a
+  result that needs BOTH pieces is kept. A piece that overlaps a secret value blocks the join. The result has `parts`
+  (message id, offsets, text, SHA-256 of each piece); `raw` is the pieces joined by one space; the evidence check
+  verifies every part. New contract field `ExtractedIdentifier.parts`; schema re-exported.
+- **Inside one message:** a newline between digit groups; a dotted number only after an explicit `+<country code>` (so
+  `v3.2.1`, `1.50.00`, dates and IP addresses stay out); phones spoken digit by digit (English, Tamil script, Tamil in
+  Latin letters; exactly 10 or 12 digit-words in a row); UPI with "at" written as a word, `(at)` or `[at]` (only with a
+  known PSP handle and an ID-shaped name, so "pay at paytm" is not an ID); IFSC in lower case or with a space/hyphen
+  (only right after the word IFSC).
+- **UPI look-alikes** (`name@domain`, `syn@kyc`, which the first run had extracted): a plain `x@handle` with a handle that is
+  not a known PSP now needs an ID-shaped name (5+ characters with a digit, dot, underscore, hyphen, or the synthetic `syn`
+  start).
+- Tests: `tests/test_split_and_broken.py` (39 cases, including every case that must NOT join). With the joiner removed 2
+  fail; with the digit-word rule removed 3 fail.
+
+| Set | Before (a2) | After (b) |
+|---|---|---|
+| Tuning set (29) | recall 100%, precision 100% | unchanged |
+| Hold-out (not blind) | recall 55.0% (66/120), precision 84.6% (66/78) | **recall 60.8% (73/120), precision 88.0% (73/83)**; phone 11/11, bank_account 6/6, upi 13/13, ifsc 6/6; near-miss look-alikes wrongly extracted 3 -> 1; leaks 0; evidence checks failed 0 |
+| 28,076 public SMS | - | 0 new hits, 0 disappeared |
+
+**Limits.** The public SMS sets are single messages, so they cannot exercise the cross-message join or newline joins; those
+are covered only by the unit tests and the hold-out. An IFSC split across two messages is not handled. Still open on the
+hold-out (groups c and d, plus one handle look-alike `@admin`): links and domains, amounts, references, the wallet.

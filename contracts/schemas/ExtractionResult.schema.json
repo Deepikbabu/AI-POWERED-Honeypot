@@ -140,6 +140,14 @@
           "default": false,
           "title": "Partial",
           "type": "boolean"
+        },
+        "parts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/IdentifierPart"
+          },
+          "title": "Parts",
+          "type": "array"
         }
       },
       "required": [
@@ -189,6 +197,45 @@
         "value"
       ],
       "title": "FraudType",
+      "type": "object"
+    },
+    "IdentifierPart": {
+      "description": "One piece of an identifier that was typed across several messages ('9000 0' then '53183').",
+      "properties": {
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "index",
+        "start",
+        "end",
+        "text",
+        "sha256"
+      ],
+      "title": "IdentifierPart",
       "type": "object"
     },
     "Outcome": {
