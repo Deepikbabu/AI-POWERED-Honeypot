@@ -200,7 +200,7 @@ def _phrases(text: str):
         yield m.start(), m.end(), -_NEAR_BARE          # negative: the amount must come after the phrase
 
 
-def find_loss(conv: dict, hits: list) -> dict | None:
+def find_loss(conv: dict, hits: list, secrets=()) -> dict | None:
     """The largest completed loss a victim states, with the evidence span; None if there is none."""
     best: dict | None = None
     prev_victim: dict | None = None
@@ -210,6 +210,7 @@ def find_loss(conv: dict, hits: list) -> dict | None:
         text = fold_digits(msg["text"])
         own = _amounts_of(hits, msg["message_id"])
         taken = [(h.start, h.end) for h in hits if h.message_id == msg["message_id"] and h.type != "amount"]
+        taken += [(sp.start, sp.end) for sp in secrets if sp.message_id == msg["message_id"]]   # never read a secret as money
         for start, end, near in _phrases(text):
             if cancelled(text, start, end):
                 continue

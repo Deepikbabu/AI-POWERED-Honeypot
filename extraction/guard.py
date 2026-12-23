@@ -43,6 +43,29 @@ def _patterns(secrets: list[SecretSpan], messages: dict[int, dict]) -> list[tupl
         if key not in seen:
             seen.add(key)
             out.append((re.compile(pat), s.index, len(digits), digits))
+        if len(digits) >= 8 and re.fullmatch(r"[\d \-.]+", value.strip()):
+            for g in {digits[-4:], *(g for g in re.split(r"\D+", value) if len(g) == 4)}:
+                gk = (r"(?<!\d)" + g + r"(?!\d)", s.index)
+                if gk not in seen:
+                    seen.add(gk)
+                    out.append((re.compile(gk[0]), s.index, 3, g))   # ndig 3 = only scrubbed in text of the same message
+    return out
+
+
+def _secret_numbers(secrets: list[SecretSpan], messages: dict[int, dict]) -> dict[int, set[str]]:
+    """Per message: the digit strings of its secrets, the 4-digit groups of long ones (an Aadhaar or card number written
+    "1234 5678 9012") and their last four digits. A number equal to any of these is a piece of a secret, not money."""
+    out: dict[int, set[str]] = {}
+    for s in secrets:
+        raw = fold_digits(messages[s.index]["text"][s.start:s.end])
+        digits = re.sub(r"\D", "", raw)
+        if len(digits) < 3:
+            continue
+        bucket = out.setdefault(s.index, set())
+        bucket.add(digits)
+        if len(digits) >= 8:
+            bucket.add(digits[-4:])
+            bucket.update(g for g in re.split(r"\D+", raw) if len(g) == 4)
     return out
 
 
@@ -101,6 +124,25 @@ def guard_secrets(result: ExtractionResult, conv: dict, secrets: list[SecretSpan
         removed += n
         keep.append(i)
     res.identifiers = keep
+
+    # an amount (or the outcome's amount) that is really a secret or a piece of one: drop it
+    numbers = _secret_numbers(secrets, msgs)
+    keep = []
+    for i in res.identifiers:
+        if i.type == "amount" and re.sub(r"\D", "", str(i.normalized)) in numbers.get(i.index, ()):
+            removed += 1
+            continue
+        keep.append(i)
+    res.identifiers = keep
+    o = res.outcome
+    if o.amount_inr is not None:
+        digits = str(o.amount_inr)
+        if any(digits in numbers.get(ix, ()) for ix in (o.index, o.amount_index) if ix is not None):
+            o.amount_inr = None
+            o.amount_evidence = None
+            o.amount_message_id = o.amount_index = None
+            o.conflict = (o.conflict + " " if o.conflict else "") + "The amount was part of a secret value and was removed."
+            removed += 1
 
     for c in res.claims:
         c.evidence, n1 = _scrub(c.evidence, pats, c.index)

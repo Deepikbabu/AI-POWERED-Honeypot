@@ -234,6 +234,16 @@ _CARD_WORD = re.compile(r"(?i)\bcards?\b|கார்டு|கார்ட்|�
 _CARD_RE = re.compile(r"(?<![\w\-])(?:\d[ \-]?){13,19}(?![\w\-])")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ \-]?\d{4}[ \-]?\d{4}(?!\d)")
+# Any PART of an Aadhaar number is as sensitive as the whole: "XXXX XXXX 1234", "Aadhaar ending 1234", "last 4 digits of
+# Aadhaar 1234", "Aadhaar 1234 5678". Only the digits that are shown are marked as the secret.
+_MASK_GROUP = r"[Xx*\u2022#]{4}"
+# two mask groups ("XXXX XXXX 1234") is the Aadhaar layout; one group ("A/c No XXXX2210") is a bank account unless an Aadhaar word is next to it
+_AADHAAR_MASKED_RE = re.compile(r"(?<![\w])(?:" + _MASK_GROUP + r"[ \-]?){2}(\d{4})(?!\d)")
+_AADHAAR_FILLER = r"(?:\W{0,3}(?:no\b\.?|number|num|card|id|ending|ends|end|last\s*(?:4|four)\s*digits?|digits?|is|in|with|of|my|ன்|எண்|கடைசி|இலக்கங்கள்|இலக்கம்|இலக்க|\d{1,2}(?!\d)|:)){0,6}\W{0,3}"
+_AADHAAR_PART_AFTER_RE = re.compile(
+    r"(?i)(?:aadhaar|aadhar|ஆதார்|आधार)" + _AADHAAR_FILLER + r"(?:" + _MASK_GROUP + r"[ \-]?){0,2}(?<!\d)(\d{4}(?:[ \-]?\d{4}){0,2})(?!\d)")
+_AADHAAR_PART_BEFORE_RE = re.compile(
+    r"(?<!\d)(\d{4}(?:[ \-]?\d{4}){0,2})(?!\d)(?=\W{0,3}(?:(?:is|are|was|as)\s+(?:my\s+|the\s+|your\s+)?|(?:my|your)\s+)(?:aadhaar|aadhar|ஆதார்|आधार))", re.I)
 
 # ---- scanning ------------------------------------------------------------------------
 
@@ -318,6 +328,9 @@ def scan_secrets(message: dict) -> list[SecretSpan]:
     for m in _AADHAAR_RE.finditer(scan):
         if _AADHAAR_WORDS.search(scan[max(0, m.start() - 30):m.start()]) or _AADHAAR_WORDS.search(scan[m.end():m.end() + 20]):
             out.append(SecretSpan("aadhaar", mid, idx, m.start(), m.end()))
+    for rx in (_AADHAAR_MASKED_RE, _AADHAAR_PART_AFTER_RE, _AADHAAR_PART_BEFORE_RE):
+        for m in rx.finditer(scan):
+            add("aadhaar", m)
     for m in _CARD_RE.finditer(scan):
         d = re.sub(r"\D", "", m.group(0))
         # A real card number passes the Luhn check; a mistyped or made-up one does not, so a card word
@@ -775,10 +788,10 @@ def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
     return hits, secrets
 
 
-def loss_statement(conv: dict, hits: list[Hit]) -> dict | None:
+def loss_statement(conv: dict, hits: list[Hit], secrets: list[SecretSpan] = ()) -> dict | None:
     """If a victim message states a completed loss AND names an amount, return the evidence.
 
     Rule-based on purpose: the model is not trusted to decide this. The phrase families, the negation / future /
     question rules and the amount lookup live in `extraction/loss.py`.
     """
-    return find_loss(conv, hits)
+    return find_loss(conv, hits, secrets)

@@ -299,7 +299,7 @@ def _bool_or_none(v):
 
 def rule_outcome(conv: dict, hits: list[Hit], secrets: list[SecretSpan]) -> Outcome | None:
     """Outcome from the rule alone (a victim message states a completed loss with an amount)."""
-    loss = loss_statement(conv, hits)
+    loss = loss_statement(conv, hits, secrets)
     if loss is None:
         return None
     msg = next(m for m in conv["messages"] if m["index"] == loss["index"])
