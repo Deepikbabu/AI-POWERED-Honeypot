@@ -203,3 +203,44 @@ fixing titles, years in brackets, "lost their lives/job/way" and head counts: 1 
 Tests: `test_loss.py` (139), `test_references.py` (91), `test_handles_wallets.py` (69), `test_tamil_amounts.py` (52) and the
 existing suites: 823 pass. Mutation checks: loss rule 9 mutants (the "future/wish ignored" one first survived, then a
 test was added), reference rule 9 mutants (2 first survived, tests added), handles/wallets 2, Tamil 6; all caught.
+
+
+## Round 3: fixes after the holdout2 first run (labelled: not blind, used for fixing)
+
+holdout2's first run (blind) was recall 89.0% / precision 100.0%; see `docs/holdout2_first_run.md`. That number stays the
+official one. After opening the chats to diagnose, every change below is a general rule, not the strings seen.
+
+| Item | What was wrong | General rule now |
+|---|---|---|
+| Leak | A victim sent a full Aadhaar number (message `HOLD2-0015-M006`). It was redacted, but the loss rule read its last four digits as the loss amount, and those digits reached `outcome.amount_inr`. | Partial and masked Aadhaar forms are secrets; the loss rule never reads a number inside a secret span; the final guard drops any amount equal to a secret's digit groups or last four. |
+| IFSC | `SYNR0 556677`, `synr0 004512`: a space after the 0 was not accepted. | A space or hyphen is accepted after the bank letters and after the 0, still only next to the word IFSC. |
+| References | `SYNTRK 5521 8830` (spaces in the code) and `TRD#7781` (a `#` inside). | `#` is a code separator; letters followed by 1-3 digit groups (6+ digits, no money word after) are one code. Normalised without spaces or `#`; raw stays as written. The scorer compares references the same way. |
+| `35k` | `total 35k poiduchu`: no listed money word in the message. | Loss words (poiduchu/pochu, gone, cheated, scammed, இழ, போச்சு ...) join the money context for k and L amounts. |
+| Bare numbers | `15000`, `3000`, `12000`, `13000`, `20000` had payment words in the same message, not next to the number. | A bare 4-5 digit number counts when a pay/loss word is in the same message or the one before. Not after `account / call / sms / to / on / at / from / order / by / month names`, not a year (1900-2100), not a number group of a longer number, not a continuation of a number split over two messages. 1000-1899 needs the word within 40 characters. 6-7 digit numbers still need the word next to them. A currency sign alone is no context (see the SMS result below). |
+| Tamil | `மூவாயிரம் ரூபாய்` (3,000): irregular joined forms. | Stems for 1, 3, 4, 5, 13 before ஆயிரம் (ஓராயிரம், மூவாயிரம், நாலாயிரம், ஐயாயிரம், பதின்மூவாயிரம்) and the `...த்து` forms. The check document is regenerated and asks a native speaker about the other numbers. |
+| OTP gap | `i dont share otp. my friend lost 15000`: the OTP rule took a number 20 characters later, in the next sentence. | Skipped only when a sentence end lies between the word and the number AND a money word (lost, paid, Rs, fee ...) sits right before the number. `otp. 482913` is still redacted. |
+| Loss amounts | Two wrong: the victim restated a total in a later sentence or message, or wrote the noun "loss". | A sentence opening with a total word (total, altogether, motham, மொத்தம்) right after a loss sentence gives that loss its amount; the noun `loss` is a phrase (not `no loss`, `profit or loss`, `loss of weight`, `loss to <team>`). |
+
+**Not changed:** `HOLD2-0011` (gold says "unclear") stays a false alarm in the scorer. The victim writes "ok ok i paid Rs
+5,000 yesterday to different upi, check", which is a completed payment, so the rule reports it. Whether that payment was
+to the scammer is a judgement the rules cannot make; the model or the officer decides.
+
+| Set | Before round 3 | After round 3 |
+|---|---|---|
+| Tuning set (29) | recall 100%, precision 100%, loss 11/11 | unchanged |
+| Hold-out 1 (not blind) | recall 100%, precision 100%, loss 8/8 | unchanged |
+| Hold-out 2 (**not blind**) | recall 89.0% (121/136), precision 100.0%; loss detected 9/9, amount right 6/9, 2 false alarms, 1 leak | **recall 100% (136/136), precision 100% (138/138)**; loss 9/9, amount right 9/9, 1 false alarm (the judgement case), 0 leaks, near-miss 0 of 24 |
+| india-spam-sms (20,010) | | 0 disappeared; **397 new amounts, all one template** ("MSEDCL: Bill amount INR May for 1608. Pay at ...", a genuine bill amount) |
+| ScamShield-IN (8,066) | | 0 disappeared; **12 new amounts**: 2 genuine prices (`@2800/-`, `@1599`), 1 SMS short code read as money (`MM 54321`), 9 numbers inside long encyclopedia-style rows the file mixes in (ISO 27001, `3000`, `9500`, `4000 BCE`, `3380`). **10 of the 12 new hits are false matches**; none is an SMS the bank or the scam would send. |
+
+How the false matches shrank: the first version of the bare-number rule produced 1,583 new hits on india-spam-sms and 180
+on ScamShield-IN (order numbers next to a bill's rupee sign, dates, years in history text, `to 56070` short codes). Dropping
+the currency sign as context, limiting to 4-5 digits, and adding the word and year exclusions above took that to 397 (all
+genuine) and 12.
+
+Loss stress test (every SMS treated as a victim message): india-spam-sms 641 hits, unchanged; ScamShield-IN 1 -> 2 (one
+genuine "total loss of Rs 50 lakh"; the sports score "121-116 loss to the Lakers" was fixed with the `loss to` exclusion).
+
+Tests: 994 pass. New: `test_spaced_codes.py` (27), `test_amounts_context.py` (64), `test_loss_totals.py` (30). Mutation
+checks: spaced codes 5, amounts 12, loss 7; all caught (survivors found and fixed with new tests or by removing a clause that
+was redundant).
