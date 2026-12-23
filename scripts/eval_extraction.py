@@ -76,6 +76,8 @@ def _key(t: str, n) -> tuple[str, str]:
     address in mixed case still matches the lower-case value the pipeline reports (the same one normalizer is used)."""
     if t == "crypto_wallet":
         return (t, validate_identifier("crypto_wallet", str(n)).normalized or str(n))
+    if t == "reference":                      # spaces and '#' inside a reference code do not make it a different code
+        return (t, re.sub(r"[ #]", "", str(n)).upper())
     return (t, str(n))
 
 

@@ -119,7 +119,8 @@ _NUMRUN_DOT_RE = re.compile(r"(?<![\w+@./\-])\+[0-9]{1,3}(?:\.[0-9Oo]{2,6}){2,4}
 _UPI_AT_RE = re.compile(
     rf"(?<![\w.@\-])([A-Za-z0-9][A-Za-z0-9._\-]{{1,48}})\s*(?:\(at\)|\[at\]|\bat\b)\s*({_UPI_PSP})(?![\w@\-]|\.[A-Za-z0-9])", re.I)
 # an IFSC written in lower case or with a space/hyphen after the bank letters: only right after the word IFSC
-_IFSC_LOOSE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{4})[ \-]?0([A-Za-z0-9]{6})(?![A-Za-z0-9])")
+# (a space or hyphen may sit after the bank letters and/or after the 0: "SYNR0 556677", "synr 0 004512")
+_IFSC_LOOSE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{4})[ \-]?0[ \-]?([A-Za-z0-9]{6})(?![A-Za-z0-9])")
 _IFSC_WORD = re.compile(r"(?i)(?:ifsc|ifs\s*code|bank\s*code)")
 _ACCT_ENDING_RE = re.compile(r"(?i)\b(?:account|a/c)\s+(?:number\s+)?ending\s+(?:in\s+|with\s+)?(\d{4})\b")
 _WALLET_STRICT_RE = re.compile(
@@ -187,11 +188,17 @@ _REF_FILLER = r"(?:no\b\.?|num(?:ber)?\b|nu\b|id\b|ref(?:erence)?\b|code\b|எ�
 _REF_KEYWORD_RE = re.compile(
     r"(?i)(?<![A-Za-z0-9_])(?:(?P<strong>" + _REF_STRONG + r")|(?P<weak>" + _REF_WEAK + r"))(?![A-Za-z])"
     r"(?P<fill>(?:\s*" + _REF_FILLER + r"){0,3})\s*"
-    r"(?P<code>[A-Za-z0-9]+(?:(?:[/\-_]|(?<=\d)\.(?=\d))[A-Za-z0-9]+)*)")
+    r"(?P<code>[A-Za-z0-9]+(?:(?:[/\-_#]|(?<=\d)\.(?=\d))[A-Za-z0-9]+)*)")
+# a code written as letters, then digits in groups: "SYNTRK 5521 8830". Joined only when the letters stand alone and the
+# digit groups add up to 6 or more digits (so "ref ABC 4500 rupees" is not a reference).
+_REF_SPACED_TAIL = re.compile(r"((?:[ ]\d{3,5}){1,3})(?![\d\w])")
 _REF_DOMAIN_END = re.compile(r"(?i)\.(?:com|in|net|org|co|example|io|app|xyz|top|info|biz|me|link|site|online|shop|store|apk)$")
 # "Rs2000", "Rs5Lac", "5k": an amount stuck to the context word ("request Rs2000", "Claim Rs85,000"), not a reference
 _REF_AMOUNT_SHAPE = re.compile(r"(?i)^(?:rs|inr|rupees?|usd|us)\.?\d|^\d+(?:\.\d+)?(?:k|l|lac|lacs|lakh|lakhs|cr|crore|crores)$")
 _REF_DATE = re.compile(r"^\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}$|^\d{4}[/\-.]\d{1,2}[/\-.]\d{1,2}$")
+
+
+_MONEY_WORD_AFTER = re.compile(r"(?i)\s*(?:rs\b|rupees?|inr\b|ரூ|/-)")
 
 
 def _reference_ok(code: str, strong: bool, filled: bool) -> bool:
@@ -602,10 +609,16 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
             continue                              # "syn-shop2.example": the code is the start of a host name
         if re.match(r",\d{2,3}\b", scan[m.end():m.end() + 4]):
             continue                              # "Rs85,000": the number goes on, so this is an amount
-        if not _reference_ok(code, bool(m.group("strong")), bool(m.group("fill").strip())):
+        end = m.end("code")
+        if re.fullmatch(r"[A-Za-z]{2,8}", code):
+            tail = _REF_SPACED_TAIL.match(scan, end)
+            if tail and sum(ch.isdigit() for ch in tail.group(1)) >= 6 \
+                    and not _MONEY_WORD_AFTER.match(scan[tail.end():tail.end() + 12]):
+                code, end = code + tail.group(1), tail.end()
+        if not _reference_ok(code.replace(" ", ""), bool(m.group("strong")), bool(m.group("fill").strip())):
             continue
-        hits.append(_make_hit("reference", (m.start("code"), m.end("code")), message, sha, normalized=code.upper(),
-                              validation="unchecked"))
+        hits.append(_make_hit("reference", (m.start("code"), end), message, sha,
+                              normalized=re.sub(r"[ #]", "", code).upper(), validation="unchecked"))
     for m in _REF_CODE_RE.finditer(scan):
         around = scan[max(0, m.start() - 40):m.end() + 25]
         if not _REF_WORDS.search(around):
