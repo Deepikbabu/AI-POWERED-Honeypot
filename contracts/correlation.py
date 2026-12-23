@@ -15,7 +15,7 @@ LinkKind = Literal["past", "live", "web"]
 Strength = Literal["strong", "possible", "weak"]
 MatchType = Literal["same_detail", "same_website", "same_payment_on_two_sites", "same_file", "same_scam_pattern"]
 LinkStatus = Literal["suggested", "officer_correct", "officer_not_correct", "sent_for_approval", "approved", "sent_back"]
-RecordType = Literal["conversation", "complaint", "case", "website"]
+RecordType = Literal["conversation", "complaint", "case", "website", "snapshot"]
 
 
 class IndexEntry(BaseModel):
@@ -26,7 +26,7 @@ class IndexEntry(BaseModel):
     ifsc: str | None = None                     # bank accounts only, when the record also gave one
     host: str | None = None                     # domain entries: the full host name as written
     display: str | None = None                  # claims: the value as the suspect wrote it (the match uses `normalized`)
-    source_type: Literal["conversation", "complaint", "case"]
+    source_type: Literal["conversation", "complaint", "case", "snapshot"]
     source_id: str
     platform: str | None = None
     case_id: str | None = None
@@ -45,6 +45,7 @@ class RecordRef(BaseModel):
     platform: str | None = None
     district: str | None = None
     case_id: str | None = None
+    amount_inr: int | None = None               # complaints: the amount reported lost (not complainant data)
     evidence_ids: list[str] = []                # message IDs / complaint ID / lead ID / file name
 
 
@@ -60,6 +61,7 @@ class LinkSuggestion(BaseModel):
     strength: Strength
     match_type: MatchType
     shared_value: str
+    value_kind: str | None = None               # phone, upi, domain ... (for the search and the group sentence)
     record_a: RecordRef
     record_b: RecordRef
     why: str                                    # one plain sentence
@@ -79,13 +81,54 @@ class LinkSuggestion(BaseModel):
     note: str = ""
 
 
-class ReportLink(BaseModel):
-    link: LinkSuggestion
-    evidence: list[EvidenceItem]
+class GroupMember(BaseModel):
+    """One record in a group. The officer can mark a single member "not related" (with a reason)."""
+    record: RecordRef
+    evidence: list[EvidenceItem] = []
+    related: bool = True
+    not_related_reason: str = ""
+    marked_by: str | None = None
+    marked_at: datetime | None = None
+    approved: bool = False                      # True for the members that were in the group when it was approved
+
+
+class LinkGroup(BaseModel):
+    """All records that share one value (e.g. UPI synvijay758@ybl: 1 chat + 4 complaints). The officer decides on the
+    group; the pairwise LinkSuggestion records behind it stay in the store as the audit trail."""
+    group_id: str
+    version: int = 1
+    kinds: list[LinkKind]                       # which runs found it (past / live / web)
+    strength: Strength                          # the weakest pairwise link in the group
+    match_type: MatchType
+    shared_value: str
+    value_kind: str | None = None
+    members: list[GroupMember] = []
+    pair_link_ids: list[str] = []
+    why: str                                    # one plain sentence about the whole group
+    context: list[str] = []
+    note: str = ""
+    status: LinkStatus = "suggested"
+    decided_by: str | None = None
+    decided_at: datetime | None = None
+    reason: str = ""
+    sent_by: str | None = None
+    sent_at: datetime | None = None
+    approved_by: str | None = None
+    approved_at: datetime | None = None
+    approval_remarks: str = ""
+    needs_review: bool = False                  # a record joined the group after the officer decided
+    synthetic: bool = False
+    created_at: datetime
+    updated_at: datetime
+
+
+class ReportGroup(BaseModel):
+    group: LinkGroup
+    evidence: list[EvidenceItem]                # evidence of the approved, related members only
 
 
 class ReportEvidence(BaseModel):
     case_id: str
     generated_at: datetime
-    links: list[ReportLink] = []
-    note: str = "Only links an Inspector approved. A link is a lead, not proof."
+    groups: list[ReportGroup] = []
+    note: str = "Only groups an Inspector approved. A link is a lead, not proof."

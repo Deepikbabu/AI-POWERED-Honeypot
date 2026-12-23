@@ -380,27 +380,6 @@ def test_an_existing_link_keeps_its_status_when_the_run_is_repeated(tmp_path):
     assert len(e.links.history(ln.link_id)) == 2
 
 
-def test_report_bundle_has_only_approved_links_with_hashes(tmp_path):
-    e = make_engine(tmp_path)
-    for cid in ("HCONV-0016", "HCONV-0017"):
-        conv = load_conversation(ROOT / "data" / "synthetic" / "conversations" / f"{cid}.json")
-        conv["case_id"] = "CASE-2026-000142"
-    e.run_past(conversation_id="HCONV-0016")
-    e.run_past(conversation_id="HCONV-0017")
-    links = e.links.all()
-    approved = links[0]
-    e.links.decide(approved.link_id, OFF["investigator"], "correct")
-    e.links.send_for_approval([approved.link_id], OFF["investigator"])
-    e.links.approval(approved.link_id, OFF["supervisor"], "approve", "ok")
-    rid = approved.record_a.record_id if approved.record_a.record_id.startswith("HCONV") else approved.record_b.record_id
-    bundle = e.links.build_report_evidence(rid)
-    assert [r.link.link_id for r in bundle.links] == [approved.link_id]
-    assert all(ev.item for r in bundle.links for ev in r.evidence)
-    assert any(ev.sha256 and re.fullmatch(r"[0-9a-f]{64}", ev.sha256) for ev in bundle.links[0].evidence)
-    assert bundle.links[0].link.status == "approved"
-    assert e.links.build_report_evidence("CASE-NONE").links == []
-
-
 # ---- wording and privacy --------------------------------------------------------------------------------------------------------------------
 def test_wording_never_claims_one_individual(eng):
     for ln in eng.links.all():

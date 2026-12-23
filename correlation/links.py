@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Callable
 
-from contracts.correlation import LinkSuggestion, ReportEvidence, ReportLink
+from contracts.correlation import LinkSuggestion
 from contracts.models import AuditEntry, Officer
 from store.base import Store
 
@@ -131,15 +131,3 @@ class LinkStore:
                          approval_remarks=remarks.strip())
         self._audit(officer.officer_id, f"link.{status}", new, {"remarks_given": bool(remarks.strip())}, flagged)
         return new
-
-    # ---- report bundle -----------------------------------------------------------------------------------------------
-    def build_report_evidence(self, case_id: str) -> ReportEvidence:
-        """Approved links that touch this case (directly, or through one of its conversations), with all evidence items and
-        their SHA-256. Anything not approved is left out."""
-        rows = []
-        for ln in self.all():
-            if ln.status != "approved":
-                continue
-            if case_id in (ln.record_a.case_id, ln.record_b.case_id) or case_id in (ln.record_a.record_id, ln.record_b.record_id):
-                rows.append(ReportLink(link=ln, evidence=list(ln.evidence)))
-        return ReportEvidence(case_id=case_id, generated_at=self.now(), links=rows)

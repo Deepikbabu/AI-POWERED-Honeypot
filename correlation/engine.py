@@ -18,6 +18,7 @@ from contracts.correlation import IndexEntry, LinkSuggestion, RecordRef
 from contracts.extraction import ExtractionResult
 from correlation import index as idx
 from correlation.embedder import Embedder, cosine
+from correlation.groups import GroupStore
 from correlation.links import LinkStore
 from correlation.matching import (add_claim_context, candidate_links, is_common_domain, link_id, match_key,
                                   website_links)
@@ -48,6 +49,7 @@ class CorrelationEngine:
         self.common = {d.lower() for d in common_domains}
         self.now = clock or (lambda: datetime.now(timezone.utc))
         self.links = LinkStore(store, allow_self_approval=allow_self_approval, clock=self.now)
+        self.groups = GroupStore(store, self.links, allow_self_approval=allow_self_approval, clock=self.now)
         cfg = pattern_config if pattern_config is not None else load_correlation_config()
         self.pattern_enabled = bool(cfg.get("enabled"))
         self.pattern_threshold = cfg.get("threshold")
@@ -70,6 +72,9 @@ class CorrelationEngine:
     def index_complaint(self, complaint: dict) -> list[IndexEntry]:
         clean = {k: v for k, v in complaint.items() if k not in SENSITIVE_COMPLAINT_FIELDS}
         return idx.save_entries(self.store, idx.entries_from_complaint(clean))
+
+    def index_snapshot(self, snapshot: dict) -> list[IndexEntry]:
+        return idx.save_entries(self.store, idx.entries_from_snapshot(snapshot))
 
     def index_case_leads(self) -> list[IndexEntry]:
         return idx.save_entries(self.store, idx.entries_from_leads(self.store))
@@ -133,7 +138,9 @@ class CorrelationEngine:
         found = [ln for ln in found if not _same_case(ln)]
         found = add_claim_context(found, everything)
         found += self._pattern_links(kind, only_conversations)
-        return self.links.add_new(found)
+        new = self.links.add_new(found)
+        self.groups.sync()
+        return new
 
     def run_past(self, *, conversation_id: str | None = None, case_id: str | None = None,
                  complaint_id: str | None = None) -> list[LinkSuggestion]:
@@ -181,6 +188,23 @@ class CorrelationEngine:
                     "synthetic": e.synthetic} for e in hits.values()]
         return {"query": query, "ignored_reason": ignored, "records": sorted(records, key=lambda r: (r["record_type"], r["record_id"]))}
 
+    def list_groups(self, kind: str | None = None, q: str | None = None) -> list:
+        """The Links page: one group per shared value. `kind` = past | live | web; `q` = a value or a record ID."""
+        groups = self.groups.all()
+        if kind:
+            groups = [g for g in groups if kind in g.kinds]
+        if q and q.strip():
+            needles = {q.strip().lower()}
+            for t in SEARCH_TYPES:
+                v = validate_identifier(t, q)
+                if v.validation != "invalid" and v.kind and v.normalized:
+                    needles.add((match_key(IndexEntry(entry_id="q", kind=v.kind, normalized=v.normalized,
+                                                      source_type="case", source_id="query")) or "").lower())
+            needles.discard("")
+            groups = [g for g in groups if any(n in g.shared_value.lower() or any(n == m.record.record_id.lower()
+                                                                                    for m in g.members) for n in needles)]
+        return groups
+
     def on_new_message(self, conv_meta: dict, message: dict) -> list[LinkSuggestion]:
         """Live: match just the identifiers of one new message. Only suspect messages count. Returns the NEW suggestions."""
         new = idx.save_entries(self.store, idx.entries_from_message(message, conv_meta))
@@ -193,6 +217,7 @@ class CorrelationEngine:
     def run_web(self) -> list[LinkSuggestion]:
         found = website_links(idx.load_entries(self.store), now=self.now(), common_domains=self.common)
         self.links.add_new(found)
+        self.groups.sync()
         return [ln for ln in self.links.all() if ln.kind == "web"]
 
 

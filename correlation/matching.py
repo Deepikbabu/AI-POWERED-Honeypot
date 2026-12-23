@@ -25,6 +25,7 @@ from extraction.validators import registrable_domain
 KIND_LABEL = {"phone": "phone number", "upi": "UPI ID", "email": "e-mail address", "bank_account": "bank account",
               "crypto_wallet": "crypto wallet", "handle": "account handle", "domain": "website name", "file": "file"}
 RECORD_LABEL = {"conversation": ("chat", "chats"), "complaint": ("complaint", "complaints"), "case": ("other case", "other cases")}
+STRENGTH_RANK = {"weak": 0, "possible": 1, "strong": 2}
 PLATFORM_LABEL = {"telegram": "Telegram", "whatsapp": "WhatsApp", "instagram": "Instagram", "messenger": "Messenger",
                   "x": "X", "ecommerce": "website", "sms": "SMS", "website": "website", "call_transcript": "call"}
 
@@ -69,8 +70,9 @@ def _ref(entries: list[IndexEntry]) -> RecordRef:
         item = x.message_id or x.source_id
         if item not in ev:
             ev.append(item)
+    amount = next((x.amount_inr for x in entries if x.amount_inr), None)
     return RecordRef(record_type=e.source_type, record_id=e.source_id, platform=e.platform, district=e.district,
-                     case_id=e.case_id, evidence_ids=ev)
+                     case_id=e.case_id, amount_inr=amount, evidence_ids=ev)
 
 
 def _evidence(entries: list[IndexEntry]) -> list[EvidenceItem]:
@@ -83,12 +85,9 @@ def _evidence(entries: list[IndexEntry]) -> list[EvidenceItem]:
     return out
 
 
-def _group_sentence(label: str, value: str, group: list[IndexEntry]) -> str:
+def group_sentence(label: str, value: str, refs: list[RecordRef]) -> str:
     """One plain sentence about everybody who shares the value (no victim data: districts and amounts only)."""
-    by_src: dict[tuple[str, str], list[IndexEntry]] = {}
-    for e in group:
-        by_src.setdefault(source_key(e), []).append(e)
-    comps = [v[0] for (t, _), v in by_src.items() if t == "complaint"]
+    comps = [r for r in refs if r.record_type == "complaint"]
     parts = []
     if comps:
         districts = sorted({c.district for c in comps if c.district})
@@ -97,15 +96,24 @@ def _group_sentence(label: str, value: str, group: list[IndexEntry]) -> str:
         lost = f", {format_inr(total)} reported lost" if total else ""
         parts.append(f"{len(comps)} complaint{'s' if len(comps) != 1 else ''}{where}{lost}")
     chats = defaultdict(int)
-    for (t, _), v in by_src.items():
-        if t == "conversation":
-            chats[PLATFORM_LABEL.get(v[0].platform or "", "other")] += 1
+    for r in refs:
+        if r.record_type == "conversation":
+            chats[PLATFORM_LABEL.get(r.platform or "", "other")] += 1
     for plat, n in sorted(chats.items()):
         parts.append(f"{n} {plat} chat{'s' if n != 1 else ''}")
-    cases = sum(1 for (t, _) in by_src if t == "case")
-    if cases:
-        parts.append(f"{cases} other case{'s' if cases != 1 else ''}")
+    for rtype, (one, many) in (("case", ("other case", "other cases")), ("snapshot", ("page snapshot", "page snapshots")),
+                               ("website", ("website address", "website addresses"))):
+        n = sum(1 for r in refs if r.record_type == rtype)
+        if n:
+            parts.append(f"{n} {one if n == 1 else many}")
     return f"The same {label} ({value}) is in " + " and ".join(parts) + "."
+
+
+def _group_sentence(label: str, value: str, group: list[IndexEntry]) -> str:
+    by_src: dict[tuple[str, str], list[IndexEntry]] = {}
+    for e in group:
+        by_src.setdefault(source_key(e), []).append(e)
+    return group_sentence(label, value, [_ref(v) for v in by_src.values()])
 
 
 def candidate_links(new: list[IndexEntry], everything: list[IndexEntry], *, kind: LinkKind, now: datetime,
@@ -147,7 +155,7 @@ def candidate_links(new: list[IndexEntry], everything: list[IndexEntry], *, kind
             label = KIND_LABEL[n.kind]
             why = _group_sentence(label, shared, group)
             links[lid] = LinkSuggestion(
-                link_id=lid, kind=kind, strength=strength, match_type=mt, shared_value=shared,
+                link_id=lid, kind=kind, strength=strength, match_type=mt, shared_value=shared, value_kind=n.kind,
                 record_a=_ref(a_entries), record_b=_ref(b_entries), why=why,
                 evidence=_evidence(a_entries + b_entries), synthetic=all(x.synthetic for x in a_entries + b_entries),
                 created_at=now, note=note)
@@ -172,42 +180,49 @@ def add_claim_context(links: list[LinkSuggestion], everything: list[IndexEntry])
 
 def website_links(entries: list[IndexEntry], *, now: datetime, common_domains: set[str]) -> list[LinkSuggestion]:
     """Records are website HOSTS. Strong: same registrable domain, different host. Possible: two different websites that
-    show the same UPI ID in the same message as their address."""
+    are linked to the same UPI ID or bank account in ANY record (a chat or complaint message, a case lead or a page
+    snapshot): the website name and the payment detail appear in the same record."""
     hosts: dict[str, list[IndexEntry]] = defaultdict(list)
     for e in entries:
         if e.kind == "domain" and not is_common_domain(e, common_domains):
             hosts[e.host or e.normalized].append(e)
-    by_msg_upi: dict[tuple[str, str], set[str]] = defaultdict(set)
+    pay_by_record: dict[tuple[str, str], list[IndexEntry]] = defaultdict(list)
     for e in entries:
-        if e.kind == "upi" and e.message_id:
-            by_msg_upi[(e.source_id, e.message_id)].add(e.normalized)
-    upis_of: dict[str, set[str]] = defaultdict(set)
+        if e.kind in ("upi", "bank_account") and match_key(e):
+            pay_by_record[source_key(e)].append(e)
+    pay_of: dict[str, dict[tuple[str, str], list[IndexEntry]]] = defaultdict(lambda: defaultdict(list))
     for h, es in hosts.items():
-        for e in es:
-            upis_of[h] |= by_msg_upi.get((e.source_id, e.message_id), set())
+        for rec in {source_key(x) for x in es}:
+            for p in pay_by_record.get(rec, []):
+                pay_of[h][(p.kind, match_key(p))].append(p)
     links: dict[str, LinkSuggestion] = {}
     names = sorted(hosts)
     for i, ha in enumerate(names):
         for hb in names[i + 1:]:
             ra, rb = registrable_domain(ha), registrable_domain(hb)
             ea, eb = hosts[ha], hosts[hb]
+            vk = "domain"
             if ra == rb:
                 mt, strength, shared = "same_website", "strong", ra
                 why = f"{ha} and {hb} share the website name {ra}."
                 note = "Different address on the same website name."
             else:
-                common_upi = sorted(upis_of[ha] & upis_of[hb])
-                if not common_upi:
+                common_pay = sorted(set(pay_of[ha]) & set(pay_of[hb]))
+                if not common_pay:
                     continue
-                mt, strength, shared = "same_payment_on_two_sites", "possible", common_upi[0]
-                why = f"{ha} and {hb} show the same UPI ID ({common_upi[0]}) next to their address."
-                note = "Two websites asking for payment to one UPI ID is a possible match, not proof."
+                vk, shared = common_pay[0]
+                mt, strength = "same_payment_on_two_sites", "possible"
+                label = KIND_LABEL[vk]
+                why = f"{ha} and {hb} are both linked to the same {label} ({shared})."
+                note = "Two websites asking for payment to one account is a possible match, not proof."
+                ea = ea + pay_of[ha][(vk, shared)]
+                eb = eb + pay_of[hb][(vk, shared)]
             lid = link_id(mt, shared, ("website", ha), ("website", hb))
             def ref(h, es):
                 return RecordRef(record_type="website", record_id=h,
                                  evidence_ids=sorted({x.message_id or x.source_id for x in es}))
             links[lid] = LinkSuggestion(
-                link_id=lid, kind="web", strength=strength, match_type=mt, shared_value=shared,
+                link_id=lid, kind="web", strength=strength, match_type=mt, shared_value=shared, value_kind=vk,
                 record_a=ref(ha, ea), record_b=ref(hb, eb), why=why, evidence=_evidence(ea + eb),
                 synthetic=all(x.synthetic for x in ea + eb), created_at=now, note=note)
     return list(links.values())

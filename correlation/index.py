@@ -133,6 +133,23 @@ def entries_from_complaint(c: dict) -> list[IndexEntry]:
     return _dedupe(out)
 
 
+def entries_from_snapshot(snap: dict) -> list[IndexEntry]:
+    """A saved page snapshot of a suspect website: {snapshot_id, url, sha256, case_id?, identifiers: [{type, value}],
+    synthetic}. The page address and the payment details found on it are indexed as ONE record, so a website and the
+    UPI ID / bank account shown on it are associated."""
+    sid = snap["snapshot_id"]
+    base = dict(source_type="snapshot", source_id=sid, case_id=snap.get("case_id"), platform="website",
+                message_id=sid, sha256=(snap.get("sha256") or "").lower() or None, synthetic=bool(snap.get("synthetic", True)))
+    out = []
+    items = [{"type": "url", "value": snap["url"]}] + list(snap.get("identifiers", []))
+    for ind in items:
+        kn = _kind_and_norm(ind["type"], ind["value"])
+        if kn:
+            out.append(IndexEntry(entry_id=entry_id(sid, kn[0], kn[1]), kind=kn[0], normalized=kn[1],
+                                  host=kn[1] if kn[0] == "domain" else None, **{**base, "synthetic": base["synthetic"] or kn[2]}))
+    return _dedupe(out)
+
+
 def entries_from_leads(store: Store) -> list[IndexEntry]:
     out = []
     for ld in store.list_latest("leads", "lead_id"):
