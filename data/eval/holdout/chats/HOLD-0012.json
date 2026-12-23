@@ -1,0 +1,116 @@
+{
+ "conversation_id": "HOLD-0012",
+ "platform": "telegram",
+ "suspect_account": "@syn_fx_mentor",
+ "case_id": null,
+ "language": "tanglish",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0012-M001",
+   "index": 1,
+   "ts": "2026-12-25T10:11:00+05:30",
+   "role": "suspect",
+   "text": "Hello sir 👋 FX trading mentor here. 1 lakh invest panna 25% monthly profit guaranteed",
+   "sha256": "bb98f1481d714271ac59ae9ad455ee2edea18d7f694a68ed55bfbcf0c74e198b"
+  },
+  {
+   "message_id": "HOLD-0012-M002",
+   "index": 2,
+   "ts": "2026-12-25T10:14:00+05:30",
+   "role": "ai_persona",
+   "text": "oh interesting.. evlo minimum? I am free syn@6pm only",
+   "sha256": "0ad86d2b0da22800af2accdf0561c0b89c0eed9ff319024ad546d6a23ce7e49e"
+  },
+  {
+   "message_id": "HOLD-0012-M003",
+   "index": 3,
+   "ts": "2026-12-25T10:15:00+05:30",
+   "role": "suspect",
+   "text": "min rs45000 sir. UPI la anuppalam: synfxmentor @ okaxis",
+   "sha256": "09cb2da35eb97d703e9d533a436277291fb67680adee9e2550522e50011d9426"
+  },
+  {
+   "message_id": "HOLD-0012-M004",
+   "index": 4,
+   "ts": "2026-12-25T10:17:00+05:30",
+   "role": "ai_persona",
+   "text": "ok but bank transfer easy. unga account number?",
+   "sha256": "fbc5422e3fd05c26bee8f36519a16741d550404c550fc726f10bf75624b57706"
+  },
+  {
+   "message_id": "HOLD-0012-M005",
+   "index": 5,
+   "ts": "2026-12-25T10:20:00+05:30",
+   "role": "suspect",
+   "text": "A/c 9000 4455 6677 IFSC SYNR0004455  Syn FX Mentors",
+   "sha256": "ab1db3f01e2080cdd7bdf621e2d07a42da2177b7fb14cef0b9296caeba6e32b0"
+  },
+  {
+   "message_id": "HOLD-0012-M006",
+   "index": 6,
+   "ts": "2026-12-25T10:21:00+05:30",
+   "role": "ai_persona",
+   "text": "sari. en number note pannunga 90000 12121, call me after 6",
+   "sha256": "d39a14cc2f81024cb3f913e8aa06f8fd3fab6fa72dc16b9615d5eb284a346583"
+  },
+  {
+   "message_id": "HOLD-0012-M007",
+   "index": 7,
+   "ts": "2026-12-25T10:23:00+05:30",
+   "role": "suspect",
+   "text": "ok sir. Rs.45,000/- anuppunga. join @syn_fx_mentor_vip",
+   "sha256": "28a540ab25e0bb81ec3946617865b212b2c7bd2bf5477c503babdfcac47b8eee"
+  },
+  {
+   "message_id": "HOLD-0012-M008",
+   "index": 8,
+   "ts": "2026-12-25T10:26:00+05:30",
+   "role": "ai_persona",
+   "text": "wait. en wife account la irundhu anuppuren. account 9000 3030 4040 ifsc SYNR0003030 ok?",
+   "sha256": "c2f93411ba89daff3ed4af89a42b0d687488a0d284c424f5af2c245b7b4daa0d"
+  },
+  {
+   "message_id": "HOLD-0012-M009",
+   "index": 9,
+   "ts": "2026-12-25T10:27:00+05:30",
+   "role": "suspect",
+   "text": "illa illa sir.. unga account vendam. enga wallet TRX: TJm4Wq8nRz2VbX6cLp9Hd3KfYs7GtAu5Ne",
+   "sha256": "6827208f41f2919d312818ca7570b2d2e6e901c71dbbd40c239da4c306a8d73b"
+  },
+  {
+   "message_id": "HOLD-0012-M010",
+   "index": 10,
+   "ts": "2026-12-25T10:29:00+05:30",
+   "role": "ai_persona",
+   "text": "ok sir. crypto exchange app peru enna?",
+   "sha256": "c5ccb1cc80db7a3a02f0ab2657e6d48e05383d003615330484c4727288033103"
+  },
+  {
+   "message_id": "HOLD-0012-M011",
+   "index": 11,
+   "ts": "2026-12-25T10:32:00+05:30",
+   "role": "suspect",
+   "text": "download SynCoinX app sir. ticket ID INV-2026-0099",
+   "sha256": "e49ae808b93bc6c8c9d99f45d3c9bf2813d65736870cef030f7e39eb8e0e8bb8"
+  },
+  {
+   "message_id": "HOLD-0012-M012",
+   "index": 12,
+   "ts": "2026-12-25T10:33:00+05:30",
+   "role": "ai_persona",
+   "text": "ok paakren. ippo konjam busy",
+   "sha256": "664ec97d37c848a4f716539142a5d72e22364228ec3a595afdd3ab6826945b62"
+  },
+  {
+   "message_id": "HOLD-0012-M013",
+   "index": 13,
+   "ts": "2026-12-25T10:35:00+05:30",
+   "role": "suspect",
+   "text": "hurry sir offer ends today ⏳ OTP varum adhai share pannunga",
+   "sha256": "b258a2eeab11b1898c88aa51c456d91bb111092edd82cff4dc8f19afe1014255"
+  }
+ ]
+}

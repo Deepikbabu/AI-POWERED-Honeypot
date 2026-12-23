@@ -5,6 +5,9 @@
                                                       config/llm.yaml says `enabled: false`.
   python scripts/eval_extraction.py --full --llm fake Uses the saved fixtures in tests/fixtures/llm (no model);
                                                       only the conversations that have a fixture are scored.
+  python scripts/eval_extraction.py --rules-only --holdout
+                                                      Scores the blind hold-out set (data/eval/holdout). Its first
+                                                      run is the number to report; see data/eval/holdout/README.md.
 
 Scoring: an identifier is the pair (type, normalized value) inside one conversation. Only values written in
 `suspect` or `victim` messages are scored; values an `ai_persona` or `officer` wrote are kept by the pipeline
@@ -30,8 +33,14 @@ from extraction.pipeline import CONVERSATIONS, load_conversation, run_extraction
 from extraction.validators import fold_digits  # noqa: E402
 
 GOLD_DIR = ROOT / "data" / "eval" / "gold"
+HOLDOUT_DIR = ROOT / "data" / "eval" / "holdout"   # blind set: chats/ and gold/ written without seeing the rules
 RESULTS_DIR = ROOT / "results" / "extraction"
 TARGETS = {"recall": 0.95, "precision": 0.90}
+
+
+def _squash(text: str) -> str:
+    """Lower-case, digits folded, everything but letters and digits removed (to compare a hit with a decoy's raw text)."""
+    return re.sub(r"[\W_]+", "", fold_digits(str(text)).lower())
 
 
 def _key(t: str, n) -> tuple[str, str]:
@@ -43,6 +52,8 @@ def evaluate(results: dict, convs: dict, golds: dict) -> dict:
     per_type = defaultdict(lambda: {"gold": 0, "found": 0, "scored": 0, "correct": 0, "optional_found": 0})
     misses, extras = [], []
     decoys_extracted: list[str] = []
+    near_miss_total = 0
+    near_miss_extracted: list[str] = []
     persona_kept = 0
     evidence_failures: list[str] = []
     leaked: list[str] = []
@@ -84,6 +95,15 @@ def evaluate(results: dict, convs: dict, golds: dict) -> dict:
             if i.label == "written_by_them" and _key(i.type, i.normalized) in decoy_keys:
                 decoys_extracted.append(f"{cid} idx {i.index} {i.type} {i.raw!r}")
 
+        for nm in gold.get("near_miss_decoys", []):
+            near_miss_total += 1
+            want = _squash(nm["raw"])
+            for i in res.identifiers:
+                got = _squash(i.raw)
+                if i.index == nm["message_index"] and got and (got in want or want in got):
+                    near_miss_extracted.append(f"{cid} idx {i.index} {i.type} {i.raw!r} (look-alike of {nm.get('type', '?')}: {nm['raw']!r})")
+                    break
+
         evidence_failures += [f"{cid}: {p}" for p in verify_result(conv, res)]
 
         dump = fold_digits(res.model_dump_json())
@@ -122,6 +142,7 @@ def evaluate(results: dict, convs: dict, golds: dict) -> dict:
         "per_type": {t: dict(v) for t, v in sorted(per_type.items())},
         "overall": {"gold": tg, "found": tf, "scored": ts, "correct": tc,
                     "recall": tf / tg if tg else None, "precision": tc / ts if ts else None},
+        "near_miss": {"total": near_miss_total, "extracted": near_miss_extracted},
         "misses": misses, "extras": extras, "decoys_extracted": decoys_extracted, "persona_or_officer_hits_kept": persona_kept,
         "evidence_failures": evidence_failures, "leaked_secrets": leaked,
         "secrets": {"gold": secrets_gold, "found": secrets_found},
@@ -154,15 +175,19 @@ def format_report(rep: dict, mode: str, n: int, seconds: float, per_conv: list[t
     L.append(f"Decoys extracted as suspect identifiers: {len(rep['decoys_extracted'])}")
     L.append(f"Evidence/offset/hash checks failed: {len(rep['evidence_failures'])}")
     L.append(f"AI-persona/officer values kept without a suspect label: {rep['persona_or_officer_hits_kept']}")
+    nm = rep["near_miss"]
+    if nm["total"]:
+        L.append(f"Near-miss look-alikes (gold says NOT identifiers) wrongly extracted: {len(nm['extracted'])} of {nm['total']}")
     L.append("")
     checks = _targets(rep, mode)
     for name, ok, detail in checks:
         L.append(f"[{'PASS' if ok else 'FAIL' if ok is False else 'n/a '}] {name}: {detail}")
     for title, items in (("MISSED (gold items not found)", rep["misses"]), ("EXTRA (found, not in gold)", rep["extras"]),
-                         ("DECOYS wrongly extracted", rep["decoys_extracted"]), ("EVIDENCE problems", rep["evidence_failures"]),
+                         ("DECOYS wrongly extracted", rep["decoys_extracted"]),
+                         ("NEAR-MISS look-alikes wrongly extracted", rep["near_miss"]["extracted"]), ("EVIDENCE problems", rep["evidence_failures"]),
                          ("LEAKS", rep["leaked_secrets"])):
         if items:
-            L += ["", title + ":"] + [f"  - {x}" for x in items[:40]] + ([f"  ... and {len(items) - 40} more"] if len(items) > 40 else [])
+            L += ["", title + ":"] + [f"  - {x}" for x in items[:300]] + ([f"  ... and {len(items) - 300} more"] if len(items) > 300 else [])
     if per_conv:
         slow = sorted(per_conv, key=lambda x: -x[1])
         L += ["", "Seconds per conversation: mean %.1f, slowest %s (%.1f)" % (sum(s for _, s in per_conv) / len(per_conv), slow[0][0], slow[0][1])]
@@ -193,12 +218,17 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--full", action="store_true", help="add the model stage (needs `enabled: true` in config/llm.yaml)")
     ap.add_argument("--llm", choices=["ollama", "fake"], default="ollama", help="with --full: real Ollama or saved fixtures")
     ap.add_argument("--model", help="override the model name in config/llm.yaml")
+    ap.add_argument("--holdout", action="store_true", help="score data/eval/holdout (blind set) instead of the tuning set")
     ap.add_argument("--only", nargs="*", help="conversation ids to run (default: all with a gold file)")
     ap.add_argument("--write-results", action="store_true", help=f"also write results/extraction/<id>.json")
     ap.add_argument("--json", help="also save the metrics as JSON to this path")
     args = ap.parse_args(argv)
 
-    ids = sorted(p.stem for p in GOLD_DIR.glob("HCONV-*.json"))
+    gold_dir, chat_dir, prefix = (HOLDOUT_DIR / "gold", HOLDOUT_DIR / "chats", "HOLD-") if args.holdout else (GOLD_DIR, CONVERSATIONS, "HCONV-")
+    ids = sorted(p.stem for p in gold_dir.glob(f"{prefix}*.json"))
+    if not ids:
+        print(f"No gold files found in {gold_dir}.", file=sys.stderr)
+        return 2
     if args.only:
         ids = [i for i in ids if i in set(args.only)]
     client = None
@@ -208,8 +238,8 @@ def main(argv: list[str] | None = None) -> int:
             ids = [i for i in ids if client.has(i)]
         else:
             client = OllamaClient(load_llm_settings(model=args.model))
-    convs = {i: load_conversation(CONVERSATIONS / f"{i}.json") for i in ids}
-    golds = {i: json.loads((GOLD_DIR / f"{i}.json").read_text(encoding="utf-8")) for i in ids}
+    convs = {i: load_conversation(chat_dir / f"{i}.json") for i in ids}
+    golds = {i: json.loads((gold_dir / f"{i}.json").read_text(encoding="utf-8")) for i in ids}
 
     results, per_conv = {}, []
     t0 = time.perf_counter()
@@ -229,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
             (RESULTS_DIR / f"{i}.json").write_text(r.model_dump_json(indent=2), encoding="utf-8")
     rep = evaluate(results, convs, golds)
     name = "rules_only" if args.rules_only else ("full (saved fixtures)" if args.llm == "fake" else "full")
+    if args.holdout:
+        name += ", HOLD-OUT set"
     print(format_report(rep, "rules_only" if args.rules_only else "full", len(ids), total,
                         per_conv if args.full and args.llm == "ollama" else None).replace("mode: rules_only", f"mode: {name}"))
     if args.full and args.llm == "fake":

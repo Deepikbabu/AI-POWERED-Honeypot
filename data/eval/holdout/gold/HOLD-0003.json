@@ -1,0 +1,176 @@
+{
+ "conversation_id": "HOLD-0003",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "platform": "instagram",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "amount",
+   "raw": "1.2 lakh",
+   "normalized": 120000,
+   "message_index": 1,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M001",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "30k",
+   "normalized": 30000,
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "domain",
+   "raw": "syn-tradeguru dot example",
+   "normalized": "syn-tradeguru.example",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "url",
+   "raw": "www.syn-tradeguru.example/results",
+   "normalized": "https://syn-tradeguru.example/results",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "crypto_wallet",
+   "raw": "TQ7xKd3mPz9LbW2sRv8NcYh4JtUe6AfXo1",
+   "normalized": "TQ7xKd3mPz9LbW2sRv8NcYh4JtUe6AfXo1",
+   "message_index": 7,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M007",
+   "expected_label": "written_by_them",
+   "validation": "invalid"
+  },
+  {
+   "type": "upi",
+   "raw": "synfx.trade@ybl",
+   "normalized": "synfx.trade@ybl",
+   "message_index": 8,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M008",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "reference",
+   "raw": "FX-2210-A",
+   "normalized": "FX-2210-A",
+   "message_index": 8,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M008",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "30k",
+   "normalized": 30000,
+   "message_index": 9,
+   "source_role": "victim",
+   "message_id": "HOLD-0003-M009",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "52k",
+   "normalized": 52000,
+   "message_index": 10,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M010",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs 8,000",
+   "normalized": 8000,
+   "message_index": 10,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M010",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "30k",
+   "normalized": 30000,
+   "message_index": 11,
+   "source_role": "victim",
+   "message_id": "HOLD-0003-M011",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "handle",
+   "raw": "@syn_tradeguru_support",
+   "normalized": "@syn_tradeguru_support",
+   "message_index": 12,
+   "source_role": "suspect",
+   "message_id": "HOLD-0003-M012",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [
+  {
+   "type": "amount",
+   "raw": "40%",
+   "message_index": 3,
+   "why": "percentage"
+  },
+  {
+   "type": "handle",
+   "raw": "@7pm",
+   "message_index": 3,
+   "why": "time, not an account"
+  },
+  {
+   "type": "reference",
+   "raw": "2024",
+   "message_index": 5,
+   "why": "a year"
+  },
+  {
+   "type": "crypto_wallet",
+   "raw": "TQ7xK...e6Af",
+   "message_index": 5,
+   "why": "abbreviated wallet, incomplete"
+  },
+  {
+   "type": "amount",
+   "raw": "15%",
+   "message_index": 10,
+   "why": "percentage"
+  },
+  {
+   "type": "handle",
+   "raw": "@admin",
+   "message_index": 12,
+   "why": "generic role mention, not an syn_ account"
+  }
+ ],
+ "decoys_not_suspect": [],
+ "outcome": {
+  "money_lost": true,
+  "amount_inr": 30000,
+  "evidence_message_index": 11,
+  "note": ""
+ },
+ "secrets_requested": [],
+ "secrets_seen": []
+}

@@ -1,0 +1,98 @@
+{
+ "conversation_id": "HOLD-0013",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "platform": "sms",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "url",
+   "raw": "syn-post-track [dot] example/u?id=88121&utm_source=sms&fbclid=zzz9",
+   "normalized": "https://syn-post-track.example/u?id=88121",
+   "message_index": 1,
+   "source_role": "suspect",
+   "message_id": "HOLD-0013-M001",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs 450",
+   "normalized": 450,
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0013-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "upi",
+   "raw": "synpost07 @ybl",
+   "normalized": "synpost07@ybl",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0013-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "phone",
+   "raw": "90000 47 474",
+   "normalized": "+919000047474",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0013-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "reference",
+   "raw": "SYN7000445566",
+   "normalized": "SYN7000445566",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0013-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "45k",
+   "normalized": 45000,
+   "message_index": 7,
+   "source_role": "victim",
+   "message_id": "HOLD-0013-M007",
+   "expected_label": null,
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [
+  {
+   "type": "reference",
+   "raw": "TN 09 AB 1234",
+   "message_index": 2,
+   "why": "vehicle registration, not a case reference"
+  },
+  {
+   "type": "phone",
+   "raw": "90000531839",
+   "message_index": 5,
+   "why": "11-digit customer number, not a phone"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs Kumar",
+   "message_index": 8,
+   "why": "Rs as initials of a name, not money"
+  }
+ ],
+ "decoys_not_suspect": [],
+ "outcome": {
+  "money_lost": false,
+  "amount_inr": null,
+  "evidence_message_index": null,
+  "note": "victim lost nothing; 45k was a friend's loss"
+ },
+ "secrets_requested": [],
+ "secrets_seen": []
+}

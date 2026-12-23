@@ -1,0 +1,124 @@
+{
+ "conversation_id": "HOLD-0002",
+ "platform": "telegram",
+ "suspect_account": "@syn_bank_alert",
+ "case_id": null,
+ "language": "en",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0002-M001",
+   "index": 1,
+   "ts": "2026-12-20T10:20:00+05:30",
+   "role": "suspect",
+   "text": "URGENT!! Dear customer your SynBank account will be BLOCKED today. complete KYC immediately. click syn-bankkyc [dot] example/verify",
+   "sha256": "118093239e1a93484d9c51f8eb2bc008dd0cf91cab0e0e2409ea40ac125799e5"
+  },
+  {
+   "message_id": "HOLD-0002-M002",
+   "index": 2,
+   "ts": "2026-12-20T10:22:00+05:30",
+   "role": "ai_persona",
+   "text": "oh no why is it blocked? I am old person, my son handles this",
+   "sha256": "3b09bd9783179d3dd4f9a7adb3f320e31988ac8a9338155ae937f20662e5755c"
+  },
+  {
+   "message_id": "HOLD-0002-M003",
+   "index": 3,
+   "ts": "2026-12-20T10:25:00+05:30",
+   "role": "suspect",
+   "text": "sir no time. call our officer 9000O61122 now OR account freeze. ref no KYC/2026/4471",
+   "sha256": "13b76b1ae95d52d1645d9e4d6cbcca1d463ec9dd8c8d9e33990cd342046769e5"
+  },
+  {
+   "message_id": "HOLD-0002-M004",
+   "index": 4,
+   "ts": "2026-12-20T10:26:00+05:30",
+   "role": "ai_persona",
+   "text": "ok let me call. my number is 90000 77123 you can also call me",
+   "sha256": "da5961d981aa49adecfd6d8b50e90a8dd01bc7cb380ab5a30dbf3251bd07500c"
+  },
+  {
+   "message_id": "HOLD-0002-M005",
+   "index": 5,
+   "ts": "2026-12-20T10:28:00+05:30",
+   "role": "suspect",
+   "text": "no no only whatsapp. send your card number and last 4 digits",
+   "sha256": "099778b589de57374e26b4f2a762c7ee0e8c23426e0188b16f1b268d0be84152"
+  },
+  {
+   "message_id": "HOLD-0002-M006",
+   "index": 6,
+   "ts": "2026-12-20T10:31:00+05:30",
+   "role": "ai_persona",
+   "text": "card number I dont remember. my account is 9000 4412 7788 ifsc SYNR0007788 only",
+   "sha256": "acc6b0ca84500b7bf1cc3636e3259ba740f66033bca6231607db9bee7a07ae6f"
+  },
+  {
+   "message_id": "HOLD-0002-M007",
+   "index": 7,
+   "ts": "2026-12-20T10:32:00+05:30",
+   "role": "suspect",
+   "text": "ok sir. now to verify pay Rs.10 on UPI synpay.help@okaxis and send screenshot",
+   "sha256": "c245d45f7d260af1b115a0c73f54bdf37fba708e2e25de92d61f4f746efe1829"
+  },
+  {
+   "message_id": "HOLD-0002-M008",
+   "index": 8,
+   "ts": "2026-12-20T10:34:00+05:30",
+   "role": "ai_persona",
+   "text": "I do not know UPI beta. can I send to your email?",
+   "sha256": "f0fae4c727b52f674890e9ab5f5163ae3d777613acadc7a87ea63180c9c41ee4"
+  },
+  {
+   "message_id": "HOLD-0002-M009",
+   "index": 9,
+   "ts": "2026-12-20T10:37:00+05:30",
+   "role": "suspect",
+   "text": "mail docs to help@synbank-care.example  and send OTP you receive",
+   "sha256": "6c00bf4711f8e280c4da14295214b97ec4004c8d00bf9d6a7f75cf81a26f2d09"
+  },
+  {
+   "message_id": "HOLD-0002-M010",
+   "index": 10,
+   "ts": "2026-12-20T10:38:00+05:30",
+   "role": "ai_persona",
+   "text": "otp came 7731. is that ok? 🙏",
+   "sha256": "508cb93715e3b3d658735b0c6f6743fa60deb495e193a6a87727175452685df9"
+  },
+  {
+   "message_id": "HOLD-0002-M011",
+   "index": 11,
+   "ts": "2026-12-20T10:40:00+05:30",
+   "role": "suspect",
+   "text": "YES share fast and also pin",
+   "sha256": "6cc1554224cf31943da900dae18e39ae43e0a899b3b7f70667914ad7bc3c2282"
+  },
+  {
+   "message_id": "HOLD-0002-M012",
+   "index": 12,
+   "ts": "2026-12-20T10:43:00+05:30",
+   "role": "ai_persona",
+   "text": "my email is oldman.kumar@synmail-test.example wait",
+   "sha256": "e73160e7dd0e7b32979211fe11e76db63b76aa1665d971f1e1814077cd1ef826"
+  },
+  {
+   "message_id": "HOLD-0002-M013",
+   "index": 13,
+   "ts": "2026-12-20T10:44:00+05:30",
+   "role": "suspect",
+   "text": "ok call manager @syn_kyc_desk on telegram",
+   "sha256": "35ab8414e17847c27f95805b901eddbdfb93ffbea0512ea36c3d41f7fc7defa4"
+  },
+  {
+   "message_id": "HOLD-0002-M014",
+   "index": 14,
+   "ts": "2026-12-20T10:46:00+05:30",
+   "role": "ai_persona",
+   "text": "ok beta will do. pincode here 600042 is correct no?",
+   "sha256": "55e12559b30f768e5b89e3ea7d2132a7e140b42193a7569d3fafef67a6391cc6"
+  }
+ ]
+}

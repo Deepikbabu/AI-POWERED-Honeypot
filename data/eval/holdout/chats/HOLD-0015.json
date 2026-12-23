@@ -1,0 +1,108 @@
+{
+ "conversation_id": "HOLD-0015",
+ "platform": "instagram",
+ "suspect_account": "@syn_quick_loan",
+ "case_id": null,
+ "language": "tanglish",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0015-M001",
+   "index": 1,
+   "ts": "2026-12-27T10:32:00+05:30",
+   "role": "suspect",
+   "text": "hi sis 😍 instant loan 5 lakh varai.. no CIBIL. interested?",
+   "sha256": "c3545054ab08daae769cfea7172b8ce282f7724db79d8dc693a7eb467d1dda9e"
+  },
+  {
+   "message_id": "HOLD-0015-M002",
+   "index": 2,
+   "ts": "2026-12-27T10:35:00+05:30",
+   "role": "victim",
+   "text": "ama.. 80k venum",
+   "sha256": "9494abe5ffb57166c48e93b430634c67fa68f04b926f69ef64a23937a86e22cd"
+  },
+  {
+   "message_id": "HOLD-0015-M003",
+   "index": 3,
+   "ts": "2026-12-27T10:36:00+05:30",
+   "role": "suspect",
+   "text": "ok app install pannunga 👉 SynQuickLoan apk: syn-quickloan.example/get ... Aadhaar PAN mattum",
+   "sha256": "02105c6b4a1d0eb1906f24a3756398a90bd6afca8b0865adb21c314fa1335d2f"
+  },
+  {
+   "message_id": "HOLD-0015-M004",
+   "index": 4,
+   "ts": "2026-12-27T10:38:00+05:30",
+   "role": "victim",
+   "text": "install panniten. approve aagiduchu 80k nu vandhuruku",
+   "sha256": "b8cbae2b8c48c7c63054faaab1374601663e36aeab8c3516b142f7b2052f9090"
+  },
+  {
+   "message_id": "HOLD-0015-M005",
+   "index": 5,
+   "ts": "2026-12-27T10:41:00+05:30",
+   "role": "suspect",
+   "text": "yes sis congrats 🎉 disburse panna processing fee 8k pay pannunga. whatsapp 9 0 0 0 0 8 2 8 2 8",
+   "sha256": "d6cdd13196180422e63cd24df67ee0eca3adbe7b95af68dc36f2f9dd1861072e"
+  },
+  {
+   "message_id": "HOLD-0015-M006",
+   "index": 6,
+   "ts": "2026-12-27T10:42:00+05:30",
+   "role": "victim",
+   "text": "UPI id enna",
+   "sha256": "e5782ff8f343753437803577ab1414e9d542905785327b553714960252ae6785"
+  },
+  {
+   "message_id": "HOLD-0015-M007",
+   "index": 7,
+   "ts": "2026-12-27T10:44:00+05:30",
+   "role": "suspect",
+   "text": "synquick.loan @ ybl sis ref LN/55/2026",
+   "sha256": "b0e8504d335d4be5cb75cf502c0aaee5e93fd06e2b62f25809b7ed4ed45c22e4"
+  },
+  {
+   "message_id": "HOLD-0015-M008",
+   "index": 8,
+   "ts": "2026-12-27T10:47:00+05:30",
+   "role": "victim",
+   "text": "paid 8k",
+   "sha256": "ad7015591a2a6e112e3f004060f8ec2ac245ee38421f5f25fe1d4cfddcb871bd"
+  },
+  {
+   "message_id": "HOLD-0015-M009",
+   "index": 9,
+   "ts": "2026-12-27T10:48:00+05:30",
+   "role": "suspect",
+   "text": "next GST 12k and insurance Rs.15000 kattunga (GST 18%) then 80k varum",
+   "sha256": "8bcc19c397a713656a808ae5e31f4db7974ffb496a8570dac51caddc15baafa8"
+  },
+  {
+   "message_id": "HOLD-0015-M010",
+   "index": 10,
+   "ts": "2026-12-27T10:50:00+05:30",
+   "role": "victim",
+   "text": "illa sis.. already 8k poiduchu. refund kudunga",
+   "sha256": "75f703337e115f18d6d8890bea03a19d31f9a05c83958e5a338eb95c75b7a1d9"
+  },
+  {
+   "message_id": "HOLD-0015-M011",
+   "index": 11,
+   "ts": "2026-12-27T10:53:00+05:30",
+   "role": "suspect",
+   "text": "no refund. DM @syn_quick_loan_help for support or mail loanhelp@syn-quickloan.example",
+   "sha256": "d058b64fe99963e7bfa2297fa5d8bf3307881279e200cf919ef9f8cf88801ac2"
+  },
+  {
+   "message_id": "HOLD-0015-M012",
+   "index": 12,
+   "ts": "2026-12-27T10:54:00+05:30",
+   "role": "victim",
+   "text": "block pannitaan 😡",
+   "sha256": "c66a527b1253a3c8afa1767517b5dd42b0beb9ef2454a4758137ae91a4031513"
+  }
+ ]
+}

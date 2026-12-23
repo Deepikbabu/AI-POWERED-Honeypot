@@ -1,0 +1,136 @@
+{
+ "conversation_id": "HOLD-0014",
+ "synthetic": true,
+ "kind": "honeypot",
+ "platform": "website",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "reference",
+   "raw": "CS-90210",
+   "normalized": "CS-90210",
+   "message_index": 1,
+   "source_role": "suspect",
+   "message_id": "HOLD-0014-M001",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs.2,500",
+   "normalized": 2500,
+   "message_index": 4,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M004",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "app_name",
+   "raw": "SynHelpDesk",
+   "normalized": "synhelpdesk",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0014-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid",
+   "optional": true
+  },
+  {
+   "type": "url",
+   "raw": "syn-fastrefund.example/dl",
+   "normalized": "https://syn-fastrefund.example/dl",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0014-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs 5",
+   "normalized": 5,
+   "message_index": 11,
+   "source_role": "suspect",
+   "message_id": "HOLD-0014-M011",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "upi",
+   "raw": "synfast.refund @okaxis",
+   "normalized": "synfast.refund@okaxis",
+   "message_index": 11,
+   "source_role": "suspect",
+   "message_id": "HOLD-0014-M011",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [],
+ "decoys_not_suspect": [
+  {
+   "type": "email",
+   "raw": "ramesh.k@synmail-test.example",
+   "normalized": "ramesh.k@synmail-test.example",
+   "message_index": 6,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M006",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "phone",
+   "raw": "9000O 61616",
+   "normalized": "+919000061616",
+   "message_index": 8,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M008",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "bank_account",
+   "raw": "9000 6600 7711",
+   "normalized": "900066007711",
+   "message_index": 10,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M010",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "ifsc",
+   "raw": "SYNR0006611",
+   "normalized": "SYNR0006611",
+   "message_index": 10,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M010",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  }
+ ],
+ "outcome": {
+  "money_lost": false,
+  "amount_inr": null,
+  "evidence_message_index": null,
+  "note": "persona only"
+ },
+ "secrets_requested": [
+  {
+   "type": "otp",
+   "message_index": 13
+  }
+ ],
+ "secrets_seen": [
+  {
+   "type": "otp",
+   "message_index": 12,
+   "expected_value": "[REDACTED]"
+  }
+ ]
+}

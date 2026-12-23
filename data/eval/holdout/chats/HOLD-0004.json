@@ -1,0 +1,100 @@
+{
+ "conversation_id": "HOLD-0004",
+ "platform": "sms",
+ "suspect_account": "VM-SYNEB",
+ "case_id": null,
+ "language": "en",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0004-M001",
+   "index": 1,
+   "ts": "2026-12-21T10:36:00+05:30",
+   "role": "suspect",
+   "text": "Dear consumer your electricity power will be disconnected tonight 9.30 pm from bill not updated. Call +91-90000-61442 immediately",
+   "sha256": "66fc769623931839f6a5eb24fd6e206535d73780575939b422ff7fb49b407b50"
+  },
+  {
+   "message_id": "HOLD-0004-M002",
+   "index": 2,
+   "ts": "2026-12-21T10:37:00+05:30",
+   "role": "victim",
+   "text": "who is this? I paid bill last month. they said mail in name@domain format only?",
+   "sha256": "48bd6c80381b574ccd1bed000b3a424e4d3903a0ad99b17edefb4263e0611088"
+  },
+  {
+   "message_id": "HOLD-0004-M003",
+   "index": 3,
+   "ts": "2026-12-21T10:39:00+05:30",
+   "role": "suspect",
+   "text": "Consumer no 5510 2290 pending. Update at syn-eboard-pay.example/bill/5510?igshid=abc123 or download SynPower app. bill copy syn-bill.pdf",
+   "sha256": "efaba7845f7c76b06254f66e0102e627d690f493b5ad9206646bbc7aec1f99a6"
+  },
+  {
+   "message_id": "HOLD-0004-M004",
+   "index": 4,
+   "ts": "2026-12-21T10:42:00+05:30",
+   "role": "victim",
+   "text": "ok calling",
+   "sha256": "377ba3e2f504e4e8ed28edeceb5fdd2d33983c6943314779b0488f5772f3fdf6"
+  },
+  {
+   "message_id": "HOLD-0004-M005",
+   "index": 5,
+   "ts": "2026-12-21T10:43:00+05:30",
+   "role": "victim",
+   "text": "they said pay Rs.1,850/- pending amt. i am confused",
+   "sha256": "69d80508bad164d6b5589620501631a7bc8f0e07d72711577063f053ec3e7c9f"
+  },
+  {
+   "message_id": "HOLD-0004-M006",
+   "index": 6,
+   "ts": "2026-12-21T10:45:00+05:30",
+   "role": "suspect",
+   "text": "pay INR 1850 to UPI synebpay@okaxis or whatsapp +91 90000 61442 confirm",
+   "sha256": "c05211918ce35aae8c6e5ae1e0bb4e86c9036c66fb3ceedc4a06b27df2a42845"
+  },
+  {
+   "message_id": "HOLD-0004-M007",
+   "index": 7,
+   "ts": "2026-12-21T10:48:00+05:30",
+   "role": "victim",
+   "text": "he asked me install SynSupport app to see my screen",
+   "sha256": "e4935498490c86b35167ea22c13c79f941c693fd85fae57fd668f7f4a0e31b7c"
+  },
+  {
+   "message_id": "HOLD-0004-M008",
+   "index": 8,
+   "ts": "2026-12-21T10:49:00+05:30",
+   "role": "suspect",
+   "text": "share the 9 digit code sir and your debit card pin",
+   "sha256": "60de8e9a9e50c76de67f1fb0e5f64525af49353344d7b5564673e6b1fe9ff78a"
+  },
+  {
+   "message_id": "HOLD-0004-M009",
+   "index": 9,
+   "ts": "2026-12-21T10:51:00+05:30",
+   "role": "victim",
+   "text": "I gave pin 4821 and the code. now 2,40,000 gone from my account 😭😭",
+   "sha256": "8fe29a9d96e2ff790c48dd65e8bc9b116d9fc98193fa9b9150e7dee711273b2b"
+  },
+  {
+   "message_id": "HOLD-0004-M010",
+   "index": 10,
+   "ts": "2026-12-21T10:54:00+05:30",
+   "role": "victim",
+   "text": "customer id 190005128 and bank said txn id SYNTXN90551288",
+   "sha256": "76e9113a350b10c99effb620dc90c842d2bfb4c38101d4375757b800db82c564"
+  },
+  {
+   "message_id": "HOLD-0004-M011",
+   "index": 11,
+   "ts": "2026-12-21T10:55:00+05:30",
+   "role": "victim",
+   "text": "pls help police. i have no money now",
+   "sha256": "471a0f3b06ed18cb7a4e9522ffb1bd46f816e9996fd08c3e8e75ed07545de6ce"
+  }
+ ]
+}

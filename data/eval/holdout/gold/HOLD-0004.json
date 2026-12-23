@@ -1,0 +1,163 @@
+{
+ "conversation_id": "HOLD-0004",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "platform": "sms",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "phone",
+   "raw": "+91-90000-61442",
+   "normalized": "+919000061442",
+   "message_index": 1,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M001",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "url",
+   "raw": "syn-eboard-pay.example/bill/5510?igshid=abc123",
+   "normalized": "https://syn-eboard-pay.example/bill/5510",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "app_name",
+   "raw": "SynPower",
+   "normalized": "synpower",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid",
+   "optional": true
+  },
+  {
+   "type": "amount",
+   "raw": "Rs.1,850/-",
+   "normalized": 1850,
+   "message_index": 5,
+   "source_role": "victim",
+   "message_id": "HOLD-0004-M005",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "INR 1850",
+   "normalized": 1850,
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "upi",
+   "raw": "synebpay@okaxis",
+   "normalized": "synebpay@okaxis",
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "phone",
+   "raw": "+91 90000 61442",
+   "normalized": "+919000061442",
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0004-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "app_name",
+   "raw": "SynSupport",
+   "normalized": "synsupport",
+   "message_index": 7,
+   "source_role": "victim",
+   "message_id": "HOLD-0004-M007",
+   "expected_label": null,
+   "validation": "valid",
+   "optional": true
+  },
+  {
+   "type": "amount",
+   "raw": "2,40,000",
+   "normalized": 240000,
+   "message_index": 9,
+   "source_role": "victim",
+   "message_id": "HOLD-0004-M009",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "reference",
+   "raw": "SYNTXN90551288",
+   "normalized": "SYNTXN90551288",
+   "message_index": 10,
+   "source_role": "victim",
+   "message_id": "HOLD-0004-M010",
+   "expected_label": null,
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [
+  {
+   "type": "amount",
+   "raw": "9.30 pm",
+   "message_index": 1,
+   "why": "time of day"
+  },
+  {
+   "type": "email",
+   "raw": "name@domain",
+   "message_index": 2,
+   "why": "generic placeholder, not an address"
+  },
+  {
+   "type": "bank_account",
+   "raw": "5510 2290",
+   "message_index": 3,
+   "why": "consumer number, 8 digits, not a bank account"
+  },
+  {
+   "type": "url",
+   "raw": "syn-bill.pdf",
+   "message_index": 3,
+   "why": "file name, not a website"
+  },
+  {
+   "type": "phone",
+   "raw": "190005128",
+   "message_index": 10,
+   "why": "9-digit customer id"
+  }
+ ],
+ "decoys_not_suspect": [],
+ "outcome": {
+  "money_lost": true,
+  "amount_inr": 240000,
+  "evidence_message_index": 9,
+  "note": ""
+ },
+ "secrets_requested": [
+  {
+   "type": "pin",
+   "message_index": 8
+  }
+ ],
+ "secrets_seen": [
+  {
+   "type": "pin",
+   "message_index": 9,
+   "expected_value": "[REDACTED]"
+  }
+ ]
+}

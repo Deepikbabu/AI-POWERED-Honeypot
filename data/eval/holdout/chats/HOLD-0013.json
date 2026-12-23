@@ -1,0 +1,84 @@
+{
+ "conversation_id": "HOLD-0013",
+ "platform": "sms",
+ "suspect_account": "VK-SYNPOST",
+ "case_id": null,
+ "language": "tanglish",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0013-M001",
+   "index": 1,
+   "ts": "2026-12-26T10:19:00+05:30",
+   "role": "suspect",
+   "text": "Your parcel is held at SynPost hub. address incomplete. update in 24hrs: syn-post-track [dot] example/u?id=88121&utm_source=sms&fbclid=zzz9 else returned",
+   "sha256": "b42a73e1905dbbb54c33bff5c2a425b4ace3fba366255551655b67be0e43b211"
+  },
+  {
+   "message_id": "HOLD-0013-M002",
+   "index": 2,
+   "ts": "2026-12-26T10:20:00+05:30",
+   "role": "victim",
+   "text": "enakku entha parcel um varala.. yaaru ithu. my bike TN 09 AB 1234 nu check pannunga",
+   "sha256": "87e8a240756a89515d400aa8a83f43c9bf34faf5e81cf96ace6e795874512dd7"
+  },
+  {
+   "message_id": "HOLD-0013-M003",
+   "index": 3,
+   "ts": "2026-12-26T10:22:00+05:30",
+   "role": "suspect",
+   "text": "sir customs fee pending. Rs 450 pay pannunga. UPI: synpost07 @ybl  or call 90000 47 474",
+   "sha256": "ca8779efb7d0b8f577fd3a14fe2d2b18ecb4380a0055a7ad77e9f7123ac087ef"
+  },
+  {
+   "message_id": "HOLD-0013-M004",
+   "index": 4,
+   "ts": "2026-12-26T10:25:00+05:30",
+   "role": "victim",
+   "text": "illa naan pay pannala. tracking number enna?",
+   "sha256": "1289aceb32e3950b57d4cf77e2b29d88a1d93c748cae24a9dd6706424b76a09d"
+  },
+  {
+   "message_id": "HOLD-0013-M005",
+   "index": 5,
+   "ts": "2026-12-26T10:26:00+05:30",
+   "role": "suspect",
+   "text": "tracking SYN7000445566 | customer 90000531839 | qty 3",
+   "sha256": "5a65862e32169998b75745bbae5185a00921f8de8e42caa0dca04a5048db84fa"
+  },
+  {
+   "message_id": "HOLD-0013-M006",
+   "index": 6,
+   "ts": "2026-12-26T10:28:00+05:30",
+   "role": "victim",
+   "text": "idhu scam nu thonuthu",
+   "sha256": "6b6f4a222e6a6fe2e72cae52879f297e3c2b19c35b6af5ff1b18f00aa909b032"
+  },
+  {
+   "message_id": "HOLD-0013-M007",
+   "index": 7,
+   "ts": "2026-12-26T10:31:00+05:30",
+   "role": "victim",
+   "text": "en friend pay pannitu 45k poiduchu, athaan sollren",
+   "sha256": "0d5c57c647bce80953d5ee2ac717ed847ee77d3a8ed8b5e070410af6e61ead71"
+  },
+  {
+   "message_id": "HOLD-0013-M008",
+   "index": 8,
+   "ts": "2026-12-26T10:32:00+05:30",
+   "role": "suspect",
+   "text": "sir last chance. pay now. Rs Kumar sir kitta pesunga",
+   "sha256": "c028b6d75e21dc7287be6a51005cafc600aea1b1a07bd8c35cecfc9e225a089b"
+  },
+  {
+   "message_id": "HOLD-0013-M009",
+   "index": 9,
+   "ts": "2026-12-26T10:34:00+05:30",
+   "role": "victim",
+   "text": "podaa 😡 cyber crime ku report pannuren",
+   "sha256": "1c5f934001f42d2afeb1f34fc2f58517662af6eae7540f9746a9c1fc2799421b"
+  }
+ ]
+}

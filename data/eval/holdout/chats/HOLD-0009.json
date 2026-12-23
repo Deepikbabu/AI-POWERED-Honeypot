@@ -1,0 +1,116 @@
+{
+ "conversation_id": "HOLD-0009",
+ "platform": "website",
+ "suspect_account": "syn-carehelp.example",
+ "case_id": null,
+ "language": "ta",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0009-M001",
+   "index": 1,
+   "ts": "2026-12-24T10:30:00+05:30",
+   "role": "suspect",
+   "text": "வணக்கம்! SynCare வாடிக்கையாளர் சேவை. எப்படி உதவலாம்?",
+   "sha256": "8a60f800830b2491ce3e8b7c1dadcb964a8aa90962963d41fcbd5e5d0286f794"
+  },
+  {
+   "message_id": "HOLD-0009-M002",
+   "index": 2,
+   "ts": "2026-12-24T10:33:00+05:30",
+   "role": "victim",
+   "text": "நான் ஆர்டர் பண்ணேன். ரூ.1,299 கழிஞ்சுடுச்சு ஆனா பொருள் வரல. refund வேணும்",
+   "sha256": "72a2a18930c6514ff89737c63064d25f36922c89504e564020d8f9c90736fa91"
+  },
+  {
+   "message_id": "HOLD-0009-M003",
+   "index": 3,
+   "ts": "2026-12-24T10:34:00+05:30",
+   "role": "suspect",
+   "text": "மன்னிக்கவும் சார். order id SYN-ORD-55120. refund க்கு எங்க executive call பண்ணுவாங்க. உங்க நம்பர்?",
+   "sha256": "28dfbc0b805c8681ad2d33e5e05e02effe57672b923afe6c5cc463a86d03d225"
+  },
+  {
+   "message_id": "HOLD-0009-M004",
+   "index": 4,
+   "ts": "2026-12-24T10:36:00+05:30",
+   "role": "victim",
+   "text": "90000 41414",
+   "sha256": "658809b0ee5f8f772cde6a557b0e5e75da439293130ade9aa45b0003480a8df9"
+  },
+  {
+   "message_id": "HOLD-0009-M005",
+   "index": 5,
+   "ts": "2026-12-24T10:39:00+05:30",
+   "role": "suspect",
+   "text": "சரி. refund link: https://syn-carehelp.example/refund?utm_source=sms&utm_campaign=ref9&gclid=Cj0KCQ ஐ open பண்ணுங்க",
+   "sha256": "6252ea72332741ffa07a1a9a720e9f6ea2031df9383bc2a8e101a6a1a76d027c"
+  },
+  {
+   "message_id": "HOLD-0009-M006",
+   "index": 6,
+   "ts": "2026-12-24T10:40:00+05:30",
+   "role": "victim",
+   "text": "open பண்ணிட்டேன். card details கேக்குது",
+   "sha256": "6890e072de6e34e19a95a1a3cfc8674ec11b4ccc564db1886e117f726b0f87d7"
+  },
+  {
+   "message_id": "HOLD-0009-M007",
+   "index": 7,
+   "ts": "2026-12-24T10:42:00+05:30",
+   "role": "suspect",
+   "text": "ஆமா சார் card number, expiry, CVV போடுங்க",
+   "sha256": "b0b5bb5786e50693c2ce723ee10924262b00300ecc0d7793c92134f898a617e5"
+  },
+  {
+   "message_id": "HOLD-0009-M008",
+   "index": 8,
+   "ts": "2026-12-24T10:45:00+05:30",
+   "role": "victim",
+   "text": "card 9000 1234 5678 9012 cvv 417",
+   "sha256": "f0269a2f2a3c2e04d581deee7774656b28511c384fa7df1e64332efdffc5f7b5"
+  },
+  {
+   "message_id": "HOLD-0009-M009",
+   "index": 9,
+   "ts": "2026-12-24T10:46:00+05:30",
+   "role": "suspect",
+   "text": "OTP வந்துருக்கும் சொல்லுங்க",
+   "sha256": "06cc67e5a41176a208b54938762c473b1ea600dee7e9b546ad33e180e76ed08d"
+  },
+  {
+   "message_id": "HOLD-0009-M010",
+   "index": 10,
+   "ts": "2026-12-24T10:48:00+05:30",
+   "role": "victim",
+   "text": "OTP 238146",
+   "sha256": "cc251411495af945ef4e509a64d52557c852e7175d2676bf7bd69c7d817b4c78"
+  },
+  {
+   "message_id": "HOLD-0009-M011",
+   "index": 11,
+   "ts": "2026-12-24T10:51:00+05:30",
+   "role": "victim",
+   "text": "ஐயோ ரூ.18,500 கழிஞ்சுடுச்சு! 😭",
+   "sha256": "400cb1afc902c37a37ca37d123c50037e5cffbe74a80ea81f1b1d24edcfa746c"
+  },
+  {
+   "message_id": "HOLD-0009-M012",
+   "index": 12,
+   "ts": "2026-12-24T10:52:00+05:30",
+   "role": "suspect",
+   "text": "இது bank charge. support@syn-carehelp.example க்கு mail பண்ணுங்க",
+   "sha256": "d8b9c02b288d99aa23ceb112f9bf47147c64f55d98fc031f458753d11b5b2b2f"
+  },
+  {
+   "message_id": "HOLD-0009-M013",
+   "index": 13,
+   "ts": "2026-12-24T10:54:00+05:30",
+   "role": "victim",
+   "text": "போலீஸ்ல complaint தரேன்",
+   "sha256": "5d8d69a3b3e48e1d4df2218438157bb9452b714777f1cbd967e4bf5462870902"
+  }
+ ]
+}

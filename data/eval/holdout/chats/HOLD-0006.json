@@ -1,0 +1,100 @@
+{
+ "conversation_id": "HOLD-0006",
+ "platform": "whatsapp",
+ "suspect_account": "+91 90000 22871",
+ "case_id": null,
+ "language": "ta",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0006-M001",
+   "index": 1,
+   "ts": "2026-12-22T10:09:00+05:30",
+   "role": "suspect",
+   "text": "வணக்கம் சார் 🙏 SynCash லோன் ஆப்பிலிருந்து பேசுறேன். ஒன்பது லட்சம் வரை லோன் உடனே கிடைக்கும். ஆவணம் எதுவும் வேணாம்",
+   "sha256": "a09f803869dd6315454cf900b7696dce5d7a778f1a608de5e508cac625f9452c"
+  },
+  {
+   "message_id": "HOLD-0006-M002",
+   "index": 2,
+   "ts": "2026-12-22T10:12:00+05:30",
+   "role": "victim",
+   "text": "எனக்கு ஐம்பதாயிரம் மட்டும் வேணும்",
+   "sha256": "8ff2c67ea4507f6d997a22433dcc2e84bf7a24794d13bb98e23d98ca95bfac0f"
+  },
+  {
+   "message_id": "HOLD-0006-M003",
+   "index": 3,
+   "ts": "2026-12-22T10:13:00+05:30",
+   "role": "suspect",
+   "text": "சரி சார். ஆப் டவுன்லோட் பண்ணுங்க: syn-cash-loan[dot]example/app.apk  அப்புறம் இந்த நம்பருக்கு மெசேஜ் பண்ணுங்க ௯௦௦௦௦ ௨௨௮௭௧",
+   "sha256": "95a142d86bfbe9cd7c81c3a82fd01a75645050ee7fca9eb13193f650f70efe7d"
+  },
+  {
+   "message_id": "HOLD-0006-M004",
+   "index": 4,
+   "ts": "2026-12-22T10:15:00+05:30",
+   "role": "victim",
+   "text": "ok சார் பண்ணிட்டேன். எவ்வளவு கட்டணும்?",
+   "sha256": "6fe8beae69e968f98d755a7aaabf8eabeddd8189c86d2ef927866df80d1fc19f"
+  },
+  {
+   "message_id": "HOLD-0006-M005",
+   "index": 5,
+   "ts": "2026-12-22T10:18:00+05:30",
+   "role": "suspect",
+   "text": "processing fee ரூ.4500 மட்டும். UPI: syncash.loan @ybl பண்ணுங்க. ஆதார் நம்பர் அனுப்புங்க",
+   "sha256": "1e03c50f7f9d334fdfdf5acc45d427d48e534ad510bcd1aadeb02f18ec5942a6"
+  },
+  {
+   "message_id": "HOLD-0006-M006",
+   "index": 6,
+   "ts": "2026-12-22T10:19:00+05:30",
+   "role": "victim",
+   "text": "கட்டிட்டேன் சார் ரூ.4500. லோன் எப்போ வரும்?",
+   "sha256": "9c2d1fa37f103df137c61b21b3bb4bb818f5fea329380f51cbda9139f0ce7c12"
+  },
+  {
+   "message_id": "HOLD-0006-M007",
+   "index": 7,
+   "ts": "2026-12-22T10:21:00+05:30",
+   "role": "suspect",
+   "text": "insurance கட்டணும் ௪௫,௦௦௦ ரூபாய். இல்லன்னா லோன் cancel ஆகிடும்",
+   "sha256": "1554b2a412a2f6d22e5269d4ffae0381e255fe8e7ee09d3c0c9952d4c1d64ab1"
+  },
+  {
+   "message_id": "HOLD-0006-M008",
+   "index": 8,
+   "ts": "2026-12-22T10:24:00+05:30",
+   "role": "victim",
+   "text": "என்கிட்ட இல்ல சார்... 12 % வட்டி சொன்னீங்களே, சரி அனுப்புறேன். அக்கவுண்ட் நம்பர் சொல்லுங்க",
+   "sha256": "8c762cc1d63b5af9cd9885bd3c757769aad8a79e983215532b4f7e68813d7ddb"
+  },
+  {
+   "message_id": "HOLD-0006-M009",
+   "index": 9,
+   "ts": "2026-12-22T10:25:00+05:30",
+   "role": "suspect",
+   "text": "account number\n9000 3344\n5566\nIFSC SYNR0003344",
+   "sha256": "237e21fb811a71edf5d3fe927fb1746e04c76a1b0811019ac4bd53ec947913c4"
+  },
+  {
+   "message_id": "HOLD-0006-M010",
+   "index": 10,
+   "ts": "2026-12-22T10:27:00+05:30",
+   "role": "victim",
+   "text": "அனுப்பிட்டேன் ௪௫,௦௦௦ ரூபாய் 😭😭",
+   "sha256": "661dccd44ea368728bd1deae9173339494b593a8e1d4415bfaed8fdd6f61f4aa"
+  },
+  {
+   "message_id": "HOLD-0006-M011",
+   "index": 11,
+   "ts": "2026-12-22T10:30:00+05:30",
+   "role": "victim",
+   "text": "மொத்தம் நாற்பத்தொன்பதாயிரத்து ஐநூறு ரூபாய் போச்சு சார், போன் ஆஃப் பண்ணிட்டாங்க",
+   "sha256": "39b1ac851c82f0fe256179483c9c546c8d458cb0f856aad071273dafefd0bdba"
+  }
+ ]
+}

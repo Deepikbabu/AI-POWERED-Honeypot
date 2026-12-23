@@ -1,0 +1,116 @@
+{
+ "conversation_id": "HOLD-0003",
+ "platform": "instagram",
+ "suspect_account": "@syn_trade_guru",
+ "case_id": null,
+ "language": "en",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0003-M001",
+   "index": 1,
+   "ts": "2026-12-21T10:28:00+05:30",
+   "role": "suspect",
+   "text": "hi bro saw ur comment 🔥 i make 1.2 lakh a month crypto trading signals. want?",
+   "sha256": "3ca12791ecd71d472e717b11dafa356c820f85138382ab4b2dadbeb7b31c2234"
+  },
+  {
+   "message_id": "HOLD-0003-M002",
+   "index": 2,
+   "ts": "2026-12-21T10:31:00+05:30",
+   "role": "victim",
+   "text": "how much invest",
+   "sha256": "93ad058128f468df36598891bd0eef2fb019b4c15f81fb9e06bc6233ce72b1e1"
+  },
+  {
+   "message_id": "HOLD-0003-M003",
+   "index": 3,
+   "ts": "2026-12-21T10:32:00+05:30",
+   "role": "suspect",
+   "text": "start 30k only.. guaranteed 40% weekly. join my group syn-tradeguru dot example live session @7pm",
+   "sha256": "87255822b3bed85e0704af1445e5ca94eb826104a4e43e2328c3ef5754d1cf7b"
+  },
+  {
+   "message_id": "HOLD-0003-M004",
+   "index": 4,
+   "ts": "2026-12-21T10:34:00+05:30",
+   "role": "victim",
+   "text": "is it safe",
+   "sha256": "3d6cf2745239bdb6bffcb595a2125ad2a449a0283b353e308ef32364edffd530"
+  },
+  {
+   "message_id": "HOLD-0003-M005",
+   "index": 5,
+   "ts": "2026-12-21T10:37:00+05:30",
+   "role": "suspect",
+   "text": "100% safe bro. see my site www.syn-tradeguru.example/results and 2024 profit sheet. wallet proof TQ7xK...e6Af",
+   "sha256": "386441e2bf402d722caba0386a68000ba427292d18f8a20c124d7a4f18949835"
+  },
+  {
+   "message_id": "HOLD-0003-M006",
+   "index": 6,
+   "ts": "2026-12-21T10:38:00+05:30",
+   "role": "victim",
+   "text": "ok will send. where",
+   "sha256": "7d8a5215c58968b38a3d6b3810f5698b24917c90875113cd5e945c9a5986f539"
+  },
+  {
+   "message_id": "HOLD-0003-M007",
+   "index": 7,
+   "ts": "2026-12-21T10:40:00+05:30",
+   "role": "suspect",
+   "text": "send USDT TRC20 to TQ7xKd3mPz9LbW2sRv8NcYh4JtUe6AfXo1 only",
+   "sha256": "90e953369b450c8e3e1ca106231931ff0805731e70e5b2e9d77da04e364aa3c8"
+  },
+  {
+   "message_id": "HOLD-0003-M008",
+   "index": 8,
+   "ts": "2026-12-21T10:43:00+05:30",
+   "role": "suspect",
+   "text": "or UPI synfx.trade@ybl if no crypto. wallet id  ref FX-2210-A",
+   "sha256": "767a4e347b540a306170ee0cbb32a508079ba1839bbc78617a1e7e969525b08f"
+  },
+  {
+   "message_id": "HOLD-0003-M009",
+   "index": 9,
+   "ts": "2026-12-21T10:44:00+05:30",
+   "role": "victim",
+   "text": "sent 30k on UPI. send me proof",
+   "sha256": "d542b4953e69cb7f5e21e04f94bbe7bc703ed8c1aef85f00021287b69564c126"
+  },
+  {
+   "message_id": "HOLD-0003-M010",
+   "index": 10,
+   "ts": "2026-12-21T10:46:00+05:30",
+   "role": "suspect",
+   "text": "profit 52k showing in app. pay 15% tax Rs 8,000 to withdraw",
+   "sha256": "14532649c5e263454791b8a3c92b17b098c7834c0ff00834f9620d619cf8d195"
+  },
+  {
+   "message_id": "HOLD-0003-M011",
+   "index": 11,
+   "ts": "2026-12-21T10:49:00+05:30",
+   "role": "victim",
+   "text": "i already lost 30k and now tax?? is this scam",
+   "sha256": "105734f57dd9be7c85cd3de8b7ec6427128b15fde7d28a28ee1b982a6cd226ee"
+  },
+  {
+   "message_id": "HOLD-0003-M012",
+   "index": 12,
+   "ts": "2026-12-21T10:50:00+05:30",
+   "role": "suspect",
+   "text": "no sir last step. dm @syn_tradeguru_support for help. tag @admin",
+   "sha256": "1728707613974704a715c8d7079577e67b3506eb269b14553367eb0108ef11a0"
+  },
+  {
+   "message_id": "HOLD-0003-M013",
+   "index": 13,
+   "ts": "2026-12-21T10:52:00+05:30",
+   "role": "victim",
+   "text": "blocked me now 😡 reporting",
+   "sha256": "76125411b43673b6f028da5575110cec2aeeb65f2756cbf96fdd89e8415435a9"
+  }
+ ]
+}

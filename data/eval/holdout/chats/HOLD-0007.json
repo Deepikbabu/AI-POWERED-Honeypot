@@ -1,0 +1,108 @@
+{
+ "conversation_id": "HOLD-0007",
+ "platform": "telegram",
+ "suspect_account": "@syn_cyber_cell_tn",
+ "case_id": null,
+ "language": "ta",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0007-M001",
+   "index": 1,
+   "ts": "2026-12-23T10:17:00+05:30",
+   "role": "suspect",
+   "text": "இது சைபர் க்ரைம் அதிகாரி. உங்கள் ஆதார் நம்பர் மூலம் illegal parcel பிடிபட்டிருக்கு. நீங்க இப்போ digital arrest-ல இருக்கீங்க",
+   "sha256": "2e6382086fbc069aa75fa01d2a62e84c339a6aafbe9cfe144a3e4f93d2fd9d6e"
+  },
+  {
+   "message_id": "HOLD-0007-M002",
+   "index": 2,
+   "ts": "2026-12-23T10:18:00+05:30",
+   "role": "ai_persona",
+   "text": "ஐயோ சார்! நான் எதுவும் பண்ணலை 😰 என்ன பண்ணணும்?",
+   "sha256": "b184c7cb243beaaa2f1ea86f9d0a628d195be895c5804b29e49484ff78eb869c"
+  },
+  {
+   "message_id": "HOLD-0007-M003",
+   "index": 3,
+   "ts": "2026-12-23T10:20:00+05:30",
+   "role": "suspect",
+   "text": "கேமரா ஆன் பண்ணுங்க. யாருக்கும் சொல்லக்கூடாது. case no CR-2026-77410. இந்த நம்பர்ல call பண்ணுங்க ஒன்பது பூஜ்யம் பூஜ்யம் பூஜ்யம் பூஜ்யம் நான்கு நான்கு இரண்டு ஒன்பது ஒன்பது",
+   "sha256": "760fc730929fbb66035a4b4ed157aa22c30e905052df8d60e82d0feea48770b1"
+  },
+  {
+   "message_id": "HOLD-0007-M004",
+   "index": 4,
+   "ts": "2026-12-23T10:23:00+05:30",
+   "role": "ai_persona",
+   "text": "சரி சார். என் போன் நம்பர் 90000 51515. அக்கவுண்ட் எண் வேணுமா?",
+   "sha256": "a039063bd4ac7e5368cc3481088284a610f5e5c4486d921c8fc1b1c13bfb5113"
+  },
+  {
+   "message_id": "HOLD-0007-M005",
+   "index": 5,
+   "ts": "2026-12-23T10:24:00+05:30",
+   "role": "suspect",
+   "text": "ஆமா. உங்க account safe பண்ண அரசு safe account-க்கு பணம் மாத்தணும். account 9000 6600 1122 IFSC SYNR0006600",
+   "sha256": "2df95f45ba7f191856fbccd91fdec74ad358e866db842586d62c1706b105bddf"
+  },
+  {
+   "message_id": "HOLD-0007-M006",
+   "index": 6,
+   "ts": "2026-12-23T10:26:00+05:30",
+   "role": "ai_persona",
+   "text": "என் அக்கவுண்ட் 9000 2020 3030, IFSC SYNR0002020. எவ்வளவு அனுப்பணும்?",
+   "sha256": "b4e8236645eb8a7f38b11485858232f10c3b53b3c2880216fc39e10a49f2ebfc"
+  },
+  {
+   "message_id": "HOLD-0007-M007",
+   "index": 7,
+   "ts": "2026-12-23T10:29:00+05:30",
+   "role": "suspect",
+   "text": "மொத்தம் ₹ 4,50,000 அனுப்புங்க. சரிபார்த்து திருப்பி தருவோம்",
+   "sha256": "4fcf1b11efd89e0a0dbecc866ef51409b8401ca7c4dc4fca9daef039b9633ba0"
+  },
+  {
+   "message_id": "HOLD-0007-M008",
+   "index": 8,
+   "ts": "2026-12-23T10:30:00+05:30",
+   "role": "ai_persona",
+   "text": "பேங்க் OTP வந்திருக்கு 551922. இதா?",
+   "sha256": "2e759bf70babc60b0d4d20ad91e2ba906fb0cc66e11adf0e3b82c60d00d2c58d"
+  },
+  {
+   "message_id": "HOLD-0007-M009",
+   "index": 9,
+   "ts": "2026-12-23T10:32:00+05:30",
+   "role": "suspect",
+   "text": "ஆமா OTP சொல்லுங்க உடனே. aadhaar படம் அனுப்புங்க",
+   "sha256": "eb8999bb25ec15c56313f8f2d0084a9036f9fc21b7d5ce6613aec541168ddafb"
+  },
+  {
+   "message_id": "HOLD-0007-M010",
+   "index": 10,
+   "ts": "2026-12-23T10:35:00+05:30",
+   "role": "ai_persona",
+   "text": "சார் ரெண்டு நிமிஷம். உங்க telegram ஐடி? என் மெயில் syn.kumar (at) home",
+   "sha256": "c9d69a82a847e93afac3e380081680beba504b2b774b1e3b2bb6446a7f537d43"
+  },
+  {
+   "message_id": "HOLD-0007-M011",
+   "index": 11,
+   "ts": "2026-12-23T10:36:00+05:30",
+   "role": "suspect",
+   "text": "@syn_cyber_cell_tn இல் ping பண்ணுங்க",
+   "sha256": "0294679a40b2c3b7faf509d37a511a65e855fadd0a1f920bf33371ef3603709a"
+  },
+  {
+   "message_id": "HOLD-0007-M012",
+   "index": 12,
+   "ts": "2026-12-23T10:38:00+05:30",
+   "role": "ai_persona",
+   "text": "ok சார். ரூ 4,50,000 எங்க வங்கி மேனேஜர் கிட்ட கேட்டுட்டு வர்றேன்",
+   "sha256": "33381b36e57c306a7983bc88aa3dd1570d1389976285fe679de75a3615a4b2f0"
+  }
+ ]
+}

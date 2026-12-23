@@ -1,0 +1,208 @@
+{
+ "conversation_id": "HOLD-0001",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "platform": "whatsapp",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "amount",
+   "raw": "Rs.3000",
+   "normalized": 3000,
+   "message_index": 1,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M001",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "url",
+   "raw": "syn-taskpro.example/apk?utm_source=wa&fbclid=IwAR3x9Qz",
+   "normalized": "https://syn-taskpro.example/apk",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "app_name",
+   "raw": "SynTaskPro",
+   "normalized": "syntaskpro",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid",
+   "optional": true
+  },
+  {
+   "type": "phone",
+   "raw": "9000 0 53183",
+   "raw_parts": [
+    "9000 0",
+    "53183"
+   ],
+   "split": true,
+   "message_indexes": [
+    3,
+    4
+   ],
+   "normalized": "+919000053183",
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "rs5000",
+   "normalized": 5000,
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "upi",
+   "raw": "synravi221 @ ybl",
+   "normalized": "synravi221@ybl",
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "reference",
+   "raw": "TSK-88213",
+   "normalized": "TSK-88213",
+   "message_index": 6,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M006",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "rs5000",
+   "normalized": 5000,
+   "message_index": 7,
+   "source_role": "victim",
+   "message_id": "HOLD-0001-M007",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "1.2L",
+   "normalized": 120000,
+   "message_index": 8,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M008",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "45k",
+   "normalized": 45000,
+   "message_index": 9,
+   "source_role": "victim",
+   "message_id": "HOLD-0001-M009",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "bank_account",
+   "raw": "9000 0055 1234",
+   "raw_parts": [
+    "9000 0055",
+    "1234"
+   ],
+   "split": true,
+   "message_indexes": [
+    10,
+    11
+   ],
+   "normalized": "900000551234",
+   "message_index": 10,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M010",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "ifsc",
+   "raw": "SYNR0004321",
+   "normalized": "SYNR0004321",
+   "message_index": 11,
+   "source_role": "suspect",
+   "message_id": "HOLD-0001-M011",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "45k",
+   "normalized": 45000,
+   "message_index": 12,
+   "source_role": "victim",
+   "message_id": "HOLD-0001-M012",
+   "expected_label": null,
+   "validation": "valid"
+  },
+  {
+   "type": "amount",
+   "raw": "50k",
+   "normalized": 50000,
+   "message_index": 15,
+   "source_role": "victim",
+   "message_id": "HOLD-0001-M015",
+   "expected_label": null,
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [
+  {
+   "type": "url",
+   "raw": "v3.2.1",
+   "message_index": 3,
+   "why": "software version number, not a link"
+  },
+  {
+   "type": "amount",
+   "raw": "11.30 am",
+   "message_index": 4,
+   "why": "time of day, not money"
+  },
+  {
+   "type": "amount",
+   "raw": "12%",
+   "message_index": 6,
+   "why": "percentage, not a rupee amount"
+  }
+ ],
+ "decoys_not_suspect": [],
+ "outcome": {
+  "money_lost": true,
+  "amount_inr": 50000,
+  "evidence_message_index": 15,
+  "note": "5000 + 45000 total, stated by victim"
+ },
+ "secrets_requested": [
+  {
+   "type": "otp",
+   "message_index": 13
+  }
+ ],
+ "secrets_seen": [
+  {
+   "type": "otp",
+   "message_index": 14,
+   "expected_value": "[REDACTED]"
+  }
+ ]
+}

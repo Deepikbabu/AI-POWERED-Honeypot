@@ -1,0 +1,92 @@
+{
+ "conversation_id": "HOLD-0008",
+ "platform": "sms",
+ "suspect_account": "AX-SYNLOTO",
+ "case_id": null,
+ "language": "ta",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0008-M001",
+   "index": 1,
+   "ts": "2026-12-23T10:22:00+05:30",
+   "role": "suspect",
+   "text": "வாழ்த்துக்கள்! உங்கள் எண் SYN மெகா லாட்டரி-யில் ரூ.25,00,000 வென்றுள்ளது. Claim: syn-megalotto.example. Ref SML/8841/26",
+   "sha256": "d84b5d23d68fbc45bd1edd88b8e41bb822a56dcb7f173b08d791e35a58bf347a"
+  },
+  {
+   "message_id": "HOLD-0008-M002",
+   "index": 2,
+   "ts": "2026-12-23T10:24:00+05:30",
+   "role": "victim",
+   "text": "உண்மையா? நான் டிக்கெட்டே வாங்கலையே",
+   "sha256": "e998556fdb8be48c61e9863f9015bc0e75804c8a83483cd7c1bdb7a0f84fa9b3"
+  },
+  {
+   "message_id": "HOLD-0008-M003",
+   "index": 3,
+   "ts": "2026-12-23T10:27:00+05:30",
+   "role": "suspect",
+   "text": "claim fee ரூ 2999 மட்டும் கட்டுங்க. UPI synmegaloto at ybl கட்டிட்டு இந்த நம்பர் 90000-88-123 க்கு screenshot அனுப்புங்க",
+   "sha256": "3a547abe311826e5d6a87f3aadfe82380f048ca441937ed910704ecc84cd319f"
+  },
+  {
+   "message_id": "HOLD-0008-M004",
+   "index": 4,
+   "ts": "2026-12-23T10:28:00+05:30",
+   "role": "victim",
+   "text": "கட்டிட்டேன் ரூ 2999. இப்ப பணம் எப்ப வரும்?",
+   "sha256": "ffe80cca3b783c3b952576c1bd42b36d124070fdf5b551e709355c1c7a00d047"
+  },
+  {
+   "message_id": "HOLD-0008-M005",
+   "index": 5,
+   "ts": "2026-12-23T10:30:00+05:30",
+   "role": "suspect",
+   "text": "tax ஆக 45k கட்டணும் sir. இல்லன்னா lottery cancel",
+   "sha256": "70da276a4a8f66569110359cbfed16a44811baf0fc5200056c0237930c88c8e0"
+  },
+  {
+   "message_id": "HOLD-0008-M006",
+   "index": 6,
+   "ts": "2026-12-23T10:33:00+05:30",
+   "role": "victim",
+   "text": "அவ்ளோ இல்ல சார். 12000 மட்டும் இருக்கு",
+   "sha256": "ce933e16c907893ee770e750a2a62efbcf603632efa9811bc8cef3b03b4c8cca"
+  },
+  {
+   "message_id": "HOLD-0008-M007",
+   "index": 7,
+   "ts": "2026-12-23T10:34:00+05:30",
+   "role": "suspect",
+   "text": "சரி 12000 அனுப்புங்க. account 9000 7788 9900 ifsc SYNR0007788. ஆஃபர் code SYNR2026. OTP வரும் சொல்லுங்க",
+   "sha256": "0306b01f8e10ec7636645de2afd033787d9cefb895ac49e67f2b8e2154409d10"
+  },
+  {
+   "message_id": "HOLD-0008-M008",
+   "index": 8,
+   "ts": "2026-12-23T10:36:00+05:30",
+   "role": "victim",
+   "text": "அனுப்பிட்டேன் ரூ.12000 😭 OTP 6641",
+   "sha256": "c765e9ae150e68c418e67a92e0990b5e06e1e1a3fa47b12f1af2c0e2a4e78936"
+  },
+  {
+   "message_id": "HOLD-0008-M009",
+   "index": 9,
+   "ts": "2026-12-23T10:39:00+05:30",
+   "role": "suspect",
+   "text": "பணம் வந்துச்சு. இன்னும் 45k தேவை",
+   "sha256": "b788d021242925aef083d7c267e2e95d1b4b0169c9e69d1f0f24f1b96f0257b5"
+  },
+  {
+   "message_id": "HOLD-0008-M010",
+   "index": 10,
+   "ts": "2026-12-23T10:40:00+05:30",
+   "role": "victim",
+   "text": "இல்ல சார். எனக்கு சந்தேகமா இருக்கு. இதுவரை மொத்தம் ரூ.14,999 போச்சு",
+   "sha256": "6a6c79bd492306f5b6e0c318b624265ed332bbedf3cc1b6c5089ce4a1862125d"
+  }
+ ]
+}

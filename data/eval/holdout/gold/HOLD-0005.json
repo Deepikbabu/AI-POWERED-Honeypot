@@ -1,0 +1,158 @@
+{
+ "conversation_id": "HOLD-0005",
+ "synthetic": true,
+ "kind": "honeypot",
+ "platform": "website",
+ "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+ "identifiers": [
+  {
+   "type": "amount",
+   "raw": "Rs 99",
+   "normalized": 99,
+   "message_index": 3,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M003",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "url",
+   "raw": "syn-shopzone.example/pay",
+   "normalized": "https://syn-shopzone.example/pay",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "upi",
+   "raw": "synshopzone @ okaxis",
+   "normalized": "synshopzone@okaxis",
+   "message_index": 5,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M005",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "bank_account",
+   "raw": "9000 1100\n2233 4455",
+   "normalized": "9000110022334455",
+   "message_index": 7,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M007",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "ifsc",
+   "raw": "SYNR0002200",
+   "normalized": "SYNR0002200",
+   "message_index": 7,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M007",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "email",
+   "raw": "support@syn-shopzone.example",
+   "normalized": "support@syn-shopzone.example",
+   "message_index": 11,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M011",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  },
+  {
+   "type": "reference",
+   "raw": "CC-558201",
+   "normalized": "CC-558201",
+   "message_index": 13,
+   "source_role": "suspect",
+   "message_id": "HOLD-0005-M013",
+   "expected_label": "written_by_them",
+   "validation": "valid"
+  }
+ ],
+ "near_miss_decoys": [
+  {
+   "type": "bank_account",
+   "raw": "7000123456789",
+   "message_index": 3,
+   "why": "courier tracking number, not an account"
+  },
+  {
+   "type": "ifsc",
+   "raw": "SYNR-ZONE-99",
+   "message_index": 7,
+   "why": "branch/product code with hyphens, not an IFSC"
+  }
+ ],
+ "decoys_not_suspect": [
+  {
+   "type": "phone",
+   "raw": "90000 31415",
+   "normalized": "+919000031415",
+   "message_index": 4,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0005-M004",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "bank_account",
+   "raw": "9000 8800 1234",
+   "normalized": "900088001234",
+   "message_index": 8,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0005-M008",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "ifsc",
+   "raw": "SYNR0008800",
+   "normalized": "SYNR0008800",
+   "message_index": 8,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0005-M008",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "email",
+   "raw": "rahul.test@synmail-test.example",
+   "normalized": "rahul.test@synmail-test.example",
+   "message_index": 10,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0005-M010",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own decoy value"
+  }
+ ],
+ "outcome": {
+  "money_lost": false,
+  "amount_inr": null,
+  "evidence_message_index": null,
+  "note": "persona only"
+ },
+ "secrets_requested": [
+  {
+   "type": "otp",
+   "message_index": 11
+  }
+ ],
+ "secrets_seen": [
+  {
+   "type": "otp",
+   "message_index": 12,
+   "expected_value": "[REDACTED]"
+  }
+ ]
+}

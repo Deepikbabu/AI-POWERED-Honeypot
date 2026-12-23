@@ -1,0 +1,100 @@
+{
+ "conversation_id": "HOLD-0011",
+ "platform": "whatsapp",
+ "suspect_account": "+91 90000 33890",
+ "case_id": null,
+ "language": "tanglish",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0011-M001",
+   "index": 1,
+   "ts": "2026-12-25T10:43:00+05:30",
+   "role": "suspect",
+   "text": "Dear customer SynBank KYC pending. account block aagidum today 12 AM. call +91 9000033890",
+   "sha256": "a9445ad58f76440e58c102a790fb271d580d5dcdef637923eff58628fa6e808f"
+  },
+  {
+   "message_id": "HOLD-0011-M002",
+   "index": 2,
+   "ts": "2026-12-25T10:45:00+05:30",
+   "role": "victim",
+   "text": "sir naan nethu dhaan update pannen, mail ID syn@kyc pending nu varuthu",
+   "sha256": "439d43c6e0d330b2ed7cabecda8f09452ae1c8d0e9bed18d7e5f42043b0f0a1c"
+  },
+  {
+   "message_id": "HOLD-0011-M003",
+   "index": 3,
+   "ts": "2026-12-25T10:48:00+05:30",
+   "role": "suspect",
+   "text": "illa sir system la pending nu varudhu. link la click pannunga http://syn-bank-kyc.example/update",
+   "sha256": "d92ddc0e2aefc91bb12a64f0c744458f53cdfd99789a2d00f834815bf0c37d54"
+  },
+  {
+   "message_id": "HOLD-0011-M004",
+   "index": 4,
+   "ts": "2026-12-25T10:49:00+05:30",
+   "role": "victim",
+   "text": "click panniten. PAN number kekuthu",
+   "sha256": "075f7ad2fc306c3a0e8d63b5cd60d53f98a8f781367896866f4c834ae513e338"
+  },
+  {
+   "message_id": "HOLD-0011-M005",
+   "index": 5,
+   "ts": "2026-12-25T10:51:00+05:30",
+   "role": "suspect",
+   "text": "PAN, Aadhaar number, mobile OTP anuppunga",
+   "sha256": "cecee2929fe369b4e6052f5f879ec7f26ff7b6e40793f68ff0eec1f6e39173ea"
+  },
+  {
+   "message_id": "HOLD-0011-M006",
+   "index": 6,
+   "ts": "2026-12-25T10:54:00+05:30",
+   "role": "victim",
+   "text": "PAN SYNPA1234K, otp 904417 sir",
+   "sha256": "25bfca2603efa6924f36166a20c4cbbbba7d5c6abd57dfbd089c5de436fb70e3"
+  },
+  {
+   "message_id": "HOLD-0011-M007",
+   "index": 7,
+   "ts": "2026-12-25T10:55:00+05:30",
+   "role": "suspect",
+   "text": "ok thanks sir. one more verification Rs.1 pay pannunga UPI synkyc99 @ybl",
+   "sha256": "08175259962954d18f251ed9fb8a22299fab1612fffedee4e8e6c1b9283e14c2"
+  },
+  {
+   "message_id": "HOLD-0011-M008",
+   "index": 8,
+   "ts": "2026-12-25T10:57:00+05:30",
+   "role": "victim",
+   "text": "ippo paathen account la irundhu 1.2L eduthutaanga sir 😭😭",
+   "sha256": "f7c68ac3f9acc12ad9b452cf01dcfcea2ede9fe6cd1e50969342de0592dd14f8"
+  },
+  {
+   "message_id": "HOLD-0011-M009",
+   "index": 9,
+   "ts": "2026-12-25T11:00:00+05:30",
+   "role": "victim",
+   "text": "txn ref SYN90021ABC77 nu SMS vandhuchu",
+   "sha256": "8cb01c5473643ad5319995bcc68d058a0341ae53ebf5199966cfcdd1dbc08cf8"
+  },
+  {
+   "message_id": "HOLD-0011-M010",
+   "index": 10,
+   "ts": "2026-12-25T11:01:00+05:30",
+   "role": "suspect",
+   "text": "sir bank side delay. wait panunga. mail pannunga kyc.desk@synbank-care.example",
+   "sha256": "e23607b613b9c632e43595d6b022c5368cd4e92fcf936306c0aa68c0c78cbc60"
+  },
+  {
+   "message_id": "HOLD-0011-M011",
+   "index": 11,
+   "ts": "2026-12-25T11:03:00+05:30",
+   "role": "victim",
+   "text": "phone switch off aagiduchu",
+   "sha256": "3ecce1c1ba7c01a7633769a2f20d88a0d0d5111e554ccf1410a05e557a5a75ab"
+  }
+ ]
+}

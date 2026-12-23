@@ -1,0 +1,124 @@
+{
+ "conversation_id": "HOLD-0014",
+ "platform": "website",
+ "suspect_account": "syn-fastrefund.example",
+ "case_id": null,
+ "language": "tanglish",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0014-M001",
+   "index": 1,
+   "ts": "2026-12-26T10:24:00+05:30",
+   "role": "suspect",
+   "text": "Hi welcome to SynFast support 24x7. ticket created CS-90210",
+   "sha256": "09ac75425b8065384de821d42ed1443ae98c66efd038d849d7a33aac95348669"
+  },
+  {
+   "message_id": "HOLD-0014-M002",
+   "index": 2,
+   "ts": "2026-12-26T10:26:00+05:30",
+   "role": "ai_persona",
+   "text": "hello.. naan oru product vaangunen refund varala",
+   "sha256": "86114929391287226aac724e31411caa082e9f58cee7cc457ddec743e7b75ec1"
+  },
+  {
+   "message_id": "HOLD-0014-M003",
+   "index": 3,
+   "ts": "2026-12-26T10:29:00+05:30",
+   "role": "suspect",
+   "text": "ok sir amount evlo?",
+   "sha256": "0f7aae4dab026e3c51b759f226179b71d5465f22c82858b7a4f5c4baeb216b42"
+  },
+  {
+   "message_id": "HOLD-0014-M004",
+   "index": 4,
+   "ts": "2026-12-26T10:30:00+05:30",
+   "role": "ai_persona",
+   "text": "Rs.2,500 sir",
+   "sha256": "403e5b879dd07db6f65d6eb9a528e1e642c249f104e2af5eb5093b43111aecdf"
+  },
+  {
+   "message_id": "HOLD-0014-M005",
+   "index": 5,
+   "ts": "2026-12-26T10:32:00+05:30",
+   "role": "suspect",
+   "text": "refund process panna remote app venum. download SynHelpDesk app: syn-fastrefund.example/dl",
+   "sha256": "ce81ed08a03119ba3a100950256836b62d44bfb25764175b98b321011a87d5b5"
+  },
+  {
+   "message_id": "HOLD-0014-M006",
+   "index": 6,
+   "ts": "2026-12-26T10:35:00+05:30",
+   "role": "ai_persona",
+   "text": "app download aagala.. phone la space illa. en mail la anuppunga: ramesh.k@synmail-test.example",
+   "sha256": "7932f2eba0b8082b0fb4ec3a19da4f643286f12569693fd72867f2a20a66db41"
+  },
+  {
+   "message_id": "HOLD-0014-M007",
+   "index": 7,
+   "ts": "2026-12-26T10:36:00+05:30",
+   "role": "suspect",
+   "text": "mail la anuppa mudiyathu. unga phone number kudunga, nanga call pannuvom",
+   "sha256": "c602d36743947f08f1d68d12313315c33f722b102d151561807c3c4d1cbdc453"
+  },
+  {
+   "message_id": "HOLD-0014-M008",
+   "index": 8,
+   "ts": "2026-12-26T10:38:00+05:30",
+   "role": "ai_persona",
+   "text": "9000O 61616 idhu en number",
+   "sha256": "70c703f5f647a23cf330cbedcf74dc6a1a4c8c2bac4d2d50b31a628f2e7c45ab"
+  },
+  {
+   "message_id": "HOLD-0014-M009",
+   "index": 9,
+   "ts": "2026-12-26T10:41:00+05:30",
+   "role": "suspect",
+   "text": "ok. refund account kudunga. IFSC um",
+   "sha256": "0da518c196910d7b56bae8ed501cc1d18908613eaf1f1d4a0184c55452ecd51f"
+  },
+  {
+   "message_id": "HOLD-0014-M010",
+   "index": 10,
+   "ts": "2026-12-26T10:42:00+05:30",
+   "role": "ai_persona",
+   "text": "account 9000 6600 7711 IFSC SYNR0006611",
+   "sha256": "ffb0de353dd04eb0bb6cc4a93738a8c9ca6f57d6894023f763b569538412b5d3"
+  },
+  {
+   "message_id": "HOLD-0014-M011",
+   "index": 11,
+   "ts": "2026-12-26T10:44:00+05:30",
+   "role": "suspect",
+   "text": "verify ku Rs 5 anuppunga UPI: synfast.refund @okaxis",
+   "sha256": "b4f87338bc0ebe7c1f86772a27a0691937b02db39f164201d816c00911944bd0"
+  },
+  {
+   "message_id": "HOLD-0014-M012",
+   "index": 12,
+   "ts": "2026-12-26T10:47:00+05:30",
+   "role": "ai_persona",
+   "text": "ok anuppitten.. OTP 719203 vandhuchu idhaa?",
+   "sha256": "06eb07d614c626b55e95b61daa799c2fba070613d32a0168ba4489cfa955db55"
+  },
+  {
+   "message_id": "HOLD-0014-M013",
+   "index": 13,
+   "ts": "2026-12-26T10:48:00+05:30",
+   "role": "suspect",
+   "text": "yes yes OTP send now fast",
+   "sha256": "207b01f353467d83790d185c723e7da0c328b31eab7464bca5f1d5352a1076e9"
+  },
+  {
+   "message_id": "HOLD-0014-M014",
+   "index": 14,
+   "ts": "2026-12-26T10:50:00+05:30",
+   "role": "suspect",
+   "text": "sir? reply please",
+   "sha256": "9e82300f9b790d24d6ad003a554cb09d233844c3bf812830c5caa0691d1ccba8"
+  }
+ ]
+}

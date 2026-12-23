@@ -78,3 +78,22 @@ def test_cli_full_stops_at_the_switch_and_sends_nothing(capsys):
     code = ev.main(["--full"])                      # real Ollama client, config says enabled: false
     err = capsys.readouterr().err
     assert code == 2 and "switched off" in err and "Nothing was sent" in err
+
+
+def test_near_miss_decoys_are_scored_from_the_gold_without_touching_the_rules():
+    """A gold file may list look-alikes that are NOT identifiers; the evaluator counts any that get extracted."""
+    convs, golds = load(["HCONV-0016"])
+    res = run_extraction(convs["HCONV-0016"])
+    upi = next(i for i in res.identifiers if i.type == "upi")
+    golds["HCONV-0016"]["near_miss_decoys"] = [{"type": "upi", "raw": upi.raw, "message_index": upi.index, "why": "test"}]
+    rep = ev.evaluate({"HCONV-0016": res}, convs, golds)
+    assert rep["near_miss"]["total"] == 1 and len(rep["near_miss"]["extracted"]) == 1
+    golds["HCONV-0016"]["near_miss_decoys"] = [{"type": "upi", "raw": "zzz999@nowhere", "message_index": upi.index, "why": "test"}]
+    rep = ev.evaluate({"HCONV-0016": res}, convs, golds)
+    assert rep["near_miss"] == {"total": 1, "extracted": []}
+
+
+def test_holdout_flag_refuses_to_score_an_empty_set(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(ev, "HOLDOUT_DIR", tmp_path)
+    assert ev.main(["--rules-only", "--holdout"]) == 2
+    assert "No gold files" in capsys.readouterr().err

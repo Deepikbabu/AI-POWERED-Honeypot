@@ -1,0 +1,116 @@
+{
+ "conversation_id": "HOLD-0005",
+ "platform": "website",
+ "suspect_account": "syn-shopzone.example",
+ "case_id": null,
+ "language": "en",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0005-M001",
+   "index": 1,
+   "ts": "2026-12-22T10:41:00+05:30",
+   "role": "suspect",
+   "text": "Welcome to SynShopZone 🛍️ how can I help? (auto)",
+   "sha256": "53851a3a37e22b16b473af379ea154b2cf2e70b4f7e340f8138e18ad0e7e95b2"
+  },
+  {
+   "message_id": "HOLD-0005-M002",
+   "index": 2,
+   "ts": "2026-12-22T10:43:00+05:30",
+   "role": "ai_persona",
+   "text": "hi i ordered a saree, order not came. want refund",
+   "sha256": "2a9466d087b7ef222d4d2e87a6222930b5d113e8949329d6e841f336d339e9f3"
+  },
+  {
+   "message_id": "HOLD-0005-M003",
+   "index": 3,
+   "ts": "2026-12-22T10:46:00+05:30",
+   "role": "suspect",
+   "text": "Sorry sir. Courier fee Rs 99 pending. pay and parcel will deliver. tracking AWB 7000123456789 pls confirm address",
+   "sha256": "8078b303af7ebb6ba0ea39412e5c16dd1bf7f5ddc7e705b4a6eced093067080b"
+  },
+  {
+   "message_id": "HOLD-0005-M004",
+   "index": 4,
+   "ts": "2026-12-22T10:47:00+05:30",
+   "role": "ai_persona",
+   "text": "my address is 14 Lake View Road pin 600017 .. contact me 90000 31415",
+   "sha256": "037a2f0b8a10c4802426569280eb016ef4039cc8e68840aa181efb0bd11283a6"
+  },
+  {
+   "message_id": "HOLD-0005-M005",
+   "index": 5,
+   "ts": "2026-12-22T10:49:00+05:30",
+   "role": "suspect",
+   "text": "pay at syn-shopzone.example/pay or UPI synshopzone @ okaxis",
+   "sha256": "f09bd870d836d5ab0bce2092775169821a1ec527f1c2d30ae7fb1315eb5037cb"
+  },
+  {
+   "message_id": "HOLD-0005-M006",
+   "index": 6,
+   "ts": "2026-12-22T10:52:00+05:30",
+   "role": "ai_persona",
+   "text": "can I pay by bank transfer? give account",
+   "sha256": "fe6463e35b7a060dac09b21d50178bc9af209937781caf7aeea3ce53c265430f"
+  },
+  {
+   "message_id": "HOLD-0005-M007",
+   "index": 7,
+   "ts": "2026-12-22T10:53:00+05:30",
+   "role": "suspect",
+   "text": "A/c 9000 1100\n2233 4455 IFSC SYNR0002200 Name SynShopZone Pvt (branch code SYNR-ZONE-99 ignore)",
+   "sha256": "be2eb8c16058e06a2818499596e8a8a3cb8ca62808c5f1cb65c3768097c32dbd"
+  },
+  {
+   "message_id": "HOLD-0005-M008",
+   "index": 8,
+   "ts": "2026-12-22T10:55:00+05:30",
+   "role": "ai_persona",
+   "text": "ok. refund will come to my account 9000 8800 1234 ifsc SYNR0008800 right?",
+   "sha256": "ee92838dd098e713578a3c80323bf5fdc2c6f32ee7d9bc355ee40ae81b4a6376"
+  },
+  {
+   "message_id": "HOLD-0005-M009",
+   "index": 9,
+   "ts": "2026-12-22T10:58:00+05:30",
+   "role": "suspect",
+   "text": "yes. also need your email for invoice",
+   "sha256": "f4f492905fb7ef5137239aabdfad0af8fd30af38758dec3ba18c35d661f1d91d"
+  },
+  {
+   "message_id": "HOLD-0005-M010",
+   "index": 10,
+   "ts": "2026-12-22T10:59:00+05:30",
+   "role": "ai_persona",
+   "text": "rahul.test@synmail-test.example",
+   "sha256": "37507ad07e9e5a6a53d01b228674fd1fae456bd349e7d6be78412bb23169aa43"
+  },
+  {
+   "message_id": "HOLD-0005-M011",
+   "index": 11,
+   "ts": "2026-12-22T11:01:00+05:30",
+   "role": "suspect",
+   "text": "ok thx. our manager mail support@syn-shopzone.example. send otp when come",
+   "sha256": "97bcb63ceee0580924983d48fcafaa6b89e0a5fe358f69581fa31a642a1d7188"
+  },
+  {
+   "message_id": "HOLD-0005-M012",
+   "index": 12,
+   "ts": "2026-12-22T11:04:00+05:30",
+   "role": "ai_persona",
+   "text": "otp 390284 came is it",
+   "sha256": "4392406b3891984f27a7d6e99f52a9e2ed2b47202ce10b7fedaccccff0622c1d"
+  },
+  {
+   "message_id": "HOLD-0005-M013",
+   "index": 13,
+   "ts": "2026-12-22T11:05:00+05:30",
+   "role": "suspect",
+   "text": "yes yes share. ticket no CC-558201",
+   "sha256": "4e1fcb43e742767fe3ee1b12c2abe368beaa3ad593d27a61fc5cd6382d3e804c"
+  }
+ ]
+}

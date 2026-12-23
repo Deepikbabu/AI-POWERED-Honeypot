@@ -1,0 +1,132 @@
+{
+ "conversation_id": "HOLD-0001",
+ "platform": "whatsapp",
+ "suspect_account": "+91 90000 11201",
+ "case_id": null,
+ "language": "en",
+ "synthetic": true,
+ "kind": "complaint_style",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0001-M001",
+   "index": 1,
+   "ts": "2026-12-20T10:15:00+05:30",
+   "role": "suspect",
+   "text": "Hello sir/madam this is Priya from SynJobs Hub 🙏 part time job work from home, earn Rs.3000 daily. only like youtube videos. interested??",
+   "sha256": "e4824fce1d3937370c765482f05b5f70f9a55ed0c87d4434a1d513f5ad87b2e4"
+  },
+  {
+   "message_id": "HOLD-0001-M002",
+   "index": 2,
+   "ts": "2026-12-20T10:16:00+05:30",
+   "role": "victim",
+   "text": "ya interested. what to do",
+   "sha256": "92069d0947c92e03841d56a0ed30658dc24ea4e85193d3e3e185cbdca413c4ee"
+  },
+  {
+   "message_id": "HOLD-0001-M003",
+   "index": 3,
+   "ts": "2026-12-20T10:18:00+05:30",
+   "role": "suspect",
+   "text": "download the app SynTaskPro from syn-taskpro.example/apk?utm_source=wa&fbclid=IwAR3x9Qz and register. latest build v3.2.1 only. then msg our manager on whatsapp 9000 0",
+   "sha256": "c88539e0fdccd90a13ccb20aed202c1ea6390aebdf9fd3cad246f6a33d755199"
+  },
+  {
+   "message_id": "HOLD-0001-M004",
+   "index": 4,
+   "ts": "2026-12-20T10:21:00+05:30",
+   "role": "suspect",
+   "text": "53183  this is manager number pls pls dont delay ⏰ offer closes 11.30 am",
+   "sha256": "1e76317171c3fb2310f0b9e3e62972e4714e9d25ff4a83d686da8e62f92b3126"
+  },
+  {
+   "message_id": "HOLD-0001-M005",
+   "index": 5,
+   "ts": "2026-12-20T10:22:00+05:30",
+   "role": "victim",
+   "text": "ok registered. whats the deposit",
+   "sha256": "ee7a74a0dd13583b1524f559589fe7caf903b37e8ed129a5fc9c0cdeb668dcc4"
+  },
+  {
+   "message_id": "HOLD-0001-M006",
+   "index": 6,
+   "ts": "2026-12-20T10:24:00+05:30",
+   "role": "suspect",
+   "text": "first task deposit rs5000 only. pay UPI synravi221 @ ybl ✅ order no TSK-88213 . commission 12% daily",
+   "sha256": "e706ada07c858003b268696c5ac5e0decb3549d820c954d499defeb297384b97"
+  },
+  {
+   "message_id": "HOLD-0001-M007",
+   "index": 7,
+   "ts": "2026-12-20T10:27:00+05:30",
+   "role": "victim",
+   "text": "paid rs5000 already. balance showing but cant withdraw",
+   "sha256": "b16d0f100218248148be4578154109c155ac6f8ad5b3afb94da6085697c0e4e1"
+  },
+  {
+   "message_id": "HOLD-0001-M008",
+   "index": 8,
+   "ts": "2026-12-20T10:28:00+05:30",
+   "role": "suspect",
+   "text": "VIP level needed sir. next deposit 1.2L for VIP task. balance withdraw after that",
+   "sha256": "f800494842da5e29181e895d0597d07b446876f989ff199a2ebabf5fefff10b5"
+  },
+  {
+   "message_id": "HOLD-0001-M009",
+   "index": 9,
+   "ts": "2026-12-20T10:30:00+05:30",
+   "role": "victim",
+   "text": "too much sir.. ok I send 45k now first. account number?",
+   "sha256": "da42ff050c7597cfd2ac4b98f3a16fb271b3f94e312c25e05be5546d6849f919"
+  },
+  {
+   "message_id": "HOLD-0001-M010",
+   "index": 10,
+   "ts": "2026-12-20T10:33:00+05:30",
+   "role": "suspect",
+   "text": "account 9000 0055",
+   "sha256": "7f4bc4ac82b126a2adb252c702dff79345530b0cd9f3f6c960e482b234d0ac7c"
+  },
+  {
+   "message_id": "HOLD-0001-M011",
+   "index": 11,
+   "ts": "2026-12-20T10:34:00+05:30",
+   "role": "suspect",
+   "text": "1234 IFSC SYNR0004321 name Ravi Traders",
+   "sha256": "ac3b5712982b2df25e27d428502992178d8b5339ecb60063864b5346a8efc85c"
+  },
+  {
+   "message_id": "HOLD-0001-M012",
+   "index": 12,
+   "ts": "2026-12-20T10:36:00+05:30",
+   "role": "victim",
+   "text": "I sent 45k just now 😭 screenshot sent. still not showing",
+   "sha256": "cba80658bf8640c2b929b61336c52d216f7ee797a446971d4fd4a51fa09509a8"
+  },
+  {
+   "message_id": "HOLD-0001-M013",
+   "index": 13,
+   "ts": "2026-12-20T10:39:00+05:30",
+   "role": "suspect",
+   "text": "bank will send otp to you share it for verification",
+   "sha256": "f87e09a802aad0ce748b1f8bf1a1f8521be87500dfcca3f9d679e52fdf4a75b0"
+  },
+  {
+   "message_id": "HOLD-0001-M014",
+   "index": 14,
+   "ts": "2026-12-20T10:40:00+05:30",
+   "role": "victim",
+   "text": "otp is 482913 pls fast",
+   "sha256": "940ee9e58db968bff3f944c2b2950dcd0da22761cb71870dd2e923f62661cb3a"
+  },
+  {
+   "message_id": "HOLD-0001-M015",
+   "index": 15,
+   "ts": "2026-12-20T10:42:00+05:30",
+   "role": "victim",
+   "text": "they blocked me. total I lost 50k",
+   "sha256": "0f50f9180691e428f91c0e0ba40bf9d7ec048bf155a3c86f38050f9d7e42fc7b"
+  }
+ ]
+}

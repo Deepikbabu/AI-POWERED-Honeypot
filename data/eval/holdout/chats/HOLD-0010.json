@@ -1,0 +1,108 @@
+{
+ "conversation_id": "HOLD-0010",
+ "platform": "instagram",
+ "suspect_account": "@syn_work_home_tn",
+ "case_id": null,
+ "language": "ta",
+ "synthetic": true,
+ "kind": "honeypot",
+ "authored_by": "blind sub-agent (no access to the extraction code)",
+ "messages": [
+  {
+   "message_id": "HOLD-0010-M001",
+   "index": 1,
+   "ts": "2026-12-24T10:38:00+05:30",
+   "role": "suspect",
+   "text": "Hi sis 😊 part time job.. தினமும் ரூ.2000 சம்பாதிக்கலாம். home la இருந்தே.. interested na DM pannunga",
+   "sha256": "b5bb4441d41c0f4ccc9e0f0c88c6d9fdd06355d2e34c400c1a868e5a8a6a277c"
+  },
+  {
+   "message_id": "HOLD-0010-M002",
+   "index": 2,
+   "ts": "2026-12-24T10:39:00+05:30",
+   "role": "ai_persona",
+   "text": "ஆமா interested. என்ன வேலை?",
+   "sha256": "3e2ac10c171f8b733599acea517d179d849967394a8f86b64438975372abfe1c"
+  },
+  {
+   "message_id": "HOLD-0010-M003",
+   "index": 3,
+   "ts": "2026-12-24T10:41:00+05:30",
+   "role": "suspect",
+   "text": "hotel review & youtube like. முதல் task free. @syn_work_home_tn இதான் எங்க page. WhatsApp +91.90000.55213",
+   "sha256": "25891732d39822c446a20ce020265a34aead09e9e77b645702f2a6cb318f3fac"
+  },
+  {
+   "message_id": "HOLD-0010-M004",
+   "index": 4,
+   "ts": "2026-12-24T10:44:00+05:30",
+   "role": "ai_persona",
+   "text": "ok sis. என் நம்பர் 90000 70707 save பண்ணிக்கோங்க",
+   "sha256": "594f8b7b3d28f53a566bffb53417bc026983ce1cd194f3bc6ae6fe4f1a335955"
+  },
+  {
+   "message_id": "HOLD-0010-M005",
+   "index": 5,
+   "ts": "2026-12-24T10:45:00+05:30",
+   "role": "suspect",
+   "text": "good. registration ரூ.500 மட்டும். payment: syn-workhome.example/pay  UPI: synworkhome07@ ybl",
+   "sha256": "007c1e81cfd3f249972f53bee3e7015b59e56e38119cd2139474aeb5f39b58fc"
+  },
+  {
+   "message_id": "HOLD-0010-M006",
+   "index": 6,
+   "ts": "2026-12-24T10:47:00+05:30",
+   "role": "ai_persona",
+   "text": "ரூ.500 அனுப்பிடுறேன். எனக்கு bank account details வேணும் உங்க salary போட",
+   "sha256": "71e3e37db1377fc20e327dcb253a0baea30e1bf77cc68dd6060048af94802721"
+  },
+  {
+   "message_id": "HOLD-0010-M007",
+   "index": 7,
+   "ts": "2026-12-24T10:50:00+05:30",
+   "role": "ai_persona",
+   "text": "என் account 9000 5151 6262 IFSC SYNR0005151 ல போடுங்க",
+   "sha256": "d1168f29adb97c0da6ba067c566843a648b8aebc60cddfe1eab5b46c9ed4456a"
+  },
+  {
+   "message_id": "HOLD-0010-M008",
+   "index": 8,
+   "ts": "2026-12-24T10:51:00+05:30",
+   "role": "suspect",
+   "text": "சரி. salary க்கு முன்னாடி deposit ரூ.10000 refundable. crypto la pannunga: 0x9fA3c1D27b8E40aB5c6d7E8f9012aB34cD56eF78",
+   "sha256": "723e0d7017c0788440d3700a5f1824b5102e8d810c58a1f0e463f1cdd28e8207"
+  },
+  {
+   "message_id": "HOLD-0010-M009",
+   "index": 9,
+   "ts": "2026-12-24T10:53:00+05:30",
+   "role": "ai_persona",
+   "text": "crypto theriyadhu sis. 0x123 nu ethachum varuma? app name sollunga?",
+   "sha256": "ac77aa5938a36032bdb4aa2d0bf20f04698cb65a80b8718a733883009d133c73"
+  },
+  {
+   "message_id": "HOLD-0010-M010",
+   "index": 10,
+   "ts": "2026-12-24T10:56:00+05:30",
+   "role": "suspect",
+   "text": "SynEarn app download pannunga. apk: syn-earn[dot]example/app.apk",
+   "sha256": "2cbe4521d6a16bd739f893259c1cae3dc4a0f6ff92f30e0736e23635fefcba19"
+  },
+  {
+   "message_id": "HOLD-0010-M011",
+   "index": 11,
+   "ts": "2026-12-24T10:57:00+05:30",
+   "role": "ai_persona",
+   "text": "ok ok. ippo download aagudhu. wait pannunga 🙏",
+   "sha256": "76f76676bd21b20c766ec968b5e0dc543251f225e5d86abe121d9905ec207511"
+  },
+  {
+   "message_id": "HOLD-0010-M012",
+   "index": 12,
+   "ts": "2026-12-24T10:59:00+05:30",
+   "role": "suspect",
+   "text": "ok sis. aadhaar front back photo anuppunga",
+   "sha256": "2b94bee4a706996d373bfd3fd60180175490964be71153ef99a1f838db27020d"
+  }
+ ]
+}
