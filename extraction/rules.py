@@ -15,7 +15,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
-from extraction.validators import fold_digits, validate_identifier
+from extraction.validators import fold_digits, normalize_url, validate_identifier
 
 # ---- result types ------------------------------------------------------------------
 
@@ -79,6 +79,12 @@ _UPI_PSP = "|".join(sorted(KNOWN_PSP, key=len, reverse=True))
 # ---- regexes (all run on the digit-folded text) --------------------------------------
 
 _URL_RE = re.compile(r"(?i)\b(?:https?://|www\.)[A-Za-z0-9\-._~:/?#@!$&*+=%]+")
+# a link written without http(s):// but with a path: "syn-shopzone.example/pay". A bare host with no path stays a domain.
+_URL_PATH_RE = re.compile(
+    rf"(?i)(?<![\w@./\-:])((?:[a-z0-9][a-z0-9\-]*\.)+(?:{BARE_DOMAIN_TLDS}))(?![a-z0-9\-])(/[A-Za-z0-9\-._~:/?#@!$&*+=%]*)")
+# "[dot]", "(dot)", "{dot}" and the plain word " dot " written instead of the dot of a host name
+_DOT_BRACKET_RE = re.compile(r"(?i)\s*[\[({]\s*dot\s*[\])}]\s*")
+_DOT_WORD_RE = re.compile(rf"(?i)(?<=[a-z0-9\-])\s+dot\s+(?=(?:{BARE_DOMAIN_TLDS})(?![a-z0-9\-]))")
 _EMAIL_RE = re.compile(
     r"[A-Za-z0-9._%+\-]+(?:@|\s*[\[({]\s*at\s*[\])}]\s*)[A-Za-z0-9\-]+"
     r"(?:(?:\.|\s*[\[({]\s*dot\s*[\])}]\s*)[A-Za-z0-9\-]+)+", re.I)
@@ -161,6 +167,31 @@ def _negated(text: str, m: re.Match) -> bool:
 
 
 # ---- scanning ------------------------------------------------------------------------
+
+def _deobfuscate_hosts(scan: str) -> tuple[str, list[tuple[int, int]]]:
+    """Write `[dot]` / `(dot)` / ` dot ` as a plain dot, returning the new text and, for each of its characters, the
+    (start, end) of the original characters it stands for, so a span found in the new text maps back exactly.
+    The plain word ' dot ' counts only in front of a known ending (.example, .com, ...) after an ID-shaped word
+    (a hyphen, a digit or the synthetic 'syn' start), so 'polka dot com' is left alone."""
+    spans = [m.span() for m in _DOT_BRACKET_RE.finditer(scan)]
+    for m in _DOT_WORD_RE.finditer(scan):
+        word = scan[:m.start()].split()[-1] if scan[:m.start()].split() else ""
+        if re.search(r"[\d\-]", word) or word.lower().startswith("syn"):
+            spans.append(m.span())
+    spans.sort()
+    out, mp, pos = [], [], 0
+    for a, b in spans:
+        if a < pos:
+            continue
+        out.extend(scan[pos:a])
+        mp.extend((k, k + 1) for k in range(pos, a))
+        out.append(".")
+        mp.append((a, b))
+        pos = b
+    out.extend(scan[pos:])
+    mp.extend((k, k + 1) for k in range(pos, len(scan)))
+    return "".join(out), mp
+
 
 def _clean_tail(s: str) -> str:
     return s.rstrip(".,;:!?")
@@ -329,18 +360,26 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
         return any(s < se and e > ss for ss, se in secret_ranges)
 
     # -- URLs ---------------------------------------------------------------------
-    for m in _URL_RE.finditer(scan):
-        raw = _clean_tail(m.group(0))
-        v = validate_identifier("website_url", raw)
-        extra = {"host": v.normalized, "apk": bool(re.search(r"(?i)\.apk(?:$|[?#])", raw))}
-        hits.append(_make_hit("url", (m.start(), m.start() + len(raw)), message, sha,
-                              normalized=raw.lower(), validation=v.validation, note=v.note,
-                              synthetic=v.synthetic, extra=extra))
-        am = _APK_RE.search(raw)
-        if am:
-            hits.append(_make_hit("app_name", (m.start() + am.start(1), m.start() + am.end(1)), message, sha,
-                                  normalized=am.group(1).lower(), validation="unchecked",
-                                  note="Read from the .apk file name.", extra={"nested_in_url": True}))
+    scan2, back = _deobfuscate_hosts(scan)            # hosts written with [dot] / dot; spans map back to `text`
+
+    def orig(s2: int, e2: int) -> tuple[int, int]:
+        return back[s2][0], back[e2 - 1][1]
+
+    for rx in (_URL_RE, _URL_PATH_RE):
+        for m in rx.finditer(scan2):
+            raw2 = _clean_tail(m.group(0))
+            if not raw2:
+                continue
+            norm = normalize_url(raw2) or raw2.lower()        # no usable host: still reported, marked invalid
+            v = validate_identifier("website_url", raw2)
+            extra = {"host": v.normalized, "apk": bool(re.search(r"(?i)\.apk(?:$|[?#])", raw2))}
+            hits.append(_make_hit("url", orig(m.start(), m.start() + len(raw2)), message, sha, normalized=norm,
+                                  validation=v.validation, note=v.note, synthetic=v.synthetic, extra=extra))
+            am = _APK_RE.search(raw2)
+            if am:
+                hits.append(_make_hit("app_name", orig(m.start() + am.start(1), m.start() + am.end(1)), message, sha,
+                                      normalized=am.group(1).lower(), validation="unchecked",
+                                      note="Read from the .apk file name.", extra={"nested_in_url": True}))
 
     # -- emails ---------------------------------------------------------------------
     for m in _EMAIL_RE.finditer(scan):
@@ -457,12 +496,12 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
                               note="Remote-access app."))
 
     # -- bare domains (no https://) ---------------------------------------------------------------
-    for m in _BARE_DOMAIN_RE.finditer(scan):
+    for m in _BARE_DOMAIN_RE.finditer(scan2):
         if re.search(r"\.[A-Z][a-z]+$", m.group(1)):
             continue                              # "procurement.In 1964": a missing space after a full stop, not a domain
         v = validate_identifier("website_url", m.group(1))
         if v.validation == "valid":
-            hits.append(_make_hit("domain", (m.start(1), m.end(1)), message, sha, normalized=v.normalized,
+            hits.append(_make_hit("domain", orig(m.start(1), m.end(1)), message, sha, normalized=v.normalized,
                                   synthetic=v.synthetic))
 
     hits = _resolve_overlaps(hits, in_secret)

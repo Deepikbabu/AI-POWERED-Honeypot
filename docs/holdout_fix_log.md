@@ -84,3 +84,35 @@ UPI `synmegaloto at ybl`.
 **Limits.** The public SMS sets are single messages, so they cannot exercise the cross-message join or newline joins; those
 are covered only by the unit tests and the hold-out. An IFSC split across two messages is not handled. Still open on the
 hold-out (groups c and d, plus one handle look-alike `@admin`): links and domains, amounts, references, the wallet.
+
+## (c) Links and domains
+
+First-run misses (url recall 1 of 13, domain 1 of 2): links written without `http` but with a path
+(`syn-shopzone.example/pay`) were read as a bare domain, so each was a miss AND an extra; `www.` links kept `www.` and had
+no scheme; tracking junk (`?utm_source=..&fbclid=..`, `igshid`, `gclid`) was not removed and the whole link was
+lower-cased; hosts written `syn-bankkyc [dot] example` or `syn-tradeguru dot example` were not read.
+
+- **One normal form** (`validators.normalize_url`, the single copy): lower-case scheme and host, `www.` dropped, `https://`
+  added when no scheme was written, trailing slash and #fragment dropped, `[dot]`/`(dot)` as a dot, tracking parameters
+  (`utm_*`, `fbclid`, `gclid`, `igshid`, `msclkid`, `dclid`, `gbraid`, `wbraid`, `yclid`, `mc_eid`, `mc_cid`, `_ga`, `_gl`,
+  `ref_src`, `ref_url`) removed. **The path and the other query parameters keep the case they were typed in** (the old code
+  lower-cased everything). Convention chosen by me; the hold-out author's gold follows the same rule.
+- **Obfuscated hosts:** `[dot]`, `(dot)`, `{dot}` anywhere; the plain word ` dot ` only before a known ending (.example, .com,
+  .in ...) after an ID-shaped word (hyphen, digit or `syn`), so "polka dot com" is left alone. The rewrite is done on a
+  mapped copy of the text, so offsets still point at the original characters (`raw` keeps the `[dot]`).
+- **Links without http(s)://:** a host followed by a path is a **url**; a bare host with no path stays a **domain**; the host
+  of a link is not also reported as a domain.
+- A link with no usable host (`http://refund-powerKirari`) is still reported, marked invalid, as before.
+- Tests: `tests/test_links_domains.py` (43 cases incl. 12 look-alikes). With the `[dot]` rewrite removed 8 fail, with the
+  no-http rule removed 8 fail, with tracking removal off 12 fail.
+
+| Set | Before (b) | After (c) |
+|---|---|---|
+| Tuning set (29) | recall 100%, precision 100% | unchanged |
+| Hold-out (not blind) | recall 60.8% (73/120), precision 88.0% (73/83) | **recall 71.7% (86/120), precision 95.6% (86/90)**; url 13/13, domain 2/2; leaks 0; evidence checks failed 0; near-miss look-alikes wrongly extracted 1 of 28 |
+| india-spam-sms (20,010) | - | 0 new, 0 disappeared; 561 re-normalised, **all only because path/query case is now kept** (checked by script) |
+| ScamShield-IN (8,066) | - | 7 bare-domain hits became a url with its path (e.g. `hdfc-verify.in/update`, `t.me/...`); 31 `www.x` links now normalise to `https://x`; nothing lost or invented |
+
+Still open on the hold-out after (c): amounts (group d), 4 references (`KYC/2026/4471`, `SML/8841/26`, `SYN7000445566`,
+`LN/55/2026`), 1 Ethereum-style wallet, and the `@admin` handle look-alike. The references, the wallet and `@admin` are
+not in groups a to d; I will list them for approval rather than fix them without asking.

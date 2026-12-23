@@ -37,15 +37,29 @@ def run(repo: str, data: str, out: str) -> None:
 
 def diff(a: str, b: str, show: int) -> None:
     A, B = json.loads(Path(a).read_text(encoding="utf-8")), json.loads(Path(b).read_text(encoding="utf-8"))
-    key = lambda h: (h["id"], h["type"], h["normalized"])  # noqa: E731
     ca, cb = Counter(h["type"] for h in A["hits"]), Counter(h["type"] for h in B["hits"])
     print(f"{'type':<14}{'before':>8}{'after':>8}")
     for t in sorted(set(ca) | set(cb)):
         print(f"{t:<14}{ca[t]:>8}{cb[t]:>8}")
     print(f"{'ALL':<14}{len(A['hits']):>8}{len(B['hits']):>8}\nsecrets before {A['secrets']} after {B['secrets']}")
-    ka, kb = {key(h) for h in A["hits"]}, {key(h) for h in B["hits"]}
-    new = [h for h in B["hits"] if key(h) not in ka]
-    gone = [h for h in A["hits"] if key(h) not in kb]
+    # A hit is identified by message + type + the exact text matched. A different normalized value for the same
+    # text is a RE-NORMALISATION; a different type for the same message is a TYPE CHANGE.
+    raw = lambda h: (h["id"], h["type"], h["raw"])  # noqa: E731
+    ra, rb = {raw(h): h for h in A["hits"]}, {raw(h): h for h in B["hits"]}
+    renorm = [(ra[k], rb[k]) for k in ra if k in rb and ra[k]["normalized"] != rb[k]["normalized"]]
+    new = [h for k, h in rb.items() if k not in ra]
+    gone = [h for k, h in ra.items() if k not in rb]
+    new_ids = {(h["id"], h["raw"]): h for h in new}
+    changed = [(h, new_ids[(h["id"], h["raw"])]) for h in gone if (h["id"], h["raw"]) in new_ids]
+    changed_keys = {(o["id"], o["raw"]) for o, _ in changed}
+    new = [h for h in new if (h["id"], h["raw"]) not in changed_keys]
+    gone = [h for h in gone if (h["id"], h["raw"]) not in changed_keys]
+    print(f"\nRE-NORMALISED (same text, new normalized value): {len(renorm)}")
+    for o, n in renorm[:show]:
+        print(f"  {o['id']} {o['type']:<8} {o['raw']!r}\n      {o['normalized']!r} -> {n['normalized']!r}")
+    print(f"\nTYPE CHANGED (same text, other type): {len(changed)}")
+    for o, n in changed[:show]:
+        print(f"  {o['id']} {o['raw']!r}: {o['type']} -> {n['type']}")
     for title, lst in (("NEW hits (check each: real identifier or false match?)", new), ("hits that DISAPPEARED", gone)):
         print(f"\n{title}: {len(lst)}")
         for h in lst[:show]:

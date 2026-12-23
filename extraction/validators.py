@@ -106,6 +106,31 @@ def hostname_of(value: str) -> str | None:
     return host
 
 
+_TRACKING_PARAM = re.compile(r"(?i)^(?:utm_.*|fbclid|gclid|igshid|msclkid|dclid|gbraid|wbraid|yclid|mc_eid|mc_cid|_ga|_gl|ref_src|ref_url)$")
+
+
+def normalize_url(value: str) -> str | None:
+    """One normal form for a link, so the same page written two ways compares equal.
+
+    Lower-case scheme and host, `www.` dropped, `https://` added when no scheme was written, trailing slash and
+    #fragment dropped, `[dot]` / `(dot)` written as a dot, tracking parameters (utm_*, fbclid, gclid, igshid, ...)
+    removed. The path and the other query parameters are kept exactly as written (they can be case-sensitive).
+    None if there is no host."""
+    v = _DOT_WORD.sub(".", fold_digits(value.strip()))
+    m = re.match(r"(?i)^([a-z][a-z0-9+.\-]*)://", v)
+    scheme = m.group(1).lower() if m else "https"
+    host = hostname_of(v)
+    if not host:
+        return None
+    parsed = urlparse(v if m else "//" + v)
+    try:
+        port = parsed.port
+    except ValueError:
+        port = None
+    query = "&".join(p for p in parsed.query.split("&") if p and not _TRACKING_PARAM.match(p.split("=", 1)[0]))
+    return f"{scheme}://{host}{f':{port}' if port not in (None, 80, 443) else ''}{parsed.path.rstrip('/')}" + (f"?{query}" if query else "")
+
+
 def registrable_domain(host: str) -> str:
     parts = host.split(".")
     if len(parts) >= 3 and ".".join(parts[-2:]) in _TWO_LEVEL_SUFFIXES:
