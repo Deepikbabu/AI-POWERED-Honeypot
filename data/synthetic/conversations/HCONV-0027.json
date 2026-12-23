@@ -1,0 +1,77 @@
+{
+  "conversation_id": "HCONV-0027",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 45027",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0027-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello! We are hiring part-time hotel review raters. Earn ₹5,000 per day from home, no experience needed.",
+      "sha256": "3bc217dc518998376812d216cb66e5e411e16ac6f92633b86fda76928acd4b77"
+    },
+    {
+      "message_id": "HCONV-0027-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "What do I have to do?",
+      "sha256": "de6c69087a876dfb2014f0b6a94d78d771757fb88bd438a8e30a22289bf00129"
+    },
+    {
+      "message_id": "HCONV-0027-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Rate 10 hotels daily. Message our manager on WhatsApp +91 90000 45028 to start.",
+      "sha256": "830efcc4e7f703bc285dd29f860747b15eeab8249a518ce8b2389a2a117cc325"
+    },
+    {
+      "message_id": "HCONV-0027-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Is there any fee?",
+      "sha256": "8d284d4bf4de07726e5aa592f4a4dafba4c4240dfb77e5190d087527769d84f3"
+    },
+    {
+      "message_id": "HCONV-0027-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "A refundable activation of ₹2,000 is needed. Pay UPI synreviewpay2@okaxis and send the screenshot.",
+      "sha256": "f3f4a0e5784e065808baadcb556ab4ceb89ae4f8ec693780016dac8d902c7c58"
+    },
+    {
+      "message_id": "HCONV-0027-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Why pay first?",
+      "sha256": "63f43b58cefc9e320299c6135da8b99faac88018437c285cca0465a8ad9137f9"
+    },
+    {
+      "message_id": "HCONV-0027-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "It is a security deposit, returned with your first payout. Only today, limited slots.",
+      "sha256": "ab82dcbb7695e911759175b20cc9b83f9296fdaa02c6046cdc1c60b269fb86ff"
+    },
+    {
+      "message_id": "HCONV-0027-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "I will think about it.",
+      "sha256": "ac44aa889ee386ea95259d39ba4b662b3ce9d97a5cf5be6fcf03958ff1f6e287"
+    }
+  ]
+}

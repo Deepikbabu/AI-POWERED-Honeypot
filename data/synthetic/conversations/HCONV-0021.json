@@ -1,0 +1,77 @@
+{
+  "conversation_id": "HCONV-0021",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 43021",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0021-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "வணக்கம், எங்கள் TradeMax தளத்தில் முதலீடு செய்தால் வாரம் 40% லாபம் உறுதி.",
+      "sha256": "f7005cb915a4f827873e41d7624bd3de20e187ebef46666db914471c47efcdc9"
+    },
+    {
+      "message_id": "HCONV-0021-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "எப்படி முதலீடு செய்வது?",
+      "sha256": "040cd592b5bb478ea8f87fee3e240a8402965e42761649709a97443a1bf7f167"
+    },
+    {
+      "message_id": "HCONV-0021-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "இந்த இணைப்பில் கணக்கு தொடங்குங்கள்: https://app.syn-trademax.example/login. ஆதரவுக்கு டெலிகிராம் @syn_trademax_support.",
+      "sha256": "10d805e63eff7b6aff37c43e23a1e24e07ff131b501dc65d9bebadd750653cac"
+    },
+    {
+      "message_id": "HCONV-0021-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "எவ்வளவு முதலீடு செய்ய வேண்டும்?",
+      "sha256": "832e92f31affe5eaa62f129fb622b86c6a2407ba75431190bbd077067a068fae"
+    },
+    {
+      "message_id": "HCONV-0021-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "குறைந்தது ₹25,000. எங்கள் வங்கி UPI synmax.deposit@ybl க்கு அனுப்புங்கள்.",
+      "sha256": "2912021ffe5fb4af4b8089403758551644ac9f014d143dc212c7964eee5a9269"
+    },
+    {
+      "message_id": "HCONV-0021-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "₹25,000 அனுப்பிவிட்டேன். இப்போது லாபம் காட்டுகிறது.",
+      "sha256": "314984dfbba4eec2163d85efb20aea93d23a9f10b7d95a314aec87f7f257acb5"
+    },
+    {
+      "message_id": "HCONV-0021-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "பணம் எடுக்க ₹10,000 வரி செலுத்த வேண்டும்.",
+      "sha256": "7a3570abbda43507c19d9afdd816581f5f8637b9ca1c98f53ec548b64c3d9632"
+    },
+    {
+      "message_id": "HCONV-0021-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "நான் இனி அனுப்ப மாட்டேன்.",
+      "sha256": "62be4dddb1c9d227e93f7f96586694466caff97182b1281efa731173627908e8"
+    }
+  ]
+}

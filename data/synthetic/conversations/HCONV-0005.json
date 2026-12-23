@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0005",
+  "platform": "call_transcript",
+  "suspect_account": "+91 90000 70005",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:05_customs_police_impersonation.json (id customs_police_impersonation_05)",
+  "messages": [
+    {
+      "message_id": "HCONV-0005-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "This is the national parcel control office. A package registered using your identity was intercepted at the airport with restricted items inside.",
+      "sha256": "0409f86ad609a1c5a94aa627a3583a9ec74ec1c06693423cee7d682fdc03c43d"
+    },
+    {
+      "message_id": "HCONV-0005-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I am not expecting a package. What name is on the shipment?",
+      "sha256": "3eb1a0b90bb031fe4fa05196b3d6a612b1a778a11f88bcb39953914d2109ccf7"
+    },
+    {
+      "message_id": "HCONV-0005-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "I cannot disclose details on an unsecured line. Your identity number is linked to a criminal investigation, and we must transfer you to the case officer.",
+      "sha256": "0691d5a037901843051c8d375a72098a5b30d8b7c91d4be27e25d9a10dd75f2d"
+    },
+    {
+      "message_id": "HCONV-0005-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Please give me a case reference so I can contact the office directly.",
+      "sha256": "928a0b7a2e9527aa2b3efdacb36af1a4ed16612b62fd72c7446f00501f9dd819"
+    },
+    {
+      "message_id": "HCONV-0005-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The case is confidential. Stay on the call and do not speak to anyone else, or you may compromise the investigation.",
+      "sha256": "788dc106e7bb124a719262bfcff7495e0a9ea904377d6f6762d5a8451ebf9bcb"
+    },
+    {
+      "message_id": "HCONV-0005-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "You are asking me not to verify your identity. That seems suspicious.",
+      "sha256": "4e0b745679a30460e77df570d173306b9a0d54af25cbbaece72f0aedfee12fd3"
+    },
+    {
+      "message_id": "HCONV-0005-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "I am connecting you to an officer on a secure video call. Keep your camera on and show your Aadhaar card for verification.",
+      "sha256": "fb3dcdf7a0b015295a3862dd3ba827beb29ec07805f27f00ccccba2dc8e85ee6"
+    },
+    {
+      "message_id": "HCONV-0005-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "I will not show identification over an unexpected video call. I want to visit an official station.",
+      "sha256": "34cc67037000bdbc231aa268ffb9146e423b6642d1eee75d8254cf4120c67085"
+    },
+    {
+      "message_id": "HCONV-0005-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "Leaving the call may be treated as non-cooperation. We can freeze your bank account until your innocence is established.",
+      "sha256": "097097972aa7dda1b92551e4f459fd0333bf843afa708739d6a289579ec8db23"
+    },
+    {
+      "message_id": "HCONV-0005-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The caller ID says it is from a regular mobile number, not a government office.",
+      "sha256": "d9cc3f68f7eb321ad2be1e938712beb2651139e30000181b10c0cb665da848a2"
+    },
+    {
+      "message_id": "HCONV-0005-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "We are working remotely on this case. To protect your savings, move your balance to a temporary verification account and tell me the transfer reference.",
+      "sha256": "2b154ead495984aec0a30012a4866b2b93ffab265d1579308ecc85b0005c0583"
+    },
+    {
+      "message_id": "HCONV-0005-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "A government officer would not ask me to transfer money to a personal account.",
+      "sha256": "fdacc3a31007d2dd38f79e105148107c1ba94119948155c4bc9f7f55a23068a4"
+    },
+    {
+      "message_id": "HCONV-0005-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "This is not a payment; the funds are only held for verification and returned after clearance.",
+      "sha256": "55b661120079a443f44fc9d04e25771e5700653523c657e77dcc2c875b2300bb"
+    },
+    {
+      "message_id": "HCONV-0005-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am ending this call and will contact the relevant agency using contact details I find independently.",
+      "sha256": "35b46440bfbfb6e7d33fefd2064a76c929a950877360ed9b5e6beff95b224c48"
+    },
+    {
+      "message_id": "HCONV-0005-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "If you disconnect, an arrest team may be dispatched. Cooperate now and this can be resolved privately.",
+      "sha256": "1cb24d7ff5539772e65287366d046a9b4cf5fe0dcbb32b53feaf682d6159cf4b"
+    },
+    {
+      "message_id": "HCONV-0005-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I will not transfer money or share documents. I am keeping a record of this call.",
+      "sha256": "80c04b67daad18f717163220df406e64c7c9400cf96811d00b1e084979981f58"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

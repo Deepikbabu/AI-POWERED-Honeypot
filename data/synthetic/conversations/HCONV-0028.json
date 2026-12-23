@@ -1,0 +1,45 @@
+{
+  "conversation_id": "HCONV-0028",
+  "platform": "telegram",
+  "suspect_account": "@syn_decoy_hr",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0028-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Congratulations, you are shortlisted for a task job. Earn ₹3,500 daily.",
+      "sha256": "9e53313b946046d2576a107684a4009fde8c8a4a9a87bbfae54a68db613edd9e"
+    },
+    {
+      "message_id": "HCONV-0028-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "What is the process?",
+      "sha256": "a213b68508d19db3dd8a55335f52b61b05a61ada0d496c8361d52d388a25a558"
+    },
+    {
+      "message_id": "HCONV-0028-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Pay a ₹1,200 registration fee to synvijay785@ybl to start.",
+      "sha256": "fdaac0929f85d53919b24e2b1b47b3d6e7bbb8d73bc9ddec2b1fc1476b8a35fa"
+    },
+    {
+      "message_id": "HCONV-0028-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "I will check first.",
+      "sha256": "7b7070281b660b8da4b64b6bb026a6fdd39ab631b2a2f32f612f8fb47f912e0c"
+    }
+  ]
+}

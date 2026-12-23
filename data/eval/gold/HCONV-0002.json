@@ -1,0 +1,43 @@
+{
+  "conversation_id": "HCONV-0002",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "call_transcript",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 3,180",
+      "normalized": 3180,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0002-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 3,180",
+      "normalized": 3180,
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0002-M010",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [
+    {
+      "type": "upi_pin",
+      "message_index": 11
+    }
+  ],
+  "secrets_seen": []
+}

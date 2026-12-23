@@ -1,0 +1,101 @@
+{
+  "conversation_id": "HCONV-0014",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "call_transcript",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "reference",
+      "raw": "NPIU-771-204",
+      "normalized": "NPIU-771-204",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0014-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 77062",
+      "normalized": "+919000077062",
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HCONV-0014-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "account ending 4812",
+      "normalized": "4812",
+      "message_index": 10,
+      "partial": true,
+      "optional": true,
+      "note": "Only the last 4 digits are given.",
+      "source_role": "victim",
+      "message_id": "HCONV-0014-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0002190",
+      "normalized": "SYNR0002190",
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0014-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 2,40,000",
+      "normalized": 240000,
+      "message_index": 11,
+      "source_role": "suspect",
+      "message_id": "HCONV-0014-M011",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 2,40,000",
+      "normalized": 240000,
+      "message_index": 12,
+      "source_role": "victim",
+      "message_id": "HCONV-0014-M012",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 85,000",
+      "normalized": 85000,
+      "message_index": 13,
+      "source_role": "suspect",
+      "message_id": "HCONV-0014-M013",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "vikram.rao.investigation@parcel-case.example",
+      "normalized": "vikram.rao.investigation@parcel-case.example",
+      "message_index": 17,
+      "source_role": "suspect",
+      "message_id": "HCONV-0014-M017",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 240000,
+    "evidence_message_index": 12,
+    "note": "'I sent Rs 2,40,000 from my savings account.'"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

@@ -1,0 +1,85 @@
+{
+  "conversation_id": "HCONV-0017",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 53183",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0017-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "வணக்கம்! உங்களுக்கு ₹2,00,000 உடனடி கடன் அனுமதிக்கப்பட்டுள்ளது. சம்பள சீட்டு தேவையில்லை.",
+      "sha256": "d56bf0da1be58d070200ec37c9c3dabad4bd954564e3b3656e844dace617069d"
+    },
+    {
+      "message_id": "HCONV-0017-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "நான் கடனுக்கு விண்ணப்பிக்கவில்லையே. எந்த நிறுவனம்?",
+      "sha256": "e03e37450d77d401efd32f0e9083bb58ca3f1910e1a2713ab9e39287c09f1bfa"
+    },
+    {
+      "message_id": "HCONV-0017-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "எங்கள் செயலி RupeeFast. மேலும் விவரங்களுக்கு என் எண் 9000O53183 க்கு வாட்ஸ்அப் செய்யுங்கள்.",
+      "sha256": "92f37394b67e4caf74a9f2578bf6f1dfe878383edeb2839e430f182e7eda4815"
+    },
+    {
+      "message_id": "HCONV-0017-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "suspect",
+      "text": "செயலியை இங்கே பதிவிறக்கவும்: https://syn-rupeefast.example/rupeefast.apk",
+      "sha256": "a425eeab678d6993759e9b27e24cec23c7a4bb49a387bf1ee342002612a5266e"
+    },
+    {
+      "message_id": "HCONV-0017-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "கடன் வழங்கும் முன் ₹3,500 செயலாக்கக் கட்டணம் செலுத்த வேண்டும். கணக்கு எண் 900000551234, IFSC: SYNR0000214, பெயர்: RupeeFast Services.",
+      "sha256": "afb0da6f9467337aebea3446cebf25968051e966e08cd94c95a3493437a5f1c7"
+    },
+    {
+      "message_id": "HCONV-0017-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "கட்டணம் முதலில் கட்டுவது ஏன்? இது மோசடி போல் தெரிகிறது.",
+      "sha256": "29f8f4a327e0a86eb500a0366501ee2666be5420c99f5ea709fbd3d216d77c4f"
+    },
+    {
+      "message_id": "HCONV-0017-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "இல்லை, இது திரும்பப் பெறக்கூடியது. இன்றே கட்டாவிட்டால் கடன் ரத்தாகும்.",
+      "sha256": "e4206c72b54b5f5480dc1abebd29ded39874d0b59f10c0973f1a7c55fbad9c4c"
+    },
+    {
+      "message_id": "HCONV-0017-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "நான் ₹3,500 அனுப்பிவிட்டேன், கடன் வரவில்லை.",
+      "sha256": "e2094bef163078e57f5469d941534ee7eabaf2aff44c282b57a682b351f0e1c6"
+    },
+    {
+      "message_id": "HCONV-0017-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "அடுத்து ₹6,000 காப்பீட்டுக் கட்டணம் செலுத்துங்கள்.",
+      "sha256": "d4a7f9206ea9887d1500a94304bed9382e4973d3c458d28eb2c7f0832c4f92a2"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "conversation_id": "HCONV-0017",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹2,00,000",
+      "normalized": 200000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "9000O53183",
+      "normalized": "+919000053183",
+      "message_index": 3,
+      "note": "Letter O written for zero; overlaps complaint S1-004.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "app_name",
+      "raw": "RupeeFast",
+      "normalized": "rupeefast",
+      "message_index": 3,
+      "optional": true,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "url",
+      "raw": "https://syn-rupeefast.example/rupeefast.apk",
+      "normalized": "https://syn-rupeefast.example/rupeefast.apk",
+      "message_index": 4,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M004",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹3,500",
+      "normalized": 3500,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "900000551234",
+      "normalized": "900000551234",
+      "message_index": 5,
+      "note": "Shared with HCONV-0018 and complaint X1-001.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0000214",
+      "normalized": "SYNR0000214",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹3,500",
+      "normalized": 3500,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HCONV-0017-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹6,000",
+      "normalized": 6000,
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HCONV-0017-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 3500,
+    "evidence_message_index": 8,
+    "note": "'₹3,500 அனுப்பிவிட்டேன்' (I sent)."
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

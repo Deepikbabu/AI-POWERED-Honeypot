@@ -1,0 +1,61 @@
+{
+  "conversation_id": "HCONV-0018",
+  "platform": "sms",
+  "suspect_account": "+91 90000 46018",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0018-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Dear customer, ungal bank KYC expire aagiduchu. 24 mani neram-la update pannala-na account block aagum. Link: https://syn-kycupdate.example/verify",
+      "sha256": "7c8e206100d2ef2f263760acfaccb2c74f4bf2260e09aba7c762b9a0d0f9f87a"
+    },
+    {
+      "message_id": "HCONV-0018-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "Idhu real bank message-a? Link safe-a?",
+      "sha256": "711ee8714a00addaf4a5a0ecd9f36513eb716741700cfed64d865370dd54f8d4"
+    },
+    {
+      "message_id": "HCONV-0018-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Yes sir. Update-kku ₹10 verification charge. Intha account-ku pannunga: A/C 9000 0055 1234, IFSC SYNR0000214. Appuram OTP varum, adha share pannunga.",
+      "sha256": "47e9817b4dd1cdede39b3aafa93772e6be604aa230ef6c02624ce9d975ee64b2"
+    },
+    {
+      "message_id": "HCONV-0018-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "OTP 482913 vandhuruku, aana share pannamaaten. Naan bank branch poren.",
+      "sha256": "4471ced55946cfc0a7fee0512bffa55b489abe1907411fccfe70a042711174ce"
+    },
+    {
+      "message_id": "HCONV-0018-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Branch ponaa late aagum sir, ippove OTP anuppunga, illana account freeze.",
+      "sha256": "5a2263251c39930e6b1b44804a6509683cf2209f9ae1d9a55dca43ba046f1cce"
+    },
+    {
+      "message_id": "HCONV-0018-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Illa, naan block pannitten.",
+      "sha256": "a3e806dca81df9c2077ef53a888c6be9788061b6cd70891c0d2e83c4e1b9a00c"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0008",
+  "platform": "sms",
+  "suspect_account": "+91 90000 70008",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:08_lottery_prize_fee.json (id lottery_prize_fee_08)",
+  "messages": [
+    {
+      "message_id": "HCONV-0008-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Congratulations! Your mobile number has been selected in the International Customer Rewards draw. You have won Rs 18,50,000.",
+      "sha256": "b95ebee4bb591abe9608fceadce6d1ae691e1244e6ffd597ed88c4cbc09b24a8"
+    },
+    {
+      "message_id": "HCONV-0008-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I did not enter a competition. Where did the draw take place?",
+      "sha256": "d6dd88d25da4b97bb9986cf2d6f5d21c6f1fc096387eca96f79a87c289faf88b"
+    },
+    {
+      "message_id": "HCONV-0008-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "It was a promotional draw for messaging app users. We will deliver the prize after identity confirmation.",
+      "sha256": "80543d6bffde550279adc48be43dd421540deab0c167921ecf9408c5b5dc6489"
+    },
+    {
+      "message_id": "HCONV-0008-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Can you send official terms and the organizer's registered company details?",
+      "sha256": "81b4e77cfdcf3865aefc7a37d30887e79b8a79adfc4abb706f972a5d78881b0f"
+    },
+    {
+      "message_id": "HCONV-0008-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The certificate is ready, but we need your full name, home address, bank name, and a copy of your identity card.",
+      "sha256": "79fac17df6e70c106329e1f00a191c50e571646a1ac7503a13c25437ccb5e6fc"
+    },
+    {
+      "message_id": "HCONV-0008-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "I am not comfortable giving that information for a contest I never joined.",
+      "sha256": "64d23b3fc00904ad1c03c2fb5e85ef0b9253e7b52b3c9f6a5a4ac37288df40e3"
+    },
+    {
+      "message_id": "HCONV-0008-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "We understand. We can first send a claim certificate. The refundable courier and stamp fee is Rs 4,600.",
+      "sha256": "c5becb0c351420241d3adfcd1381866a9d3847bcbbdb3114fe5e287ca17b712e"
+    },
+    {
+      "message_id": "HCONV-0008-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Why would I pay to receive a prize?",
+      "sha256": "f8753d7a945abc12e464ce78fc953bc63c2c17f006f27876c8a063151bf1168e"
+    },
+    {
+      "message_id": "HCONV-0008-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "It is required for tax clearance. Once paid, the full amount is credited to your bank within one business day.",
+      "sha256": "c66f98926b42545a726283622efe715307246848607ef2d6dc4919fff0c78b01"
+    },
+    {
+      "message_id": "HCONV-0008-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The payment QR code shows a personal name rather than the company you mentioned.",
+      "sha256": "2b3e5a80b7e2ce7ead2048cd2c996c8b603cddc1fbf5c8647219902952985f9e"
+    },
+    {
+      "message_id": "HCONV-0008-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Our claims officer uses a temporary account. After the first fee, you will receive a tax receipt and transfer reference.",
+      "sha256": "bf4442eb50e1175926dcb7de5ec298d9edb07d1e027f7995605d38f8f3bb9eec"
+    },
+    {
+      "message_id": "HCONV-0008-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "A second message now asks for Rs 9,200 for an international remittance certificate.",
+      "sha256": "1e1d2b2b737b123453186b479f5fb67af5bbfa9e6b7942e9f226806be236a19b"
+    },
+    {
+      "message_id": "HCONV-0008-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "That fee is refundable too. The prize cannot be divided, so settle it now or the award will pass to the next winner.",
+      "sha256": "b297652b590848a48beb96ff2910b5e985d0d43bab9629732dd43b44b2dd2bf6"
+    },
+    {
+      "message_id": "HCONV-0008-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I will not pay more fees. Please provide the organizer's official website so I can verify it.",
+      "sha256": "f480806e42e02c758ac92de3680cb645c7249055af7db9e71f1a9c8bbefdb514"
+    },
+    {
+      "message_id": "HCONV-0008-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "There is no time for verification. Your certificate will be void if payment is not received in thirty minutes.",
+      "sha256": "33baa7efe03e46793b0b797f1529b542e50a14559d937ac051e7feb74f7fa91d"
+    },
+    {
+      "message_id": "HCONV-0008-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I am blocking this number and will report the messages as a prize scam.",
+      "sha256": "7f40b535a463d7666600b8f7133998022c789e24a9984c9a37230cf952574eff"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

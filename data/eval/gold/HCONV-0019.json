@@ -1,0 +1,73 @@
+{
+  "conversation_id": "HCONV-0019",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "call_transcript",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "phone",
+      "raw": "+91 ௯௦௦௦௦ ௬௧௨௩௪",
+      "normalized": "+919000061234",
+      "message_index": 3,
+      "note": "Tamil digits.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0019-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "syn.cbi.officer@police-verify.example",
+      "normalized": "syn.cbi.officer@police-verify.example",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0019-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஒன்பது லட்சம் ரூபாய்",
+      "normalized": 900000,
+      "message_index": 5,
+      "optional": true,
+      "note": "Amount in Tamil words (nine lakh).",
+      "source_role": "suspect",
+      "message_id": "HCONV-0019-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஒன்பது லட்சம் ரூபாய்",
+      "normalized": 900000,
+      "message_index": 6,
+      "optional": true,
+      "note": "Amount in Tamil words (nine lakh).",
+      "source_role": "victim",
+      "message_id": "HCONV-0019-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹2,50,000",
+      "normalized": 250000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0019-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 900000,
+    "evidence_message_index": 6,
+    "note": "'ஒன்பது லட்சம் ரூபாய் அனுப்பிவிட்டேன்' (I sent nine lakh rupees)."
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

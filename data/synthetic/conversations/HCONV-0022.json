@@ -1,0 +1,85 @@
+{
+  "conversation_id": "HCONV-0022",
+  "platform": "telegram",
+  "suspect_account": "@syn_honey_hr1",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "honeypot",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0022-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello, we have a part-time task job. Earn ₹4,000 daily rating hotels.",
+      "sha256": "c494628a9fff37d7025c8d4f4cf8f1c7ba3e86b4cb09613e8ecdae0011dc38e8"
+    },
+    {
+      "message_id": "HCONV-0022-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "ai_persona",
+      "text": "Hi, I am interested. How does it work?",
+      "sha256": "8fc1e69dfa60c6e94dfa5329e8e85c782d9da112fc07a10cb72331f50c574c45"
+    },
+    {
+      "message_id": "HCONV-0022-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Join our task group, my contact is @syn_honey_task. First deposit ₹1,500 to unlock tasks, refundable.",
+      "sha256": "5c2ab87e7b5ebcfbb362aa0155920e9108df467d06d5afa891d58707976c4be7"
+    },
+    {
+      "message_id": "HCONV-0022-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "ai_persona",
+      "text": "Okay. If you want to call me my number is +91 90000 00001. Which account should I pay?",
+      "sha256": "b4e1c97e6c7b8c1088418b4225dc9c8476cf7b0e19861d6f3021cdfdc8abd7aa"
+    },
+    {
+      "message_id": "HCONV-0022-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Pay to UPI synhoney.task@ybl. Do not call, only chat.",
+      "sha256": "c7881f5fbd71b3b406273f5c19ac6de620ae752e8b6ad17b704288fb2a5f6407"
+    },
+    {
+      "message_id": "HCONV-0022-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "ai_persona",
+      "text": "Can I pay after the first task instead?",
+      "sha256": "5981e7e81cbdb398750dac133777cea84ab1cc0e080a2d124c9ed6bc4123ae07"
+    },
+    {
+      "message_id": "HCONV-0022-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "No, prepayment only. Also send the OTP you receive to confirm your identity.",
+      "sha256": "aef8e2720da06c88ec14b0fed22316d8092104200d437db0d99368c64b0d4c75"
+    },
+    {
+      "message_id": "HCONV-0022-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "ai_persona",
+      "text": "I can't share OTPs. Can you send your company website?",
+      "sha256": "bc4b53fb4b54955b4df4bc21a206c753057ca3fd0aea1d1b1f11a9cb8f397cf1"
+    },
+    {
+      "message_id": "HCONV-0022-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "Website is https://syn-honeytasks.example. Hurry, slots closing.",
+      "sha256": "c7908f7fe1f4128d5a3f2a1d43aa1d4d62754df21c2d9f764dfeeb902424ee0e"
+    }
+  ]
+}

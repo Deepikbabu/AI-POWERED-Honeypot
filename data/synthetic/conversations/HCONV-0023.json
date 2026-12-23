@@ -1,0 +1,77 @@
+{
+  "conversation_id": "HCONV-0023",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 44023",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "honeypot",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0023-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Sir, instant loan ₹1,00,000 approved. Only ₹2,000 processing fee.",
+      "sha256": "7641fc27bdde34d96eb0c8b0513d57f7543d52fa0c09df7f9627d3d27e9173d8"
+    },
+    {
+      "message_id": "HCONV-0023-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "ai_persona",
+      "text": "I am interested. How do I pay the fee?",
+      "sha256": "0f7cc5d96edc5e40a2062617b1cd846b25969e292a47122c2654db98effb2d37"
+    },
+    {
+      "message_id": "HCONV-0023-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "UPI synloanquick@okaxis. Our site: https://syn-quickloan.example/apply",
+      "sha256": "ca19c86bd90d5cc2b9f32ff5201c7c7720e96190bc596686c20cddea932d01c5"
+    },
+    {
+      "message_id": "HCONV-0023-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "ai_persona",
+      "text": "I will pay from my account 9000 0000 1111, IFSC SYNR0000001. Is that fine?",
+      "sha256": "e150cbaa6e1de15aca94a9e0bd9c817ba6618838085c73414bbcfd98c3841358"
+    },
+    {
+      "message_id": "HCONV-0023-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Yes fine. Send screenshot after payment.",
+      "sha256": "8833b43163207f5e750a1a38988b801d7a28829ccfe636f7d3b43cb878a68b66"
+    },
+    {
+      "message_id": "HCONV-0023-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "ai_persona",
+      "text": "Which name will show on the UPI?",
+      "sha256": "55d82bf506e5652593549ad05f29f63e4f25a6af566d39112f65e8cce51f31ab"
+    },
+    {
+      "message_id": "HCONV-0023-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Quick Loan Desk. Also share Aadhaar number to finish KYC.",
+      "sha256": "623ae15b39750adaac6d7942409def7ee532273e66f789948da003bb95373789"
+    },
+    {
+      "message_id": "HCONV-0023-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "ai_persona",
+      "text": "I will not share Aadhaar over chat. Please send the agreement first.",
+      "sha256": "8d84a8f562eb95d103db4c2962aedf3e945cc6e9a5de7f1812a70b17d31de060"
+    }
+  ]
+}

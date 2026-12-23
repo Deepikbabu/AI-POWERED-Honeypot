@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0006",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70006",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:06_advance_fee_loan.json (id advance_fee_loan_06)",
+  "messages": [
+    {
+      "message_id": "HCONV-0006-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Your personal loan application has been pre-approved for Rs 4,00,000. No salary slip or credit check is required.",
+      "sha256": "09d60712086dc810a73042565f23fb0b72bdb980509e576c1783320f4d1893c0"
+    },
+    {
+      "message_id": "HCONV-0006-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I did not apply today. Which lender is offering this loan?",
+      "sha256": "80f4cbd178a33d8a3f04f72bda913ad05b570c7270aa911c115d4b771e870dfd"
+    },
+    {
+      "message_id": "HCONV-0006-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "We work with a panel of digital lenders. Your mobile number qualified through our instant approval programme.",
+      "sha256": "fa816972d995ef24026ad36f4a248f235add01de9ad3374a8d59d89e2a03057a"
+    },
+    {
+      "message_id": "HCONV-0006-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Please send the lender's legal name, interest rate, and repayment schedule.",
+      "sha256": "9ce983efc5c75ac77ed6af62715ecaa563e5d6c84556c52708e0c9087b9a410f"
+    },
+    {
+      "message_id": "HCONV-0006-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Those documents are generated after KYC. Send photographs of your Aadhaar, PAN, and a selfie holding both documents.",
+      "sha256": "67cad4193219a2e70d047b704ba1bd074677be72e9f4ef17c8b0323717bf5110"
+    },
+    {
+      "message_id": "HCONV-0006-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "I don't want to send identity documents to an unknown number.",
+      "sha256": "f15d5ce2e11acb49730b9ab47ed7f1b4d8e26a88a8938b51825cea239fe60efd"
+    },
+    {
+      "message_id": "HCONV-0006-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Your loan is ready, but the file needs a refundable insurance stamp of Rs 2,450 before disbursement.",
+      "sha256": "b9f18fba9e79a22eed3bcf03c2776041c12ded91a527dc40c98bd8b7b9413968"
+    },
+    {
+      "message_id": "HCONV-0006-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Why is a fee required before the loan agreement is issued?",
+      "sha256": "8f061ed5caa9e06565d1405df0808c9d66dbc48a72abd33cbd80aa2d63413919"
+    },
+    {
+      "message_id": "HCONV-0006-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "It is a government processing requirement. Pay it to the account I message you and the amount will be released within ten minutes.",
+      "sha256": "56c0a58fface6ac719d840d3804a1f0cf76c4e722cf5ea4870ebbe964fef0525"
+    },
+    {
+      "message_id": "HCONV-0006-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The account holder name is an individual, not a lender.",
+      "sha256": "78b8862072134b496d49ac119caf3557d3744343c6c26d44d731b606000aa034"
+    },
+    {
+      "message_id": "HCONV-0006-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Our local agent collects fees for faster processing. I can also add a small file-opening charge and return both with the loan.",
+      "sha256": "a27944dd0010aa1c37b8797e1af4707df634e972537a71d08c13231e29bb55e6"
+    },
+    {
+      "message_id": "HCONV-0006-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "Now you are asking for a second fee. I will not pay without official loan documents.",
+      "sha256": "246c222c34f6cc8aa06998e2e870188420768f6079f57ddb882aa0f7a22c44c1"
+    },
+    {
+      "message_id": "HCONV-0006-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "The system will cancel the approval in fifteen minutes, and your credit profile may be marked as rejected.",
+      "sha256": "c491076a57087c91756e1c02baef6dbe7cc4e7c29ff995e107fd66d5ebb0a1b4"
+    },
+    {
+      "message_id": "HCONV-0006-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I will check directly with regulated lenders through their official websites.",
+      "sha256": "added1012ef12975becd13250eeffbeab6d5d089d1dc4d2bb75dd8d5c772a8f0"
+    },
+    {
+      "message_id": "HCONV-0006-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "You have already been selected, so there is no need to apply elsewhere. Just send the payment confirmation.",
+      "sha256": "702ace222000379f523340512abdce4618f06d1f32e6efe54d4b31cca2bbbf8b"
+    },
+    {
+      "message_id": "HCONV-0006-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "Please stop messaging me. I will report any misuse of my phone number or documents.",
+      "sha256": "ebf6b60f177e6cb6987207e354f791bb7d1f00953eb8da2ce92503fb7ca5d406"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

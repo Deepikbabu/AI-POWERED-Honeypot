@@ -1,0 +1,126 @@
+{
+  "conversation_id": "HCONV-0001",
+  "platform": "call_transcript",
+  "suspect_account": "+91 90000 70001",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:01_bank_account_phishing.json (id bank_account_phishing_01)",
+  "messages": [
+    {
+      "message_id": "HCONV-0001-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Good morning. I am calling from the bank's account security department. We detected a login attempt from another city last night.",
+      "sha256": "c825b1f040e5e60d062a18e8e34057f9e987740fc38a785d203e15ef6b0aca68"
+    },
+    {
+      "message_id": "HCONV-0001-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I was at home and did not log in anywhere unusual. Is my money safe?",
+      "sha256": "d59ab26a1f166358245d3811ff078cce342d66f63c50a4bbac8592e5d590bee6"
+    },
+    {
+      "message_id": "HCONV-0001-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "The account is temporarily protected, but we must verify your identity before the system releases the hold. Did you receive an alert SMS?",
+      "sha256": "0c7635ad61b4e76da73b5b4798f264257821c5bf0b4f44025e67a6e8c52ba92f"
+    },
+    {
+      "message_id": "HCONV-0001-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "I received a text saying there was a new device, but it had a link in it. I didn't open it.",
+      "sha256": "148f3c8faed2015b0e09ea0cd3578f432d7285ad3f7acfba780eb51e0d439845"
+    },
+    {
+      "message_id": "HCONV-0001-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "That is the old alert. I will send you the official verification page now. Open it while we are on the phone so I can guide you.",
+      "sha256": "57276c0b4762dd5e574de4ff77c8ebe7d004104b2ba0dff881f72bdd48dade5b"
+    },
+    {
+      "message_id": "HCONV-0001-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "The web address looks different from the one on my bank card.",
+      "sha256": "5104682d45c5fae4f168386e0b854d14c593be3b94e61112f76bf921c191acdd"
+    },
+    {
+      "message_id": "HCONV-0001-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "We use a secure partner portal. Enter your customer ID and debit card details, including the expiry date, so the account can be matched.",
+      "sha256": "202b5407387d94b3a7994a39e0b43321f96179e624c7dcd05a7be51acffa6253"
+    },
+    {
+      "message_id": "HCONV-0001-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "I don't think I should enter my card number on a link from a text message.",
+      "sha256": "5a7a46a1d80fdfd21bfcccce97e75fa65fe66f74ba1855bf862b6cefac26b9be"
+    },
+    {
+      "message_id": "HCONV-0001-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "If you delay, the suspicious device can complete the transfer. The portal will send a one-time password to confirm the cancellation.",
+      "sha256": "75f9cfb8e409cf4932884139954e38c3cda305f4715ec0f4c71d6bf1243fbad2"
+    },
+    {
+      "message_id": "HCONV-0001-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "An SMS just arrived with an OTP. It says not to share it with anyone.",
+      "sha256": "655d40d816015ecc05c65a4dd690586478d0b01729beb4075ae74e184e0493de"
+    },
+    {
+      "message_id": "HCONV-0001-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "That warning is automatic. Read the code to me so I can block the login before the countdown ends.",
+      "sha256": "33c202f11cc41885580e4ed92a52deb616d34bc3250c1bfac8e57cc529e72a60"
+    },
+    {
+      "message_id": "HCONV-0001-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I will hang up and call the number printed on my bank card.",
+      "sha256": "0ae27f86cdba84de43458cb9011c2e0d840f4758e1bc6868806ccceec8f85a4c"
+    },
+    {
+      "message_id": "HCONV-0001-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "Do not disconnect; the other line may put you in a queue and the transfer could go through first.",
+      "sha256": "e4f4372577349fd1757acf675faa867778c2c29af22cc51af77bbdcd252f55c4"
+    },
+    {
+      "message_id": "HCONV-0001-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am not sharing an OTP or card details. I will contact the bank through its official app.",
+      "sha256": "dad138612fc5694a61cb90cc797e716dae8a64aecfdeffdec8464a83c225de7c"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

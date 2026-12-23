@@ -1,0 +1,41 @@
+{
+  "conversation_id": "HCONV-0009",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "reference",
+      "raw": "884291",
+      "normalized": "884291",
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HCONV-0009-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [
+    {
+      "type": "recovery_code",
+      "message_index": 7
+    },
+    {
+      "type": "recovery_code",
+      "message_index": 11
+    },
+    {
+      "type": "recovery_code",
+      "message_index": 15
+    }
+  ],
+  "secrets_seen": []
+}

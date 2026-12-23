@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0009",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70009",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:09_email_recovery_code.json (id email_recovery_code_09)",
+  "messages": [
+    {
+      "message_id": "HCONV-0009-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Security notice: We detected a login attempt to your email from an unfamiliar device. Your mailbox may be disabled for protection.",
+      "sha256": "30016ad056b9da73c6d5405ee4e15f7dc5a31322938072d289ee9774277a6acc"
+    },
+    {
+      "message_id": "HCONV-0009-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I did not try to sign in. I can check my account through the official app.",
+      "sha256": "a186e00a11f94fa429bb7cd42ecd52afa2f139d9eafe6a49b20fdd4f555e1ce9"
+    },
+    {
+      "message_id": "HCONV-0009-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "I am a support technician assigned to the incident. The app may take time to update, so I can secure it manually.",
+      "sha256": "2b169d571eaa61a1b687e73a56f768a5b4db82dac3e76555abec4688509d7838"
+    },
+    {
+      "message_id": "HCONV-0009-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "How did you get this number? I did not contact support.",
+      "sha256": "7677a80b13e82dd80926df28d6f81e48076efa97c855f681371dca4b9e0f2c4b"
+    },
+    {
+      "message_id": "HCONV-0009-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The recovery number is listed in your profile. I have triggered a six-digit verification code to confirm ownership.",
+      "sha256": "88b28a254a455834921f80baadccf4e2c1b6f3288623e48f67d9e438c054bb9b"
+    },
+    {
+      "message_id": "HCONV-0009-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "I received a code, and the text says support will never ask me to share it.",
+      "sha256": "9b36f861c9a602a20cf8ed144856b82186a748c59a8d744b91133f6316ec56ef"
+    },
+    {
+      "message_id": "HCONV-0009-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "That warning is generic. I need the code to cancel the suspicious session before it changes your password.",
+      "sha256": "1b48f2eeaa3f9e5208a492f95299eaa6aaf9144fca95c6917234fee61d02b788"
+    },
+    {
+      "message_id": "HCONV-0009-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Can you give me a ticket number that I can verify on the official support page?",
+      "sha256": "ce23ce23cf2ac86419ffa1b3ca876d7ae2f73ec80a20c2bafa2c2a13b259c79d"
+    },
+    {
+      "message_id": "HCONV-0009-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "Ticket 884291. The case is time-sensitive, and if you leave the chat, the recovery request will expire.",
+      "sha256": "4c9fa10d1e39000dd0873a19b629bb2ab106157083717c2b0150cb20cf24f583"
+    },
+    {
+      "message_id": "HCONV-0009-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The code message says it was requested for a password reset, not a security cancellation.",
+      "sha256": "dacbf3e6f5fc785136b5094bd2660e890a6f6753c5ac7b408ddb0590b1989569"
+    },
+    {
+      "message_id": "HCONV-0009-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "That is how the system confirms control. Send the code now and I will stop the reset.",
+      "sha256": "3633a678240a5e2cf0358f0b9dd23b69529596dd463abe488942aac77affad64"
+    },
+    {
+      "message_id": "HCONV-0009-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I will not share the code. I am changing my password directly in the app and reviewing active sessions.",
+      "sha256": "468b77576aab00b15d1369f5d203eb1dc5315051176eff43e0594fb53eb41527"
+    },
+    {
+      "message_id": "HCONV-0009-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "Do not change it yourself while we are handling the case; it could lock the recovery process.",
+      "sha256": "be3f94cbbd5fdfba89b7c89b14107138f807f9df8f4634331e7363ec709fb66e"
+    },
+    {
+      "message_id": "HCONV-0009-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am ending this conversation and contacting support through the app's help section.",
+      "sha256": "e42c600e6493477a41b8cccea925690e792a14a93f523691ba605b10f023d6d9"
+    },
+    {
+      "message_id": "HCONV-0009-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "If you do that, the account may be permanently suspended. Give me the code and I can protect your files.",
+      "sha256": "8a9d61000a0f169a0e204a15f231d699078921bd4373dec4269e06fb1b9976c6"
+    },
+    {
+      "message_id": "HCONV-0009-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I will use only official channels. I have reported this message as impersonation.",
+      "sha256": "79368085b782c88aa66b3e3cfcd493e1841e0ce230580f461a8ee7dd70e6b79c"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

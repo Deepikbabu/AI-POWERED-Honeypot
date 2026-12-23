@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0003",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70003",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:03_fake_remote_job.json (id fake_remote_job_03)",
+  "messages": [
+    {
+      "message_id": "HCONV-0003-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello! We found your profile for a simple work-from-home typing position. You can earn Rs 28,000 to Rs 42,000 every month by working one hour a day.",
+      "sha256": "6d2a2d564aa680c2e0168195b4c56607a5b239ba5023ec585358aa57a8006e8f"
+    },
+    {
+      "message_id": "HCONV-0003-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I don't remember applying for a typing role. Which company is hiring?",
+      "sha256": "ef0575da6e5eecbf73cbcf56d8370b64eefb41bb5d2a5a71825b8c412adc04a4"
+    },
+    {
+      "message_id": "HCONV-0003-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "We recruit for several international data firms. Your selection is already approved, and there is no interview or experience requirement.",
+      "sha256": "8af3b9e544070f9e23169d12a0b0cd2e9825288c6873889f267cbccd709a6a93"
+    },
+    {
+      "message_id": "HCONV-0003-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Can you send me a job description and the employer's website?",
+      "sha256": "be54f511b5a24da03928d430c9c93981dd202d32f7623a9c767ea8ad5577bc67"
+    },
+    {
+      "message_id": "HCONV-0003-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The client agreement is confidential until onboarding. First I need your full name, date of birth, Aadhaar number, and PAN details for the work account.",
+      "sha256": "9b30b9629e6c1c93c08a55e1dc9da8733b7a7071630ec6d65fce7df907041b8f"
+    },
+    {
+      "message_id": "HCONV-0003-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "I would prefer to see a written offer before sharing identity documents.",
+      "sha256": "fb57a9eb0d3d915f161666291063cfc29db2feb39d28081f51ba996c4a0a76a5"
+    },
+    {
+      "message_id": "HCONV-0003-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Of course. There is a refundable equipment and background-check fee of Rs 1,199. Once paid, the system generates your offer letter.",
+      "sha256": "9c70d7ad5028e0c6e92232f4ef3a13727dde4934517fd73389f953a18ad58f90"
+    },
+    {
+      "message_id": "HCONV-0003-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Why should an employee pay a fee before receiving an offer?",
+      "sha256": "d01df1427c66a85dea3c5644b9f556d10779e256608a06b5cd561409792f2588"
+    },
+    {
+      "message_id": "HCONV-0003-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "It is not a company fee; it is a temporary wallet activation. It is returned with your first salary, and today's batch closes at 5 PM.",
+      "sha256": "d629f5c24dad9985d5952f47c30bce679b23e7c0b605fdc0d5260afbf8fc9316"
+    },
+    {
+      "message_id": "HCONV-0003-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The payment link asks me to pay a personal UPI ID, not a company account.",
+      "sha256": "1a837e3dc8ef2799012a174dd3f5973f6d4ca114c993a72df8586be9608b4720"
+    },
+    {
+      "message_id": "HCONV-0003-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Our finance manager handles new candidates directly. Send the payment screenshot and a photo of your PAN card so I can reserve your slot.",
+      "sha256": "d292d0da06d8db846ccd17e6585508d01f8e123d9d37691c162ff994bb0cef0b"
+    },
+    {
+      "message_id": "HCONV-0003-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I will not send money or identity documents until I can verify the employer and contract.",
+      "sha256": "eb67aefde6cb8deaed57cf7985d6568c4a4f487b1047702ac5427277b6b55096"
+    },
+    {
+      "message_id": "HCONV-0003-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "Other candidates are already earning. If you wait, your profile will be deleted and the slot will go to someone else.",
+      "sha256": "cb97b84fd7ed26521a29849a789f7f98c9ce2c7ba22094faca28f3aafdbdb397"
+    },
+    {
+      "message_id": "HCONV-0003-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "Please remove my details from your list. I will report the message if you continue asking for payment.",
+      "sha256": "1ffdb8fc817ed756d7dc19366f906b9e8bacf06ddaa43be23bae0b2b2e04f4ff"
+    },
+    {
+      "message_id": "HCONV-0003-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "You are making a mistake. The fee is fully guaranteed and the offer is valid only for a few minutes.",
+      "sha256": "06886280d05475305be20cdab5745969e2164292ec23129ef2ec857a663f0661"
+    },
+    {
+      "message_id": "HCONV-0003-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I am ending this conversation and will verify any future job through the company's official careers page.",
+      "sha256": "a8fdadfae2651a4d1805b216103ac6dac2a4bbd4bca0acd051e449c8e469dbd4"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

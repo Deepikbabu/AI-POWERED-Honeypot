@@ -1,0 +1,228 @@
+{
+  "conversation_id": "HCONV-0015",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "instagram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 8,000",
+      "normalized": 8000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 15,000",
+      "normalized": 15000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "url",
+      "raw": "https://brightpath-tasks.example",
+      "normalized": "https://brightpath-tasks.example",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "hr@brightpath-media.example",
+      "normalized": "hr@brightpath-media.example",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 5,000",
+      "normalized": 5000,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 5,000",
+      "normalized": 5000,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,240",
+      "normalized": 1240,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 18,000",
+      "normalized": 18000,
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 27,500",
+      "normalized": 27500,
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "900000009821",
+      "normalized": "900000009821",
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0004512",
+      "normalized": "SYNR0004512",
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "BP-99214",
+      "normalized": "BP-99214",
+      "message_index": 11,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M011",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 27,500",
+      "normalized": 27500,
+      "message_index": 12,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M012",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 39,800",
+      "normalized": 39800,
+      "message_index": 12,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M012",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 11,000",
+      "normalized": 11000,
+      "message_index": 12,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M012",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,240",
+      "normalized": 1240,
+      "message_index": 14,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M014",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 27,500",
+      "normalized": 27500,
+      "message_index": 14,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M014",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 88230",
+      "normalized": "+919000088230",
+      "message_index": 16,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M016",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "neil.thomas@brightpath-media.example",
+      "normalized": "neil.thomas@brightpath-media.example",
+      "message_index": 17,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M017",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 3,000",
+      "normalized": 3000,
+      "message_index": 17,
+      "source_role": "suspect",
+      "message_id": "HCONV-0015-M017",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 32,500",
+      "normalized": 32500,
+      "message_index": 18,
+      "source_role": "victim",
+      "message_id": "HCONV-0015-M018",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 32500,
+    "evidence_message_index": 18,
+    "note": "'I lost Rs 32,500 total.'"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

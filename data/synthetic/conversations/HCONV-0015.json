@@ -1,0 +1,158 @@
+{
+  "conversation_id": "HCONV-0015",
+  "platform": "instagram",
+  "suspect_account": "@syn_h0015",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:05_romance_job_crypto_combo.json (id detailed_romance_job_crypto_combo_05)",
+  "messages": [
+    {
+      "message_id": "HCONV-0015-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hi Sana, I'm Neil Thomas. We matched in the travel group last month. I enjoyed our conversations and wanted to ask how your job search is going.",
+      "sha256": "f587500ea8800dad13dd86c8af823bf89eb1a058bebb253e2313eae22e544c49"
+    },
+    {
+      "message_id": "HCONV-0015-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I am still looking for remote work. You mentioned you knew people in digital marketing.",
+      "sha256": "f2077ffc8739e2a10bb68814e69031480c8a4c94d8fe6eba3d32f04ff4650bb0"
+    },
+    {
+      "message_id": "HCONV-0015-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "I do. My cousin runs BrightPath Media. They have a flexible campaign-rating role, and I can recommend you directly.",
+      "sha256": "23f495e90af9396281a772eda696637d56a075cd556bede08c7d869a0b0fca36"
+    },
+    {
+      "message_id": "HCONV-0015-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "What would I have to do? Is there an interview or contract?",
+      "sha256": "cdd93f223fb4ed5f8fc8f17756364d61628fc1d04e466bbdc8fab0c56850f9d6"
+    },
+    {
+      "message_id": "HCONV-0015-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "You rate product listings and improve their ranking. It pays Rs 8,000 to Rs 15,000 per day. The portal is https://brightpath-tasks.example and HR is hr@brightpath-media.example.",
+      "sha256": "c87e613c80fc6b79d8eb2aa97f9ee1063c6b43154c5ed0a0e03755d7ef0ff0af"
+    },
+    {
+      "message_id": "HCONV-0015-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "The portal asks me to create a crypto wallet and deposit Rs 5,000 to activate tasks. Is that normal?",
+      "sha256": "a368d608fbd6352bb4fde4d5e02c054fb41539775daa3a564145d9b8b9e6ee13"
+    },
+    {
+      "message_id": "HCONV-0015-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "It's a refundable task balance, not a fee. I deposited too when I started. I'll stay with you while you set it up.",
+      "sha256": "0cdc2e10a12d54cfa7f34eac8cdb86778bf8038aa947e6e974e8430cb0865a5f"
+    },
+    {
+      "message_id": "HCONV-0015-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "I sent Rs 5,000 through UPI to the QR code on the site. It now says I earned Rs 1,240, but I can't withdraw unless I complete a premium order.",
+      "sha256": "287e1036be9f5313c9df55835a9bead83a44009e8a4b06241b62f2c2a4a2e1f2"
+    },
+    {
+      "message_id": "HCONV-0015-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "That's how the platform rewards consistency. Complete the Rs 18,000 order and the balance unlocks. You can trust me; I wouldn't put you in danger.",
+      "sha256": "af0f38c01015b83daea3dee32cf5f3f0c2851c457d3d9a2d870f8a59ce011e50"
+    },
+    {
+      "message_id": "HCONV-0015-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The site's support chat said the order amount is Rs 27,500 and gave me this account: BrightPath Settlement, 900000009821, IFSC SYNR0004512.",
+      "sha256": "77795e7e57da3681d70ff02b988817567f7987fbf82e66f16fa637e8138dfe48"
+    },
+    {
+      "message_id": "HCONV-0015-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Yes, that's the settlement partner. Use note BP-99214. I can lend you some if you are short, but you should finish today to keep your new worker status.",
+      "sha256": "58370accd0e1821d855f9afdf687c9bb6434417349574d7ae498251498bd5acd"
+    },
+    {
+      "message_id": "HCONV-0015-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I borrowed money and transferred Rs 27,500. The portal now shows Rs 39,800 but asks for Rs 11,000 tax validation before I can withdraw.",
+      "sha256": "e6c011d722fafe55e25a87d6a82be08e09ff292c9bfdfd769d436e3e84aa4c34"
+    },
+    {
+      "message_id": "HCONV-0015-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "The tax charge is temporary. Pay it and we can celebrate your first payout together. I will visit you soon.",
+      "sha256": "6a7c7342fabfb032dbae749b6b94a42a52dacc0560f0f9e3605b8c1bf921d41f"
+    },
+    {
+      "message_id": "HCONV-0015-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I tried withdrawing the Rs 1,240 earnings first, but it failed. My bank says the Rs 27,500 went to an individual account, not the company.",
+      "sha256": "ea1c5e13a9a64c0e689e294bde2c5d8961d0e463057d22f57699f16ea0764eab"
+    },
+    {
+      "message_id": "HCONV-0015-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "The bank name is just a processing alias. Don't let them confuse you. I need you to keep this between us until the payout is released.",
+      "sha256": "aa3ebf93f6e790f0ee74b4b93e88b3f377baa2b5229cc5e2a1ad96444befdee3"
+    },
+    {
+      "message_id": "HCONV-0015-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I found no registered BrightPath Media and the portal stopped loading. Your number +91 90000 88230 goes to voicemail, and the photos you sent appear on another profile.",
+      "sha256": "809e53a55397c5992521b99581d541c7f7d5bac4929a25ec7334f1856835ce0b"
+    },
+    {
+      "message_id": "HCONV-0015-M017",
+      "index": 17,
+      "ts": "2026-12-20T11:30:00+05:30",
+      "role": "suspect",
+      "text": "My phone is being replaced. Email me at neil.thomas@brightpath-media.example and I will arrange a recovery agent for Rs 3,000.",
+      "sha256": "9e606c62a68eafb82f3c926330822f1a61f15c7294bc9bef59408c4ba0225b17"
+    },
+    {
+      "message_id": "HCONV-0015-M018",
+      "index": 18,
+      "ts": "2026-12-20T11:32:00+05:30",
+      "role": "victim",
+      "text": "I will not pay for recovery. I lost Rs 32,500 total. I saved your phone and email, the task website, UPI receipts, bank account details, and our messages for my bank and police report.",
+      "sha256": "93cb879a74a747e6e7e385f0f62072ff687a2bdcfca3cbc6122e46f673ea74bf"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

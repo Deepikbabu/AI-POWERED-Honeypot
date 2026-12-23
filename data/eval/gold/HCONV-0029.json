@@ -1,0 +1,39 @@
+{
+  "conversation_id": "HCONV-0029",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹3,000",
+      "normalized": 3000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0029-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 53138",
+      "normalized": "+919000053138",
+      "message_index": 3,
+      "note": "Decoy: two digits swapped from +91 90000 53183.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0029-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

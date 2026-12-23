@@ -1,0 +1,45 @@
+{
+  "conversation_id": "HCONV-0029",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 46029",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0029-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello sir, your parcel is held at customs. Pay ₹3,000 clearance fee.",
+      "sha256": "102dcef40be0b3f826c0724cb9b4c4d360b235dd6b06f46da221ffc7f1700661"
+    },
+    {
+      "message_id": "HCONV-0029-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "Who are you? Which parcel?",
+      "sha256": "1fba172620d3d95990d76493b04bd91423b2e273ee6f0b68a170c01e449ee97c"
+    },
+    {
+      "message_id": "HCONV-0029-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Call our officer on +91 90000 53138 for details.",
+      "sha256": "d632aa1f820410e12259957b834be576eddbcff093505dd88328e810a760de91"
+    },
+    {
+      "message_id": "HCONV-0029-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "I will not call unknown numbers.",
+      "sha256": "275dbcba32d2bc2546fcd2022edd27ca313d8ab7afd350d17ca2eb7108f0732e"
+    }
+  ]
+}

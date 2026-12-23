@@ -1,0 +1,59 @@
+{
+  "conversation_id": "HCONV-0024",
+  "synthetic": true,
+  "kind": "honeypot",
+  "platform": "instagram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹2,400",
+      "normalized": 2400,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0024-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synsareemart@ybl",
+      "normalized": "synsareemart@ybl",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0024-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 42424",
+      "normalized": "+919000042424",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0024-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [
+    {
+      "type": "email",
+      "raw": "test.persona@syn-decoy.example",
+      "normalized": "test.persona@syn-decoy.example",
+      "message_index": 4,
+      "why": "The AI persona's own decoy email.",
+      "source_role": "ai_persona",
+      "message_id": "HCONV-0024-M004",
+      "validation": "valid"
+    }
+  ],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

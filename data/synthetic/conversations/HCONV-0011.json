@@ -1,0 +1,166 @@
+{
+  "conversation_id": "HCONV-0011",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70011",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:01_marketplace_payment_redirect.json (id detailed_marketplace_payment_redirect_01)",
+  "messages": [
+    {
+      "message_id": "HCONV-0011-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "victim",
+      "text": "I listed my old camera on a marketplace yesterday. This morning I received a message from someone saying they had paid and I should confirm the sale.",
+      "sha256": "8717c7940ba24b53bf18caf8da6aed705a24115a65ee3e55f50774e368269513"
+    },
+    {
+      "message_id": "HCONV-0011-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "suspect",
+      "text": "Hello Ananya, I am Rohan Mehta from Marketplace Seller Help. The buyer payment is held because your seller profile has not completed bank verification.",
+      "sha256": "af326c677740593c635cf0a4dcc9fe1d73d2c315ed81ff2da65d11c933953184"
+    },
+    {
+      "message_id": "HCONV-0011-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "victim",
+      "text": "The person who messaged me says they already paid Rs 31,500. I don't see that in my account.",
+      "sha256": "1c8c7a4e57bc4bc18fa3533a537391135a14e4f88756166e89089b3accab3fb8"
+    },
+    {
+      "message_id": "HCONV-0011-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "suspect",
+      "text": "That is expected. Our escrow system is holding the funds. Use our verification page at https://marketplace-release.example/verify and enter the mobile number registered on your bank account.",
+      "sha256": "b3b67ca0e7dc8bb018b94e2e3755679d4dab0d98d94932f6ee6b49e83941d741"
+    },
+    {
+      "message_id": "HCONV-0011-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "victim",
+      "text": "The address doesn't look like the marketplace site. Can you send this from an official support email?",
+      "sha256": "405f0b01898e8b25f9e21df4b7376b76093da003c2714e20017379c7e110323c"
+    },
+    {
+      "message_id": "HCONV-0011-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "suspect",
+      "text": "Yes, my work email is rohan.mehta@marketplace-help.example. The official site is under maintenance, so this secure release domain is used for pending transfers.",
+      "sha256": "c6ff33f40a6bf0fb129b57aa0f5c0993c3f115666eb4bf0d978f61e645540fe1"
+    },
+    {
+      "message_id": "HCONV-0011-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "victim",
+      "text": "The page wants my bank name, account number and IFSC. Why does a buyer need all that?",
+      "sha256": "ce6a7f2fe0232c8f6ab91abff5715a7e2da2d342c7de87e7662bfe6a4dfc4054"
+    },
+    {
+      "message_id": "HCONV-0011-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "suspect",
+      "text": "The payment cannot be released without matching the seller account. Use the details where you want the Rs 31,500 credited.",
+      "sha256": "226e2d8efbc7f953f9c90dcf2a9858f2ee455f5aa6939a79fb95343f3fcb91fb"
+    },
+    {
+      "message_id": "HCONV-0011-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "victim",
+      "text": "I entered my account number and IFSC. Now it says I must approve a Rs 18,900 collect request to activate incoming payments.",
+      "sha256": "7b01cecfebeb842d1cb50124571166c6e89d84e2337716d6874a2d5a74df7a2c"
+    },
+    {
+      "message_id": "HCONV-0011-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "suspect",
+      "text": "That is a refundable validation. Approve it in your UPI app and the escrow amount plus validation will be credited together.",
+      "sha256": "740d0054c6d8fe6191024fe0b3198c11aab027a38720b345ca76d0af096099e5"
+    },
+    {
+      "message_id": "HCONV-0011-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "victim",
+      "text": "It clearly says I am paying Rs 18,900. I am not approving it.",
+      "sha256": "7495ae19ebc118de47b38ca778f0890645d8cd8b4880514299ea356c387233ae"
+    },
+    {
+      "message_id": "HCONV-0011-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "suspect",
+      "text": "If it expires, the buyer can cancel and your seller account will be suspended for failed verification. My direct number is +91 90000 41021 if you need live help.",
+      "sha256": "c2e402515781b8512c4ee2f89ce68d06a2d14bbf0f31280ecb011f21770d5cd2"
+    },
+    {
+      "message_id": "HCONV-0011-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "victim",
+      "text": "I called the number on the marketplace app instead. They said they never ask sellers to approve collect requests.",
+      "sha256": "0382f0461662edc7905a52663d9e315f4c89d1b983ac5b3eafc1c0ced6e346d8"
+    },
+    {
+      "message_id": "HCONV-0011-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "suspect",
+      "text": "That general line cannot see the escrow transaction. Please stay with me and finish verification.",
+      "sha256": "a45094a4a3ef21a6517565373196d1190247a8a97ceb1404fa33c84cb397e7e7"
+    },
+    {
+      "message_id": "HCONV-0011-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "victim",
+      "text": "While I was checking, a Rs 18,900 debit appeared from my account. I did not approve it. The buyer account has also disappeared.",
+      "sha256": "23d54d84b6e0cba636bdd4a2ebcd0243387f3e971ed20e4c0d279ee70d23ec7f"
+    },
+    {
+      "message_id": "HCONV-0011-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "suspect",
+      "text": "The debit is the temporary validation and will reverse after batch settlement. Do not dispute it yet or the release will be cancelled.",
+      "sha256": "cb028d51fcb3cd8c110299cb6f807be52789cfd9db43622dfdc3b0e7c068a2c3"
+    },
+    {
+      "message_id": "HCONV-0011-M017",
+      "index": 17,
+      "ts": "2026-12-20T11:30:00+05:30",
+      "role": "victim",
+      "text": "My bank says the transfer went to a personal UPI account named R Mehta, not an escrow account. I have blocked my UPI and reported it.",
+      "sha256": "627fa85e3dc360ceffde375c1230f69ab4ea55dccce353914467818b4226e849"
+    },
+    {
+      "message_id": "HCONV-0011-M018",
+      "index": 18,
+      "ts": "2026-12-20T11:32:00+05:30",
+      "role": "suspect",
+      "text": "I am Rohan Mehta, but the account is operated by our settlement desk. Send another Rs 2,000 for the reversal certificate and I can recover the first amount.",
+      "sha256": "669cf9cf8ae761e2f13112dcdb3faf04d89dce10a1786c71b236924eee41dae8"
+    },
+    {
+      "message_id": "HCONV-0011-M019",
+      "index": 19,
+      "ts": "2026-12-20T11:34:00+05:30",
+      "role": "victim",
+      "text": "I will not send more money. I saved the website, email, phone number and your messages for the bank and police report.",
+      "sha256": "5883b233e7767f363af9f051075f87865c4abc15ab6b77f1d321d61c2b7a9ffc"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

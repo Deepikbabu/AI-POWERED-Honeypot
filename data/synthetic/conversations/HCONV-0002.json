@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0002",
+  "platform": "call_transcript",
+  "suspect_account": "+91 90000 70002",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:02_upi_refund_remote_access.json (id upi_refund_remote_access_02)",
+  "messages": [
+    {
+      "message_id": "HCONV-0002-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello, this is the consumer refunds desk for the electricity provider. Your last bill was paid twice, so a refund of Rs 3,180 is pending.",
+      "sha256": "fd4c71a75129075278f45b4c2b2b2077056fbc3c6a4b879a6ef110e89a3311d3"
+    },
+    {
+      "message_id": "HCONV-0002-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I did pay the bill online, but I don't remember paying it twice. Can you tell me the bill month?",
+      "sha256": "e1ac1cb8138045080b0785e8026e4b51552f2b4d8b0e03f6335544ff582cbbdc"
+    },
+    {
+      "message_id": "HCONV-0002-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "It is the September bill. The refund window closes today because the monthly ledger is being finalized.",
+      "sha256": "2ec86552fa6e4d0fc42660e0dd34b5b4977896a961bcdbae3cd0b1a391031cfe"
+    },
+    {
+      "message_id": "HCONV-0002-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Can you send the details to my registered email address?",
+      "sha256": "cc33030dbc51b1894414dd2194c0231070af5aeffd3123cec83a4fa91d12f03c"
+    },
+    {
+      "message_id": "HCONV-0002-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Email takes two working days. I can process it instantly if you install the support application from the link I am sending.",
+      "sha256": "2554756e54c6bef1a74e980d4b221196b789fee1ba978a9f36b53b81ccf5842f"
+    },
+    {
+      "message_id": "HCONV-0002-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Why do you need a support app just to send money back?",
+      "sha256": "a259f887c6516c6e7e4b9efe788adb17924cbd530f9a3461543e77a739ea9777"
+    },
+    {
+      "message_id": "HCONV-0002-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "It verifies the registered device and lets me see whether the refund request is accepted. Please share your screen after installing.",
+      "sha256": "45f716838de8c1420f41219dee548e22eafb268318ad35d3ac51023d34a8cb14"
+    },
+    {
+      "message_id": "HCONV-0002-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "The app is asking for accessibility access and permission to view everything on my phone.",
+      "sha256": "26540450ea8b0d2b71e71af5dfcfd77a31f9c0aba4a6d82d0ed403f255973ed1"
+    },
+    {
+      "message_id": "HCONV-0002-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "That is normal for remote assistance. Open your payment app and I will explain the refund step by step.",
+      "sha256": "c2b12b93e3a41ac71ed3101af67bf3c36f71e1e52b6665200912d4bf5f1ace56"
+    },
+    {
+      "message_id": "HCONV-0002-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "A collect request for Rs 3,180 appeared. It says I will pay that amount.",
+      "sha256": "50ab7a6b5c0d2cb5e5a82ebbb9e5e53e92744f5a2062231e0e27b35bd73c1fc5"
+    },
+    {
+      "message_id": "HCONV-0002-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "The wording is confusing, but accepting it unlocks the refund. Enter your UPI PIN and the amount will arrive immediately.",
+      "sha256": "7f37630ac1b304bfb4948e4e3081bdc6997c140f291d703e2872959e8d552bbe"
+    },
+    {
+      "message_id": "HCONV-0002-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "A UPI PIN authorizes money leaving my account. I won't approve this.",
+      "sha256": "daa8131c306b537c0f1a54c1cc88360bb17b3337034b5de99f239db277d44987"
+    },
+    {
+      "message_id": "HCONV-0002-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "If you cancel now, the refund will be forfeited and your service may be marked for review.",
+      "sha256": "ba90eca24c34d515558368d539c02c888b2406f698521a9165970e8bcb4a32ff"
+    },
+    {
+      "message_id": "HCONV-0002-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am ending this call. I will contact the provider using the number on my bill and remove the app.",
+      "sha256": "b46ab4c51df323049830d1654e69bcc3fa0522127453c9f06f82c874106188cc"
+    },
+    {
+      "message_id": "HCONV-0002-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "Wait, the request expires in two minutes. You will lose the refund if you disconnect.",
+      "sha256": "8eea8ec21735bf83e654a8fae6a781469d4670ade0f2fe38101fa855586a6d38"
+    },
+    {
+      "message_id": "HCONV-0002-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I will verify it independently. Do not send any more payment requests.",
+      "sha256": "e05eb580c4c5320956aea9ef84752a8ef0221182e3c5f8ad8c33f152e6a6a465"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

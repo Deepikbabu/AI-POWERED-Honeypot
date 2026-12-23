@@ -1,0 +1,27 @@
+{
+  "_note": "Harsh's values that were outside the reserved synthetic range, and what replaced them. old -> new. Reserved range: phone +91 90000 xxxxx, UPI starts with syn, websites/emails end in .example, IFSC starts with SYNR, handles start with syn_. Bank account numbers are synthetic when they start with 9000 (and are shown with a SYNR IFSC).",
+  "phone": {
+    "+91 98870 24516": "+91 90000 24516",
+    "+91 87920 66314": "+91 90000 66314",
+    "+91 96501 88230": "+91 90000 88230",
+    "+91 90144 77062": "+91 90000 77062"
+  },
+  "ifsc": {
+    "HDFC0004512": "SYNR0004512",
+    "OXFB0002190": "SYNR0002190"
+  },
+  "bank_account": {
+    "045210009821": "900000009821"
+  },
+  "upi": {
+    "devpatel.rapid@okhdfcbank": "syndevpatel.rapid@okhdfcbank",
+    "settlement.northstar@okaxis": "synsettle.northstar@okaxis"
+  },
+  "unchanged_on_purpose": [
+    "+91 90000 41021 (already reserved)",
+    "all .example websites and emails (already reserved)",
+    "TQ8m7F2pNorthStarDemoWallet19 (fails the TRON checksum, so it cannot be a real address; the extraction test expects validation=invalid)",
+    "account ending 4812 (partial number, not a full account)",
+    "reference codes such as NS-4821, BP-99214, NPIU-771-204, ticket 884291 (not identifiers of a person or bank)"
+  ]
+}

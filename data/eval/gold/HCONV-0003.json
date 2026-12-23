@@ -1,0 +1,61 @@
+{
+  "conversation_id": "HCONV-0003",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 28,000",
+      "normalized": 28000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0003-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 42,000",
+      "normalized": 42000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0003-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,199",
+      "normalized": 1199,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0003-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [
+    {
+      "type": "aadhaar",
+      "message_index": 5
+    },
+    {
+      "type": "pan",
+      "message_index": 5
+    },
+    {
+      "type": "pan",
+      "message_index": 11
+    }
+  ],
+  "secrets_seen": []
+}

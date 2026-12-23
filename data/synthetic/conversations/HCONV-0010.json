@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0010",
+  "platform": "instagram",
+  "suspect_account": "@syn_h0010",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:10_romance_emergency_giftcards.json (id romance_emergency_giftcards_10)",
+  "messages": [
+    {
+      "message_id": "HCONV-0010-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "I have been thinking about our future together all week. I finally booked my trip to visit you next month.",
+      "sha256": "1c06ca3fa1a132fa3aee52e5fa7e7cb6ca42731e5ccedcf27d09c708ed8a5a77"
+    },
+    {
+      "message_id": "HCONV-0010-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "That's exciting. Send me the flight details when you have them.",
+      "sha256": "921e0625b4120cc590b43902e858147e58efcd8bcd1749274ce9bba1989e79c4"
+    },
+    {
+      "message_id": "HCONV-0010-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "I will. I am at the airport now, but there is a problem with my travel card and the airline says my luggage fee is unpaid.",
+      "sha256": "4c76748298ba6fc3586b2c5ab79c48cc5b4db4800a528adb06adcc46a6b739af"
+    },
+    {
+      "message_id": "HCONV-0010-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Can you call the airline desk or your bank?",
+      "sha256": "be18fcb39c06d9c04b7dd9ddfffd1db36e64feba965b9553165de41a9a02b69f"
+    },
+    {
+      "message_id": "HCONV-0010-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "My bank app is locked while travelling. I feel embarrassed asking, but could you help me with Rs 22,000 just for today?",
+      "sha256": "afe8810801d37f01a9d7ba43b856cf23df90826d02a3f0bfc86fa833a061b950"
+    },
+    {
+      "message_id": "HCONV-0010-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Can I speak to you on a video call before sending anything?",
+      "sha256": "6cf70f83d7bbc536c885210c5f11d0867f23f0d51b0e66be3c4b95d1c70ee923"
+    },
+    {
+      "message_id": "HCONV-0010-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "The airport Wi-Fi is poor and my camera is broken. I can send a voice note once I clear security.",
+      "sha256": "27918949cb8c0fff85b07117175b401d0e6917a1cfbc2efa2ab86d89eeffe7f8"
+    },
+    {
+      "message_id": "HCONV-0010-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "You have asked me for money several times this month. What happened to the earlier amount?",
+      "sha256": "7bc1b800ecdaff5d1412a093954a5eb15b833426395468eb5b2a26f38d4d888d"
+    },
+    {
+      "message_id": "HCONV-0010-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "I repaid it through the transfer that is still pending. The bank needs gift cards now because they can be redeemed internationally.",
+      "sha256": "4df40c4d0b2dd9a121aced52438510d55a8882e93f41d5f631a21d8095610df3"
+    },
+    {
+      "message_id": "HCONV-0010-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "Gift cards cannot pay an airline luggage fee. This does not make sense.",
+      "sha256": "82142a8ff0049a1076b2a9316debbabe85d75845b547f9138501bd2f4bebe38f"
+    },
+    {
+      "message_id": "HCONV-0010-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Please buy the cards at a shop and send photos of the backs so I can pay before boarding closes.",
+      "sha256": "cbcbed17d5cc9c756bb24dbf989a20f20109b85963fabe25d1fa52ebea29e13d"
+    },
+    {
+      "message_id": "HCONV-0010-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I will not send card numbers or money. I can help you contact the airline if you share the booking reference.",
+      "sha256": "6ec9587fcb159c7116846cff07fcd48c213775814650ea23ef4091fa379a326f"
+    },
+    {
+      "message_id": "HCONV-0010-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "The booking is under my legal name and I cannot share it over chat. If you care about me, please trust me this once.",
+      "sha256": "4d43b0b610de42d4945881c0c5612e9e13e190d9993575fe3c335b83bb5295ea"
+    },
+    {
+      "message_id": "HCONV-0010-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "Caring about you does not mean sending gift card codes. I am going to verify your story using the contact information I already have.",
+      "sha256": "2562f1b3ad0b42b4557946963c218139043ed828f1276d0b8783fcb5b31cee1b"
+    },
+    {
+      "message_id": "HCONV-0010-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "If you do not help now, I may be stranded and miss the trip we planned together.",
+      "sha256": "de5c31f48f311ebd1b2ee920345e2debc9d5ee8d4caf8b827664bce21c7e7e6b"
+    },
+    {
+      "message_id": "HCONV-0010-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I will not make a payment under pressure. I am saving these messages and will speak with you only after I can verify the emergency.",
+      "sha256": "7b11fd0b246758c9266478fa3b0d292464da31c8f6e8863d2966b5cecfca5831"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

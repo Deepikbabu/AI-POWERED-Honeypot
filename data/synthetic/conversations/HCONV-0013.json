@@ -1,0 +1,158 @@
+{
+  "conversation_id": "HCONV-0013",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70013",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:03_loan_identity_theft.json (id detailed_loan_identity_theft_03)",
+  "messages": [
+    {
+      "message_id": "HCONV-0013-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hello Meera Iyer, this is Dev Patel from RapidRupee Finance. You qualify for an instant personal loan of Rs 3,50,000 with no salary proof.",
+      "sha256": "6f3fc6609291727d4fbc4c44b3363bc50a6987bfb6c6671f62463afdb672afb2"
+    },
+    {
+      "message_id": "HCONV-0013-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I need a loan, but I have not applied through RapidRupee. Where did you get my number?",
+      "sha256": "87bf9012b521ee9e62fce1caaa20d4e45405bbee3fea3cdec3ffe4ce6a79e3f4"
+    },
+    {
+      "message_id": "HCONV-0013-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Your number came from our pre-approved customer panel. Our website is https://rapidrupee-loans.example/apply and our support email is dev.patel@rapidrupee-finance.example.",
+      "sha256": "ba25068f9c748dbb1b926669a18e21bc28cecd43321e2944c20325a0eae3f6cd"
+    },
+    {
+      "message_id": "HCONV-0013-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "The site has no branch address or lender registration details. Can you send the legal lender name and agreement first?",
+      "sha256": "5d21d26095a5d95ea7d7797d0fc4f1267eea3adb5a0c6c8f3fca0418752d8d59"
+    },
+    {
+      "message_id": "HCONV-0013-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The lender is RapidRupee Credit Services. Agreement generation happens after KYC. Upload your PAN, Aadhaar front and back, selfie, and bank statement for the last three months.",
+      "sha256": "da334529ed4d827449996f20378b8568724fefdce2e4320ab8d6fdf9c121b9bb"
+    },
+    {
+      "message_id": "HCONV-0013-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "I uploaded the documents because the form showed a lock icon. It now says I have to pay Rs 4,250 for insurance and file verification.",
+      "sha256": "b3ea3644bff94e422cc4165f0b668f8c1758584ab24242eb499fb10fddb6c1ac"
+    },
+    {
+      "message_id": "HCONV-0013-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "That is standard and refundable. Pay by UPI to syndevpatel.rapid@okhdfcbank and the loan will arrive within thirty minutes.",
+      "sha256": "500e0534669e5eed767d83378f5519412026fb514e37c5da763ff147c8051887"
+    },
+    {
+      "message_id": "HCONV-0013-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "The UPI name shown is Devendra Patel, not a company. Is that your account?",
+      "sha256": "785937d0394fb30cf284a5bde0b0620fe5cd360b4334ffebf704c4ddc2fd7d41"
+    },
+    {
+      "message_id": "HCONV-0013-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "It is the authorized disbursement officer account. The loan cannot be released unless the insurance payment is made from the same phone used for KYC.",
+      "sha256": "418913eac9fbfab36e56685bbc8b0c1726e7e2441187e9cbd199a0e439ffb366"
+    },
+    {
+      "message_id": "HCONV-0013-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "I transferred Rs 4,250. I received a receipt, but no loan. The page now asks for Rs 6,700 as a CIBIL unlocking charge.",
+      "sha256": "5422e09931714756e3818c43ba3ea76d9cd83cefec383e0ef0f8c04d0aa3d4a0"
+    },
+    {
+      "message_id": "HCONV-0013-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "Your score is locked because the documents are new. Pay the charge today and I will mark both fees refundable in the sanction letter.",
+      "sha256": "f9c8f593eb4527c0b87ebfe0b14a4a5fdd447ccc4251656f7df628f50050aa27"
+    },
+    {
+      "message_id": "HCONV-0013-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I called the lender listed on the financial regulator's site. They said RapidRupee is not their agent and the UPI account is unrelated.",
+      "sha256": "90ac96807bdd52ffdfb338391691569bbffcf77ecd19c21b6b5af26887da622c"
+    },
+    {
+      "message_id": "HCONV-0013-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "That call center has outdated records. If you cancel now, our system will keep your file fee and your application will show as defaulted.",
+      "sha256": "9036145019b9cf31a055741f72cea3ab76c63d71cffc880a544283ec68c251c2"
+    },
+    {
+      "message_id": "HCONV-0013-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am not paying more. My bank confirmed the Rs 4,250 went to Devendra Patel. I have reported the transfer and asked the bank to secure my account.",
+      "sha256": "71d138deb6db4a2289f0fa0f0671ff87643b40ed78424721d1e7f9baa23de9cb"
+    },
+    {
+      "message_id": "HCONV-0013-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "Please send your net banking user ID so I can return the money directly. I can also use an OTP to verify the reversal.",
+      "sha256": "a1215a118e8bf10fd7e89a8ca424411302aede411c7b03d098f558946daf2989"
+    },
+    {
+      "message_id": "HCONV-0013-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "No. I will never share my login or OTP. I am reporting your number +91 90000 66314, email, website, payment ID and the documents I uploaded.",
+      "sha256": "24596fcdf6f720ac58c13fdf66dbcadecab60930698c10f6b124a4e67efa8dcb"
+    },
+    {
+      "message_id": "HCONV-0013-M017",
+      "index": 17,
+      "ts": "2026-12-20T11:30:00+05:30",
+      "role": "suspect",
+      "text": "The refund window closes in ten minutes. If you don't cooperate, the loan file will be sent to collections.",
+      "sha256": "a17b1576ed189465e36d82e8c5cf31401cf1024295d4e9a9eb24684e6b3f1b77"
+    },
+    {
+      "message_id": "HCONV-0013-M018",
+      "index": 18,
+      "ts": "2026-12-20T11:32:00+05:30",
+      "role": "victim",
+      "text": "There was no loan. I have frozen my credit and bank access and will communicate only with my bank and the authorities.",
+      "sha256": "3d00795d07ee47e971d40193ff4b9932c8facbfe7c4ff7259558182d5d84b91b"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

@@ -1,0 +1,53 @@
+{
+  "conversation_id": "HCONV-0025",
+  "platform": "telegram",
+  "suspect_account": "@syn_tm_desk",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0025-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Welcome to TradeMax VIP. Guaranteed 40% weekly returns, limited seats.",
+      "sha256": "9ef61cfb31bad367006f1cc1e57d1610e3fcf92f18a24c217a1baad7cc0e1dd1"
+    },
+    {
+      "message_id": "HCONV-0025-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "How do I deposit?",
+      "sha256": "48fdb3e7f8accd0755510ba380106654d0b0bcee423209a161dea06c84f43c63"
+    },
+    {
+      "message_id": "HCONV-0025-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Deposit at https://pay.syn-trademax.example/deposit using UPI syntrademax.pay@ybl. Minimum ₹30,000.",
+      "sha256": "669b11dca85677f2223a6b132e9b02a6f836523ef64cd481ee1357330f793f90"
+    },
+    {
+      "message_id": "HCONV-0025-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "I sent ₹30,000. The balance shows profit but withdrawal is blocked.",
+      "sha256": "d41d566d087c7a8932b793b85701c026aaf39e2486ca1dce2e4d6d20f06279d6"
+    },
+    {
+      "message_id": "HCONV-0025-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Pay ₹12,000 tax first, then you can withdraw.",
+      "sha256": "156b1e70c6efbfb015f47a38a6ab468b3dc8719b3993340dcd03ab49c3d6246e"
+    }
+  ]
+}

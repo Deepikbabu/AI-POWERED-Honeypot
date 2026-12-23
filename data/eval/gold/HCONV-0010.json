@@ -1,0 +1,33 @@
+{
+  "conversation_id": "HCONV-0010",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "instagram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 22,000",
+      "normalized": 22000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0010-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": "unknown",
+    "amount_inr": null,
+    "evidence_message_index": 8,
+    "note": "Victim asks about 'the earlier amount'; no earlier transfer or amount is stated."
+  },
+  "secrets_requested": [
+    {
+      "type": "gift_card_codes",
+      "message_index": 11
+    }
+  ],
+  "secrets_seen": []
+}

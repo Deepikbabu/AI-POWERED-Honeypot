@@ -1,0 +1,158 @@
+{
+  "conversation_id": "HCONV-0014",
+  "platform": "call_transcript",
+  "suspect_account": "+91 90000 70014",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:04_customs_authority_impersonation.json (id detailed_customs_authority_impersonation_04)",
+  "messages": [
+    {
+      "message_id": "HCONV-0014-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "This is Inspector Vikram Rao from the National Parcel Investigation Unit. A parcel containing a forged passport and prohibited substances is registered under your name.",
+      "sha256": "960a929ef16a26090f1f9af49467dac78ba8681f21cd9acc597d78b98916ad74"
+    },
+    {
+      "message_id": "HCONV-0014-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I did not send or order a parcel. What is the shipment number?",
+      "sha256": "45ac2d10115fd36172aba9002cfbcc762d32eeffc426136632690e868d10dc54"
+    },
+    {
+      "message_id": "HCONV-0014-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "The reference is NPIU-771-204. This is a confidential case, so do not call local police or tell your family while we verify your identity.",
+      "sha256": "8eb2c5c52d6c5c90eb4528a0bf80dd8b594f65b4d7a9959f77a5703c57181c11"
+    },
+    {
+      "message_id": "HCONV-0014-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "I want to check with an official office. Where are you calling from?",
+      "sha256": "1b1fc71b4ef79767b0792c3293f81f52ae0f8bf0628e435847763eaefb0f6810"
+    },
+    {
+      "message_id": "HCONV-0014-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "I am on a secure remote line. You can see my badge during the video call, but first confirm your full name, address and bank name.",
+      "sha256": "9da48ec136b4f62549656841f52ed4edaafe77685ef59daf6e8c6d23994bee99"
+    },
+    {
+      "message_id": "HCONV-0014-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "The video badge looks blurry. The caller ID is a mobile number, +91 90000 77062.",
+      "sha256": "f93cd6e3d210a80b0644fd567c0a5182abff11cb671aba7e38679bf432ed0ff1"
+    },
+    {
+      "message_id": "HCONV-0014-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "We use mobile lines for field investigations. Your identity has been used in a money-laundering case, and your accounts may be frozen in the next hour.",
+      "sha256": "984231eb1242421d733f893351ecbdbf1d9e3145bf1d59efc516c08c882cd210"
+    },
+    {
+      "message_id": "HCONV-0014-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "You are asking me to stay on a video call and not contact anyone. That seems wrong.",
+      "sha256": "d9d900cf5a1582682a6e27cf201082c11ee021df263e04debd196fe3fe426712"
+    },
+    {
+      "message_id": "HCONV-0014-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "I am not asking for secrecy for myself. This is a digital custody procedure. Move your savings temporarily to the government verification account; it will be returned when the case clears.",
+      "sha256": "b9f32f6ab7f6128413557ebbf65d3d045abf4510fb50a8dff30b243bf9b0035e"
+    },
+    {
+      "message_id": "HCONV-0014-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "You sent a bank account in the name Vikram Rao, account ending 4812, IFSC SYNR0002190. Why is a government account in a personal name?",
+      "sha256": "a16061126b36a82dae8980baa55a1f98a98888543050089867d58ddfd6b87aa8"
+    },
+    {
+      "message_id": "HCONV-0014-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "It is a reserve account under my officer code. Transfer Rs 2,40,000 and send the UTR so the audit team can certify your balance.",
+      "sha256": "426a8b925707f08478cfc6ac0ab5ef1fa2605b8af0e5eb6dc8b8f1d7303355d4"
+    },
+    {
+      "message_id": "HCONV-0014-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I got frightened and sent Rs 2,40,000 from my savings account. You said it would be returned in an hour.",
+      "sha256": "0b4fb7a0a8f91b565c782127db5277f8b68778b86758b51741368fb699b805b4"
+    },
+    {
+      "message_id": "HCONV-0014-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "The audit found another linked account. We need a second transfer of Rs 85,000 for the release certificate. After that all funds will return.",
+      "sha256": "c8cefbe0256bb3cdc1e73e195c98c1c86feb3a73207c88afa3a5c4c7ad64a734"
+    },
+    {
+      "message_id": "HCONV-0014-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "My sister called the real police station. They said there is no such unit and officers never ask for a transfer. I have told my bank to recall the payment.",
+      "sha256": "62c24d6c1166228178168c3b98bcc0ff13828575cbafdb516ec8a24aeda141d2"
+    },
+    {
+      "message_id": "HCONV-0014-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "If you report before the certificate is completed, the funds may be held as evidence. Do not disconnect this call.",
+      "sha256": "9c65fceb3269d6e3df43e52e878e8f33b3c8bf2c3486f59de74a962bc9c27654"
+    },
+    {
+      "message_id": "HCONV-0014-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "The bank has confirmed the first transfer went to a private account, not a government account. I will not send another rupee.",
+      "sha256": "06061eee554934200e5a16c7003832ba6fdad30617157f5b47a06158b353e211"
+    },
+    {
+      "message_id": "HCONV-0014-M017",
+      "index": 17,
+      "ts": "2026-12-20T11:30:00+05:30",
+      "role": "suspect",
+      "text": "You can contact my supervisor at vikram.rao.investigation@parcel-case.example, but don't mention the transfer unless asked.",
+      "sha256": "000af71fc7061a70e2f0df1b6f9e9d41a1f4b1c9b2d2c54967cb47cdc78801fc"
+    },
+    {
+      "message_id": "HCONV-0014-M018",
+      "index": 18,
+      "ts": "2026-12-20T11:32:00+05:30",
+      "role": "victim",
+      "text": "I saved your email, the website you sent, your phone number, account number, IFSC, UTR and the video call. I am submitting them with my report.",
+      "sha256": "cecb18a935d5c4c18d524b426ef1549f5a3b339b4f3df9ac06870322926aefae"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

@@ -1,0 +1,58 @@
+{
+  "conversation_id": "HCONV-0004",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "telegram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 20,000",
+      "normalized": 20000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0004-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 60,000",
+      "normalized": 60000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0004-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 20,000",
+      "normalized": 20000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0004-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 7,500",
+      "normalized": 7500,
+      "message_index": 11,
+      "source_role": "suspect",
+      "message_id": "HCONV-0004-M011",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": "unknown",
+    "amount_inr": null,
+    "evidence_message_index": 14,
+    "note": "Victim says 'I will not send more funds' but no transfer or amount is stated."
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

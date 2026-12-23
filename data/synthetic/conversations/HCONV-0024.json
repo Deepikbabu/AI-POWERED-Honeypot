@@ -1,0 +1,69 @@
+{
+  "conversation_id": "HCONV-0024",
+  "platform": "instagram",
+  "suspect_account": "@syn_sareemart",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "honeypot",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0024-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hi dear! Silk sarees 60% off today. DM to order.",
+      "sha256": "ce1a71f99252ba3bd7094e503244454a88875887871faa275da5e4d245cb2ad6"
+    },
+    {
+      "message_id": "HCONV-0024-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "ai_persona",
+      "text": "Looks nice. How do I order?",
+      "sha256": "759fc3c2034d0707281e91125b2cddf71e76d2c7d12fa5839218d7631566e4c0"
+    },
+    {
+      "message_id": "HCONV-0024-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Price ₹2,400. Pay advance to synsareemart@ybl and WhatsApp +91 90000 42424.",
+      "sha256": "8adac96cdf26ae36689fd391bd53668d310a2b8ff54422842021efcec6c4a29b"
+    },
+    {
+      "message_id": "HCONV-0024-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "ai_persona",
+      "text": "I will send you my email test.persona@syn-decoy.example for the invoice.",
+      "sha256": "2ddf058ba89707488cc74d7c291f6bdad991de1fc43a1b1d5db01bdf2478feb2"
+    },
+    {
+      "message_id": "HCONV-0024-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "No need. Just pay now. Offer ends tonight.",
+      "sha256": "72180757f721fe455734f673aec274b09cddf13db04fdc1fb7e631f6db772016"
+    },
+    {
+      "message_id": "HCONV-0024-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "ai_persona",
+      "text": "Can I pay half now and half on delivery?",
+      "sha256": "da92bc4faec33c4de181b571c1cfc0cce8e59619f7cbb4090d4e5e0bf54230fa"
+    },
+    {
+      "message_id": "HCONV-0024-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "No COD at all. Full advance.",
+      "sha256": "1d8482405b380ff044f67f7c955228e43396f78d6666164d34d767da509409d2"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "conversation_id": "HCONV-0016",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "telegram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹3,000",
+      "normalized": 3000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_taskpay_hr",
+      "normalized": "@syn_taskpay_hr",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹1,000",
+      "normalized": 1000,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹1,500",
+      "normalized": 1500,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synvijay758 @ ybl",
+      "normalized": "synvijay758@ybl",
+      "message_index": 5,
+      "note": "Spaces around @; overlaps complaints S1.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹1,000",
+      "normalized": 1000,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HCONV-0016-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹5,000",
+      "normalized": 5000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0016-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 1000,
+    "evidence_message_index": 6,
+    "note": "'₹1,000 anuppitten' (I sent)."
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

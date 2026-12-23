@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0004",
+  "platform": "telegram",
+  "suspect_account": "@syn_h0004",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:04_crypto_investment_group.json (id crypto_investment_group_04)",
+  "messages": [
+    {
+      "message_id": "HCONV-0004-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Welcome to the private wealth group. Our analysts have a special crypto opportunity that can turn Rs 20,000 into Rs 60,000 within seven days.",
+      "sha256": "839c1cb00fc1dd82119acd35355105ab8b19b28b4eb3948bce22eb2c25b2cd4e"
+    },
+    {
+      "message_id": "HCONV-0004-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "That sounds unusually high. What asset are you trading?",
+      "sha256": "e1bd0d9577993e36bfc5e281bb7e6a605d08d6e6695773f4be425eab0b3551cb"
+    },
+    {
+      "message_id": "HCONV-0004-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "We use an automated arbitrage platform with institutional access. The strategy is protected, so members do not need trading experience.",
+      "sha256": "c3b597be7a30e909f8ec026e39a1f5d1b5835cae02a533ccfc68f64c3c1e18a2"
+    },
+    {
+      "message_id": "HCONV-0004-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Can I see the platform independently and check the company registration?",
+      "sha256": "885eb7538da560d9dc335c75ca52efcc24fdf0e5f3bb2b96f75fc90e0e266e5e"
+    },
+    {
+      "message_id": "HCONV-0004-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The public website is being upgraded. I can show you the live dashboard in our group, where members post their daily profits.",
+      "sha256": "47c81d8190fe0320c7ccb168952182b3433645c47152956d6b7d27d6af385397"
+    },
+    {
+      "message_id": "HCONV-0004-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Several screenshots show exactly the same balance format. Are those real account statements?",
+      "sha256": "e57fc3cdc6431d45784c3e01177feb0213f247bf2a7b95748b6ef7c917be6ca2"
+    },
+    {
+      "message_id": "HCONV-0004-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "They are verified. To activate your personal wallet, transfer Rs 20,000 in USDT to the onboarding address I sent you.",
+      "sha256": "4a433cf57631fe4ad8a79ac06bf1e24d0415c234208e6d93149b78e217b996ac"
+    },
+    {
+      "message_id": "HCONV-0004-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Why is the wallet address changing every time someone joins?",
+      "sha256": "d9ee9ac4b600c3f7e06803f8b9495bad26b84d5cfd586e9bce1a8e7a944df4fa"
+    },
+    {
+      "message_id": "HCONV-0004-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "We rotate addresses for security. Send a screenshot of the transfer so our manager can match your deposit and unlock the VIP level.",
+      "sha256": "3114e20c725e7c8e7ec67dcad623d612f83bae1723e806d666983dacd46e0062"
+    },
+    {
+      "message_id": "HCONV-0004-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The dashboard shows a profit, but it says I need to pay a tax clearance charge before withdrawal.",
+      "sha256": "b9cf2b6021c8985854deba24262f783ce15bfed4c6cb17a7d5f5056c1605d1e0"
+    },
+    {
+      "message_id": "HCONV-0004-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "That is a standard blockchain release fee. Pay Rs 7,500 now and the full balance will reach your bank within thirty minutes.",
+      "sha256": "227b57e711f999f9e62922c6b7aff3292e6564827b053a0ac2feb20c083a80f5"
+    },
+    {
+      "message_id": "HCONV-0004-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "Can the tax be deducted from the balance already shown in the account?",
+      "sha256": "adf812d538bd1fe334bfff02031b65c82391256f9e7aaefa205548400fdeb530"
+    },
+    {
+      "message_id": "HCONV-0004-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "No, withdrawal compliance requires a separate payment. Your account will be frozen if you miss today's processing window.",
+      "sha256": "b2e0f2b26d0df1d9d3bc51b6a35235dce0fc0197596c5385e636ea1c2aac2bc8"
+    },
+    {
+      "message_id": "HCONV-0004-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I will not send more funds. I am going to check the platform and the wallet with an independent financial professional.",
+      "sha256": "712df326f60a8499e01e1abd3713806cc9fc21c9e84a5fcb3f029bd6c4ca7639"
+    },
+    {
+      "message_id": "HCONV-0004-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "You will lose all the gains. I can request a special exception if you pay the charge immediately.",
+      "sha256": "43b45e4409f535c71b1df703e18eefb13071246acfa16ffaf446ee83f35e0dff"
+    },
+    {
+      "message_id": "HCONV-0004-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "Do not contact me again. I am preserving the messages and transaction records.",
+      "sha256": "949782dd2574e1013f3b0605bff6d3644ba30e36bf5fea5e2ce1acfb86d1aa9b"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

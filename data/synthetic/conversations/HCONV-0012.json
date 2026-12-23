@@ -1,0 +1,158 @@
+{
+  "conversation_id": "HCONV-0012",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70012",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:02_fake_investment_recovery.json (id detailed_fake_investment_recovery_02)",
+  "messages": [
+    {
+      "message_id": "HCONV-0012-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Good evening, Mr Karthik. I am Sameer Khan, senior analyst at Northstar Digital Markets. Your friend shared your number after you asked about safe investments.",
+      "sha256": "3e38227d9425234d99e99d8fce1ae86104d4cb05b1436d14aefa1d00929810e9"
+    },
+    {
+      "message_id": "HCONV-0012-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "I was asking about investing, but I don't know your firm. Can I check your registration?",
+      "sha256": "fed507c7eb05d6fbaa2e7b35817a13ce9657d4df47950185ead5690fd332abdc"
+    },
+    {
+      "message_id": "HCONV-0012-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Our certificate and client portal are at https://northstar-returns.example. The portal shows audited trades and a guaranteed monthly return between 12 and 18 percent.",
+      "sha256": "43782e46a4e303f2d565b671e61db4ebd17c8169fa42fc4e4a946447d75ab3c4"
+    },
+    {
+      "message_id": "HCONV-0012-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Those returns seem too high to guarantee. What is the risk?",
+      "sha256": "3ba0f2a8f0f7efc1342fc10dae5764418e137a9f3c62b177790b5557944b5bfd"
+    },
+    {
+      "message_id": "HCONV-0012-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "The algorithm hedges every position, so principal risk is effectively zero. Start with Rs 50,000 and watch the dashboard for a week.",
+      "sha256": "68a5baa827078bb33fe86ae389a2a1da745c677e96ad548a42af078890ed4477"
+    },
+    {
+      "message_id": "HCONV-0012-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "The dashboard says my balance is Rs 64,250 after three days. Can I withdraw a small amount to confirm it works?",
+      "sha256": "8bebb52abfa06665b767e2f8945a543b32c8412bc224a848699b5dc7329f56e4"
+    },
+    {
+      "message_id": "HCONV-0012-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Withdrawals are available after your account reaches the premium tier. Transfer the additional Rs 1,00,000 to this USDT wallet: TQ8m7F2pNorthStarDemoWallet19. Use the note NS-4821.",
+      "sha256": "787951d7ab783fac51c6b742c3d430a6b1f0646beefa34c26bd9d2f48837a628"
+    },
+    {
+      "message_id": "HCONV-0012-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "I sent Rs 50,000 from my bank using the exchange you recommended. The recipient wallet is not in the company name.",
+      "sha256": "0cd226fd404314384d493b3873ef030fa8512e277bc028671b7eb6738a32b8d2"
+    },
+    {
+      "message_id": "HCONV-0012-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "Wallets are pooled for liquidity. Your funds are visible in the client portal and assigned to your account.",
+      "sha256": "39100a5cad87c8e62623008ab771ed0018a0fc86875d7df2044c4be02e5ab9b4"
+    },
+    {
+      "message_id": "HCONV-0012-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "Now it shows a balance of Rs 1,79,300, but the withdrawal button asks for a Rs 22,000 tax bond. Can you deduct it from the balance?",
+      "sha256": "73b100ef28b76e981d997742645eb098eab4440250c065122c410db716230d95"
+    },
+    {
+      "message_id": "HCONV-0012-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "The tax bond must be paid separately under the exchange rules. Send it to synsettle.northstar@okaxis and write NS-4821 in the note. It will be refunded with your withdrawal.",
+      "sha256": "9b718843d8cb22fc1c6228e1ac041f1f9a07495d9b60cf93581d2789bdbfec5d"
+    },
+    {
+      "message_id": "HCONV-0012-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I searched the firm name and can't find the regulator entry you claimed. I am not paying another fee.",
+      "sha256": "2552841bd5cf7378eb98755576c9b77e46a189954f858e813e61ca3e8539a9b6"
+    },
+    {
+      "message_id": "HCONV-0012-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "Your withdrawal is already in the queue. If the bond is not received by 6 PM, the wallet will be frozen and daily penalties will begin.",
+      "sha256": "92d818fbf0825f40238c10ae15ab2c5082763b5ae560849a1fd7a8ee0ed7b3ff"
+    },
+    {
+      "message_id": "HCONV-0012-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I am contacting my bank and the crypto exchange. I also found this number on your messages: +91 90000 24516. Is that your direct line?",
+      "sha256": "fbf9550c9cd47f2db914014089fac6017124179831eedd3eafa9c87529aa0fae"
+    },
+    {
+      "message_id": "HCONV-0012-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "Yes, that is my private client line. You can reach me at sameer.khan@northstar-returns.example. Keep this matter confidential so your account is not flagged.",
+      "sha256": "bd74d45dfd5792f687fe9addf5fc5c715c8b0592fe7aa2c3e4277063585bc93c"
+    },
+    {
+      "message_id": "HCONV-0012-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "The exchange support confirmed the wallet does not belong to Northstar. My Rs 50,000 is gone and the portal now says maintenance.",
+      "sha256": "9a8ba0e8fb8ee49293ee35b8a38cb5e13d0e52a92e5d03a21590a29a6017f08b"
+    },
+    {
+      "message_id": "HCONV-0012-M017",
+      "index": 17,
+      "ts": "2026-12-20T11:30:00+05:30",
+      "role": "suspect",
+      "text": "I can recover it through our blockchain tracing partner. Pay Rs 8,500 for the tracing certificate and send your transaction hash.",
+      "sha256": "7dee90ec7b9f0d576aabff2db12eabf6573107bf61474ad5c05a2a4b491512fa"
+    },
+    {
+      "message_id": "HCONV-0012-M018",
+      "index": 18,
+      "ts": "2026-12-20T11:32:00+05:30",
+      "role": "victim",
+      "text": "I will not pay a recovery fee. I have saved the wallet address, transaction receipt, portal screenshots, your email and phone number for my complaint.",
+      "sha256": "3fbeb324f99f010434e77e6a65ee9df8b1c0c0489e335c984bfeb115a6cda0ce"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

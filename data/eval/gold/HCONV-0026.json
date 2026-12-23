@@ -1,0 +1,58 @@
+{
+  "conversation_id": "HCONV-0026",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "telegram",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹5,000",
+      "normalized": 5000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0026-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_review_mgr_a",
+      "normalized": "@syn_review_mgr_a",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0026-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹2,000",
+      "normalized": 2000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0026-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synreviewpay1@ybl",
+      "normalized": "synreviewpay1@ybl",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0026-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

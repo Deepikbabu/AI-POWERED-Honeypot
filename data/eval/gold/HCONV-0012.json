@@ -1,0 +1,169 @@
+{
+  "conversation_id": "HCONV-0012",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "url",
+      "raw": "https://northstar-returns.example",
+      "normalized": "https://northstar-returns.example",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 50,000",
+      "normalized": 50000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 64,250",
+      "normalized": 64250,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,00,000",
+      "normalized": 100000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "crypto_wallet",
+      "raw": "TQ8m7F2pNorthStarDemoWallet19",
+      "normalized": "TQ8m7F2pNorthStarDemoWallet19",
+      "message_index": 7,
+      "validation": "invalid",
+      "note": "Fails the TRON checksum, so it is expected to be extracted but marked invalid.",
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M007",
+      "expected_label": "written_by_them"
+    },
+    {
+      "type": "reference",
+      "raw": "NS-4821",
+      "normalized": "NS-4821",
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 50,000",
+      "normalized": 50000,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,79,300",
+      "normalized": 179300,
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 22,000",
+      "normalized": 22000,
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M010",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synsettle.northstar@okaxis",
+      "normalized": "synsettle.northstar@okaxis",
+      "message_index": 11,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M011",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "NS-4821",
+      "normalized": "NS-4821",
+      "message_index": 11,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M011",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 24516",
+      "normalized": "+919000024516",
+      "message_index": 14,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M014",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "sameer.khan@northstar-returns.example",
+      "normalized": "sameer.khan@northstar-returns.example",
+      "message_index": 15,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M015",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 50,000",
+      "normalized": 50000,
+      "message_index": 16,
+      "source_role": "victim",
+      "message_id": "HCONV-0012-M016",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 8,500",
+      "normalized": 8500,
+      "message_index": 17,
+      "source_role": "suspect",
+      "message_id": "HCONV-0012-M017",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 50000,
+    "evidence_message_index": 16,
+    "note": "'My Rs 50,000 is gone.'"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

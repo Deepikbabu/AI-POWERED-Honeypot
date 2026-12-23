@@ -1,0 +1,26 @@
+{
+  "conversation_id": "HCONV-0001",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "call_transcript",
+  "authored": "by hand from the conversation text",
+  "identifiers": [],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [
+    {
+      "type": "otp",
+      "message_index": 11
+    },
+    {
+      "type": "card_details",
+      "message_index": 7
+    }
+  ],
+  "secrets_seen": []
+}

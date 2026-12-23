@@ -1,0 +1,84 @@
+{
+  "conversation_id": "HCONV-0023",
+  "synthetic": true,
+  "kind": "honeypot",
+  "platform": "whatsapp",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹1,00,000",
+      "normalized": 100000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0023-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹2,000",
+      "normalized": 2000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0023-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synloanquick@okaxis",
+      "normalized": "synloanquick@okaxis",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0023-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "url",
+      "raw": "https://syn-quickloan.example/apply",
+      "normalized": "https://syn-quickloan.example/apply",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HCONV-0023-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [
+    {
+      "type": "bank_account",
+      "raw": "9000 0000 1111",
+      "normalized": "900000001111",
+      "message_index": 4,
+      "why": "The AI persona's own decoy account.",
+      "source_role": "ai_persona",
+      "message_id": "HCONV-0023-M004",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0000001",
+      "normalized": "SYNR0000001",
+      "message_index": 4,
+      "why": "The AI persona's own decoy IFSC.",
+      "source_role": "ai_persona",
+      "message_id": "HCONV-0023-M004",
+      "validation": "valid"
+    }
+  ],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": ""
+  },
+  "secrets_requested": [
+    {
+      "type": "aadhaar",
+      "message_index": 7
+    }
+  ],
+  "secrets_seen": []
+}

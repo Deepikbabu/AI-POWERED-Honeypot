@@ -1,0 +1,77 @@
+{
+  "conversation_id": "HCONV-0020",
+  "platform": "website",
+  "suspect_account": "seller-syn-0020",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0020-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Welcome to Syn FashionHub! Saree sale 70% off. Product link: https://syn-fashionhub.example/product/221",
+      "sha256": "181d91f0a3fc336411b331067251cdafd1c5540ea4e5032c66d57ed228d0904e"
+    },
+    {
+      "message_id": "HCONV-0020-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "Price evlo? COD irukka?",
+      "sha256": "6db5f424831d69329ec2d1d75790206eb5b6dff23120b09f36505e5dea477418"
+    },
+    {
+      "message_id": "HCONV-0020-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Price ₹1,499 only. COD illa sir, prepaid mattum. UPI: synfashionhub@okaxis",
+      "sha256": "abc26df48727f3c57a2fc070dd7f969d3ffdd689478d6725bd8fa3faa5410493"
+    },
+    {
+      "message_id": "HCONV-0020-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Sari, pay pannitten ₹1,499. Order confirm aagala.",
+      "sha256": "449362db412a310a52ea8f0e77c1a0742f85245af33de9e5d5394e8d9a4a032a"
+    },
+    {
+      "message_id": "HCONV-0020-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Shipping charge ₹250 extra pay pannunga, appuram dispatch aagum.",
+      "sha256": "b99f23eb6a4004d83287e70cd501b5e42b721da7dc35e8a60b52988f51f43c25"
+    },
+    {
+      "message_id": "HCONV-0020-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Ippo en call-ku answer pannunga. Number kudunga.",
+      "sha256": "79dd4e821e6f44e0244cc3b28e8387845bc72aba719aec72f3b7120da7f97c14"
+    },
+    {
+      "message_id": "HCONV-0020-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Call illa sir, WhatsApp +91 90000 42020 mattum.",
+      "sha256": "b388f8287af8a8ad4c7bd5348f33f8475eebc0158d211b8da1aff9989aec380e"
+    },
+    {
+      "message_id": "HCONV-0020-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Neenga scam pola irukku, refund venum.",
+      "sha256": "80ac5e36e6049ae534a44f98292e900ee91aac2d86a6945095c877da9b846c55"
+    }
+  ]
+}

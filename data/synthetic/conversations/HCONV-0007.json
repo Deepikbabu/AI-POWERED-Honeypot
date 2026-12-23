@@ -1,0 +1,142 @@
+{
+  "conversation_id": "HCONV-0007",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 70007",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "harsh:07_friend_impersonation_emergency.json (id friend_impersonation_emergency_07)",
+  "messages": [
+    {
+      "message_id": "HCONV-0007-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hey, it's Arjun. I have a new number because my old phone stopped working. I need a quick favour.",
+      "sha256": "0cba1df7c724e03c48a10948646b169a33d14fd9b63da28377ac08aac0121bbf"
+    },
+    {
+      "message_id": "HCONV-0007-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "Hi Arjun. What happened to your old number?",
+      "sha256": "d2a002e3385f7918fbc5af5e5b9378ad10f1f945944beb23c253f3dc85101bde"
+    },
+    {
+      "message_id": "HCONV-0007-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "The phone fell in water while I was travelling. I am at a clinic now and my wallet is locked in my luggage.",
+      "sha256": "1b8afe1265d3afcc3202cd272d6ddc3af6abdd9d11edac05452bc3190714ec40"
+    },
+    {
+      "message_id": "HCONV-0007-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Are you okay? Can I call you on this number?",
+      "sha256": "f940df1298f235bd5a62fc1ee07064dd0443b2e269ead75b3c940d3ff97c395b"
+    },
+    {
+      "message_id": "HCONV-0007-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "I cannot take a voice call; the doctor is with me. Can you send Rs 12,000 for the medicine and cab? I will return it tonight.",
+      "sha256": "487c5b11d29cc25fec82c35c069ba6877c53d887dbd3ab6f984c9e5ebb420ac0"
+    },
+    {
+      "message_id": "HCONV-0007-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Which clinic are you at? I can call the reception or your family.",
+      "sha256": "1a01553b7f3a3baeaccaf6a3511b3ab18b60225d611fd94882555100b47f0e87"
+    },
+    {
+      "message_id": "HCONV-0007-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Please don't involve anyone. My parents will worry, and I only need you to help privately for an hour.",
+      "sha256": "73a934eb20e15a84009f21be0d70c3196882f4cc2706e3023172216802fa3111"
+    },
+    {
+      "message_id": "HCONV-0007-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "This doesn't sound like you. Tell me where we met last week.",
+      "sha256": "e99640b5848eee1b4ec527a20e3aa2c78dc2b6b5565373388af509b1bdb2c13a"
+    },
+    {
+      "message_id": "HCONV-0007-M009",
+      "index": 9,
+      "ts": "2026-12-20T11:14:00+05:30",
+      "role": "suspect",
+      "text": "I am in too much pain to play a quiz. Just transfer it to this UPI ID; every minute matters.",
+      "sha256": "12f5f16191c8300d2e8fed4af9f002ea1caac27dda774b5c9785686fbbf8bbc7"
+    },
+    {
+      "message_id": "HCONV-0007-M010",
+      "index": 10,
+      "ts": "2026-12-20T11:16:00+05:30",
+      "role": "victim",
+      "text": "The UPI name is not your name. Why is it going to someone called Ravi?",
+      "sha256": "b2aba934d5056904450143da2315c52f120f5625a542d2e253be4d12c1e5de4f"
+    },
+    {
+      "message_id": "HCONV-0007-M011",
+      "index": 11,
+      "ts": "2026-12-20T11:18:00+05:30",
+      "role": "suspect",
+      "text": "That is my colleague helping me. I will explain later. Send a screenshot so he knows it has gone through.",
+      "sha256": "ebbd96a6fc68318616f6c3a4cd3f77892c65dc8ce0b5fdd29011487b8f3f0100"
+    },
+    {
+      "message_id": "HCONV-0007-M012",
+      "index": 12,
+      "ts": "2026-12-20T11:20:00+05:30",
+      "role": "victim",
+      "text": "I am calling your saved number now and checking with your sibling.",
+      "sha256": "09cc9301b5731b53fc83f0718c9a8e74e09f20a433b08e5ba73c67c284641007"
+    },
+    {
+      "message_id": "HCONV-0007-M013",
+      "index": 13,
+      "ts": "2026-12-20T11:22:00+05:30",
+      "role": "suspect",
+      "text": "Do not call the old number; the person who found my phone might answer and access my messages.",
+      "sha256": "b8b0d0636605337d996724552b813c8296aa4c9af44a7d05425742227369a186"
+    },
+    {
+      "message_id": "HCONV-0007-M014",
+      "index": 14,
+      "ts": "2026-12-20T11:24:00+05:30",
+      "role": "victim",
+      "text": "I spoke with your sibling. They said you are at home and your account may be compromised.",
+      "sha256": "e045c696a51268fea0c9311716eab09b93487ba3cac9a97eb3b7dd344e65fa66"
+    },
+    {
+      "message_id": "HCONV-0007-M015",
+      "index": 15,
+      "ts": "2026-12-20T11:26:00+05:30",
+      "role": "suspect",
+      "text": "They don't know about the accident. Please help before I lose the appointment.",
+      "sha256": "306335409544d8b71ef9cfae8d2e134ca972a6d141650ab0324d1afe34993ca5"
+    },
+    {
+      "message_id": "HCONV-0007-M016",
+      "index": 16,
+      "ts": "2026-12-20T11:28:00+05:30",
+      "role": "victim",
+      "text": "I will not send money. I am reporting this account and contacting Arjun through another known channel.",
+      "sha256": "74803968745253f493ec1981e3c41b4f42cd6fef6234a133a872dc28cbdeff9c"
+    }
+  ],
+  "notes": "Platform, suspect_account and timestamps are assigned for testing; the original has none."
+}

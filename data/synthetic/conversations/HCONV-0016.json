@@ -1,0 +1,77 @@
+{
+  "conversation_id": "HCONV-0016",
+  "platform": "telegram",
+  "suspect_account": "@syn_taskpay_hr",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "ts_synthetic": true,
+  "kind": "complaint_style",
+  "origin": "authored (synthetic)",
+  "messages": [
+    {
+      "message_id": "HCONV-0016-M001",
+      "index": 1,
+      "ts": "2026-12-20T10:58:00+05:30",
+      "role": "suspect",
+      "text": "Hi sir/madam, namma company-la part time job iruku. Daily ₹3,000 varai earn pannalam, YouTube video like pannina podhum.",
+      "sha256": "db0e00e0ee9b208a04f5ed2ec6700bc400c810522dfc7a046e17f611bba4104f"
+    },
+    {
+      "message_id": "HCONV-0016-M002",
+      "index": 2,
+      "ts": "2026-12-20T11:00:00+05:30",
+      "role": "victim",
+      "text": "Enna job idhu? Yaar neenga?",
+      "sha256": "73e6c60a36fd542be09e4a2e807dd76e50b4ae56cb6b2e6a9b06f86551c80d8f"
+    },
+    {
+      "message_id": "HCONV-0016-M003",
+      "index": 3,
+      "ts": "2026-12-20T11:02:00+05:30",
+      "role": "suspect",
+      "text": "Naan Priya, HR team. Telegram-la @syn_taskpay_hr contact pannunga. Mudhal task-ku unlock fee ₹1,000 kattanum, appuram ₹1,500 back varum.",
+      "sha256": "f5f88a65b2b2cf301430335186c5d1e2b66b851f36512a4d584141a864b0da6e"
+    },
+    {
+      "message_id": "HCONV-0016-M004",
+      "index": 4,
+      "ts": "2026-12-20T11:04:00+05:30",
+      "role": "victim",
+      "text": "Fee-a? Ethukku munnadiye pay pannanum?",
+      "sha256": "5759b90ae4af09d42bdcd9c33e0592bfae469726f8c711bed945d0c04f0c6bc5"
+    },
+    {
+      "message_id": "HCONV-0016-M005",
+      "index": 5,
+      "ts": "2026-12-20T11:06:00+05:30",
+      "role": "suspect",
+      "text": "Idhu refundable sir. Inniki mattum slots irukku, 2 slots left. Pay to synvijay758 @ ybl and screenshot anuppunga.",
+      "sha256": "a39b74cffc793728a09984ef23db8e6fe17cd79a2d17b0b62425660c3ec3d3cf"
+    },
+    {
+      "message_id": "HCONV-0016-M006",
+      "index": 6,
+      "ts": "2026-12-20T11:08:00+05:30",
+      "role": "victim",
+      "text": "Sari, ₹1,000 anuppitten. Screenshot anuppitten.",
+      "sha256": "58124b99747abbfc49f55adc64a6516305e4fc820e1b9125214edb30c64c05ad"
+    },
+    {
+      "message_id": "HCONV-0016-M007",
+      "index": 7,
+      "ts": "2026-12-20T11:10:00+05:30",
+      "role": "suspect",
+      "text": "Super. Ippo second task-ku ₹5,000 deposit pannunga, appo dhaan withdrawal unlock aagum.",
+      "sha256": "f948895e75c4a50fa94ac39026810720dad0db7ef21cbabdc97982af69255cde"
+    },
+    {
+      "message_id": "HCONV-0016-M008",
+      "index": 8,
+      "ts": "2026-12-20T11:12:00+05:30",
+      "role": "victim",
+      "text": "Ippo dhaan purinjuthu, idhu scam. Naan innum pay pannala.",
+      "sha256": "4ef699b200528921802a99b5ebbb5de756c5535840cd701a52acafe15bc2a8a4"
+    }
+  ]
+}

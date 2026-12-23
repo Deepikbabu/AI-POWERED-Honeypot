@@ -1,0 +1,48 @@
+{
+  "conversation_id": "HCONV-0008",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "sms",
+  "authored": "by hand from the conversation text",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 18,50,000",
+      "normalized": 1850000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HCONV-0008-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 4,600",
+      "normalized": 4600,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HCONV-0008-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 9,200",
+      "normalized": 9200,
+      "message_index": 12,
+      "source_role": "victim",
+      "message_id": "HCONV-0008-M012",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": "unknown",
+    "amount_inr": null,
+    "evidence_message_index": 14,
+    "note": "Victim says 'I will not pay more fees' but never says a first fee was paid."
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}
