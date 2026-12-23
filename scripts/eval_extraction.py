@@ -43,6 +43,32 @@ def _squash(text: str) -> str:
     return re.sub(r"[\W_]+", "", fold_digits(str(text)).lower())
 
 
+def secret_leaks(msg: dict, gold: dict, dump_folded: str) -> list[str]:
+    """Digit tokens of a secret-bearing message that show up in the result as WHOLE numbers.
+
+    Numbers the gold lists as identifiers or amounts in that same message (e.g. the rupee amount next to an
+    OTP) are not secrets and are skipped. A token only counts if it is not part of a longer number, so the
+    '9000' start of a card number does not match inside the phone '90000 41414'. A grouped number is also
+    checked joined ('9000 1234 5678 9012' -> '9000123456789012')."""
+    text = fold_digits(msg["text"])
+    own = set()
+    for e in gold.get("identifiers", []):
+        if e["message_index"] == msg["index"] or msg["index"] in (e.get("message_indexes") or []):
+            own |= set(re.findall(r"\d+", fold_digits(f"{e['raw']} {e['normalized']}")))
+    tokens = [t for t in re.findall(r"\d+", text) if len(t) >= 3 and t not in own]
+    candidates = set(tokens)
+    for m in re.finditer(r"\d+(?:[ \-]\d+)+", text):
+        joined = re.sub(r"\D", "", m.group(0))
+        if len(joined) >= 8 and not set(re.findall(r"\d+", m.group(0))) <= own:
+            candidates.add(joined)
+    hits = []
+    for c in sorted(candidates):
+        for m in re.finditer(r"(?<!\d)" + r"[ \-.]?".join(c) + r"(?!\d)", dump_folded):
+            hits.append(f"{len(c)}-digit value at offset {m.start()}")
+            break
+    return hits
+
+
 def _key(t: str, n) -> tuple[str, str]:
     return (t, str(n))
 
@@ -109,12 +135,11 @@ def evaluate(results: dict, convs: dict, golds: dict) -> dict:
         dump = fold_digits(res.model_dump_json())
         for s in gold.get("secrets_seen", []):
             secrets_gold += 1
-            if any(x.index == s["message_index"] for x in res.secrets_seen):
+            if any(x.index == s["message_index"] and x.type == s["type"] for x in res.secrets_seen):
                 secrets_found += 1
             msg = next(m for m in conv["messages"] if m["index"] == s["message_index"])
-            for run in re.findall(r"\d{4,}", fold_digits(msg["text"])):
-                if run in dump:
-                    leaked.append(f"{cid}: secret digits from message {s['message_index']} appear in the result")
+            for where in secret_leaks(msg, gold, dump):
+                leaked.append(f"{cid}: a {s['type']} value from message {msg['message_id']} appears in the result ({where})")
         if any(x.value != "[REDACTED]" for x in res.secrets_seen):
             leaked.append(f"{cid}: a secrets_seen entry is not [REDACTED]")
 

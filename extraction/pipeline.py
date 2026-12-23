@@ -12,6 +12,7 @@ from pathlib import Path
 
 from contracts.extraction import ExtractedIdentifier, ExtractionResult, Outcome, SecretSeen
 from extraction.checks import CheckedAnswer, check_answer, rule_outcome
+from extraction.guard import guard_secrets
 from extraction.llm import LLMClient, LLMDisabledError, LLMError
 from extraction.rules import Hit, SecretSpan, extract_conversation, message_sha256, redact_text
 from extraction.stage_b import run_stage_b
@@ -86,9 +87,10 @@ def run_extraction(conv: dict, llm: LLMClient | None = None, *, now: datetime | 
     pairs = {(s.type, s.message_id, s.index) for s in secrets} | {(t, mid, i) for t, i, mid in checked.extra_secrets}
     seen = [SecretSeen(type=t, message_id=mid, index=i) for t, mid, i in sorted(pairs, key=lambda p: (p[2], p[0]))]
 
-    return ExtractionResult(
+    result = ExtractionResult(
         conversation_id=conv["conversation_id"], platform=conv.get("platform"), mode=mode, model=model_name,
         model_note=note, pipeline_version=PIPELINE_VERSION, processed_at=now or datetime.now(timezone.utc),
         synthetic=bool(conv.get("synthetic", True)), identifiers=identifiers, claims=checked.claims,
         tactics=checked.tactics, fraud_type=checked.fraud_type, outcome=outcome, summary=checked.summary,
         secrets_seen=seen, dropped=dict(checked.dropped), corrections=corrections + checked.corrections)
+    return guard_secrets(result, conv, secrets)

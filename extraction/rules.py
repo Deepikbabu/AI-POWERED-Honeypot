@@ -115,9 +115,12 @@ _BARE_DOMAIN_RE = re.compile(
 # secrets
 _OTP_RE = re.compile(r"(?i)\b(?:otp|one[\s\-]?time[\s\-]?(?:password|pin|code)|verification\s+code|security\s+code)\b[^\d\n]{0,20}?(\d{4,8})\b")
 _RECOVERY_RE = re.compile(r"(?i)\brecovery\s+code\b[^\d\n]{0,20}?(\d{4,10})\b")
-_PIN_RE = re.compile(r"(?i)\bpin\b[^\d\n]{0,15}?(\d{4,6})\b")
-_CVV_RE = re.compile(r"(?i)\bcvv\b[^\d\n]{0,10}?(\d{3,4})\b")
-_PASSWORD_RE = re.compile(r"(?i)\bpassword\s*(?:is|:|=)\s*(\S{3,})")
+_PIN_RE = re.compile(r"(?i)(?<![a-z])(?:m|upi\s?|atm\s?|net\s?)?pin\b[^\d\n]{0,15}?(\d{4,6})\b")
+_CVV_RE = re.compile(r"(?i)\b(?:cvv2?|cvc2?|cvn)\b[^\d\n]{0,10}?(\d{3,4})\b")
+_PASSWORD_RE = re.compile(r"(?i)\b(?:password|passwd|pwd)\s*(?:is|:|=)\s*(\S{3,})")
+# "password abc123" / "pwd - abc123" without a joining word: only when the value has a digit in it
+_PASSWORD_LOOSE_RE = re.compile(r"(?i)\b(?:password|passwd|pwd)\b[\s:=\-]{1,4}((?=\S*\d)\S{4,})")
+_CARD_WORDS = re.compile(r"(?i)(?:card|debit|credit|\batm\b|கார்டு|கார்ட்|கார்டை)")
 _CARD_RE = re.compile(r"(?<![\w\-])(?:\d[ \-]?){13,19}(?![\w\-])")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ \-]?\d{4}[ \-]?\d{4}(?!\d)")
@@ -183,14 +186,20 @@ def scan_secrets(message: dict) -> list[SecretSpan]:
         add("cvv", m)
     for m in _PASSWORD_RE.finditer(scan):
         add("password", m)
+    for m in _PASSWORD_LOOSE_RE.finditer(scan):
+        add("password", m)
     for m in _PAN_RE.finditer(text):
         out.append(SecretSpan("pan", mid, idx, m.start(), m.end()))
     for m in _AADHAAR_RE.finditer(scan):
-        if _AADHAAR_WORDS.search(scan[max(0, m.start() - 30):m.start()]):
+        if _AADHAAR_WORDS.search(scan[max(0, m.start() - 30):m.start()]) or _AADHAAR_WORDS.search(scan[m.end():m.end() + 20]):
             out.append(SecretSpan("aadhaar", mid, idx, m.start(), m.end()))
     for m in _CARD_RE.finditer(scan):
         d = re.sub(r"\D", "", m.group(0))
-        if 13 <= len(d) <= 19 and _luhn_ok(d):
+        # A real card number passes the Luhn check; a mistyped or made-up one does not, so a card word
+        # next to 13-19 digits is enough. Over-redacting a number is safe; leaking a card number is not.
+        near_card_word = (_CARD_WORDS.search(scan[max(0, m.start() - 25):m.start()])
+                          or _CARD_WORDS.search(scan[m.end():m.end() + 12]))
+        if 13 <= len(d) <= 19 and (_luhn_ok(d) or near_card_word):
             out.append(SecretSpan("card_number", mid, idx, m.start(), m.end()))
     return _merge_overlapping_secrets(out)
 
