@@ -495,3 +495,21 @@ def test_complaint_sensitive_fields_are_stripped_before_indexing(tmp_path, monke
     e.index_complaint({"complaint_id": "CMP-Z", "district": "Salem", "reported_identifiers": [], "victim_name": "V", "victim_phone": "+91 90000 99000",
                        "background": "story", "synthetic": True})
     assert seen and not ({"victim_name", "victim_phone", "background"} & set(seen))
+
+
+def test_case_leads_are_indexed_and_removed_or_invalid_ones_are_not(tmp_path):
+    e = make_engine(tmp_path, convs=False, complaints=False)
+    base = {"case_id": "CASE-2026-000500", "platform": "telegram", "version": 1, "removed": False, "validation": "valid",
+            "synthetic": True, "identifier_type": "upi"}
+    e.store.append("leads", {**base, "lead_id": "LD-1", "value": "synlead.live@ybl"})
+    e.store.append("leads", {**base, "lead_id": "LD-2", "value": "synlead.gone@ybl"})
+    e.store.append("leads", {**base, "lead_id": "LD-2", "value": "synlead.gone@ybl", "version": 2, "removed": True})
+    e.store.append("leads", {**base, "lead_id": "LD-3", "value": "not a upi", "validation": "invalid"})
+    e.index_case_leads()
+    for cid, upi in [("HL-1", "synlead.live@ybl"), ("HL-2", "synlead.gone@ybl"), ("HL-3", "not a upi")]:
+        c = make_conversation(cid, "telegram", f"@syn_l_{cid[-1]}", "en", [("suspect", f"pay {upi}")], "t", "t")
+        e.index_conversation(run_extraction(c), c)
+    got = e.run_past()
+    assert [(x.record_a.record_type, x.record_b.record_type) for x in got if x.shared_value == "synlead.live@ybl"] in (
+        [("case", "conversation")], [("conversation", "case")])
+    assert not [x for x in got if x.shared_value in ("synlead.gone@ybl", "not a upi")]
