@@ -53,7 +53,8 @@
       "enum": [
         "conversation",
         "complaint",
-        "case"
+        "case",
+        "snapshot"
       ],
       "title": "Source Type",
       "type": "string"

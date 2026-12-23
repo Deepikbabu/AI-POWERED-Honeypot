@@ -32,7 +32,8 @@
             "conversation",
             "complaint",
             "case",
-            "website"
+            "website",
+            "snapshot"
           ],
           "title": "Record Type",
           "type": "string"
@@ -76,6 +77,18 @@
           ],
           "default": null,
           "title": "Case Id"
+        },
+        "amount_inr": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Inr"
         },
         "evidence_ids": {
           "default": [],
@@ -136,6 +149,18 @@
     "shared_value": {
       "title": "Shared Value",
       "type": "string"
+    },
+    "value_kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Kind"
     },
     "record_a": {
       "$ref": "#/$defs/RecordRef"

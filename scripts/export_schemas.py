@@ -19,6 +19,6 @@ if __name__ == "__main__":
         (out / f"{n}.schema.json").write_text(json.dumps(getattr(models, n).model_json_schema(), indent=2) + "\n", encoding="utf-8")
     (out / "ExtractionResult.schema.json").write_text(
         json.dumps(extraction.ExtractionResult.model_json_schema(), indent=2) + "\n", encoding="utf-8")
-    for n in ("LinkSuggestion", "IndexEntry", "ReportEvidence"):
+    for n in ("LinkSuggestion", "LinkGroup", "IndexEntry", "ReportEvidence"):
         (out / f"{n}.schema.json").write_text(json.dumps(getattr(correlation, n).model_json_schema(), indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(NAMES) + 4} schemas to {out}")

@@ -25,10 +25,72 @@
       "title": "EvidenceItem",
       "type": "object"
     },
-    "LinkSuggestion": {
+    "GroupMember": {
+      "description": "One record in a group. The officer can mark a single member \"not related\" (with a reason).",
       "properties": {
-        "link_id": {
-          "title": "Link Id",
+        "record": {
+          "$ref": "#/$defs/RecordRef"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "related": {
+          "default": true,
+          "title": "Related",
+          "type": "boolean"
+        },
+        "not_related_reason": {
+          "default": "",
+          "title": "Not Related Reason",
+          "type": "string"
+        },
+        "marked_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Marked By"
+        },
+        "marked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Marked At"
+        },
+        "approved": {
+          "default": false,
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "title": "GroupMember",
+      "type": "object"
+    },
+    "LinkGroup": {
+      "description": "All records that share one value (e.g. UPI synvijay758@ybl: 1 chat + 4 complaints). The officer decides on the\ngroup; the pairwise LinkSuggestion records behind it stay in the store as the audit trail.",
+      "properties": {
+        "group_id": {
+          "title": "Group Id",
           "type": "string"
         },
         "version": {
@@ -36,14 +98,17 @@
           "title": "Version",
           "type": "integer"
         },
-        "kind": {
-          "enum": [
-            "past",
-            "live",
-            "web"
-          ],
-          "title": "Kind",
-          "type": "string"
+        "kinds": {
+          "items": {
+            "enum": [
+              "past",
+              "live",
+              "web"
+            ],
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
         },
         "strength": {
           "enum": [
@@ -69,23 +134,37 @@
           "title": "Shared Value",
           "type": "string"
         },
-        "record_a": {
-          "$ref": "#/$defs/RecordRef"
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Kind"
         },
-        "record_b": {
-          "$ref": "#/$defs/RecordRef"
+        "members": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GroupMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "pair_link_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pair Link Ids",
+          "type": "array"
         },
         "why": {
           "title": "Why",
           "type": "string"
-        },
-        "evidence": {
-          "default": [],
-          "items": {
-            "$ref": "#/$defs/EvidenceItem"
-          },
-          "title": "Evidence",
-          "type": "array"
         },
         "context": {
           "default": [],
@@ -94,6 +173,11 @@
           },
           "title": "Context",
           "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
         },
         "status": {
           "default": "suggested",
@@ -193,6 +277,11 @@
           "title": "Approval Remarks",
           "type": "string"
         },
+        "needs_review": {
+          "default": false,
+          "title": "Needs Review",
+          "type": "boolean"
+        },
         "synthetic": {
           "default": false,
           "title": "Synthetic",
@@ -203,24 +292,23 @@
           "title": "Created At",
           "type": "string"
         },
-        "note": {
-          "default": "",
-          "title": "Note",
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
           "type": "string"
         }
       },
       "required": [
-        "link_id",
-        "kind",
+        "group_id",
+        "kinds",
         "strength",
         "match_type",
         "shared_value",
-        "record_a",
-        "record_b",
         "why",
-        "created_at"
+        "created_at",
+        "updated_at"
       ],
-      "title": "LinkSuggestion",
+      "title": "LinkGroup",
       "type": "object"
     },
     "RecordRef": {
@@ -230,7 +318,8 @@
             "conversation",
             "complaint",
             "case",
-            "website"
+            "website",
+            "snapshot"
           ],
           "title": "Record Type",
           "type": "string"
@@ -275,6 +364,18 @@
           "default": null,
           "title": "Case Id"
         },
+        "amount_inr": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Inr"
+        },
         "evidence_ids": {
           "default": [],
           "items": {
@@ -291,10 +392,10 @@
       "title": "RecordRef",
       "type": "object"
     },
-    "ReportLink": {
+    "ReportGroup": {
       "properties": {
-        "link": {
-          "$ref": "#/$defs/LinkSuggestion"
+        "group": {
+          "$ref": "#/$defs/LinkGroup"
         },
         "evidence": {
           "items": {
@@ -305,10 +406,10 @@
         }
       },
       "required": [
-        "link",
+        "group",
         "evidence"
       ],
-      "title": "ReportLink",
+      "title": "ReportGroup",
       "type": "object"
     }
   },
@@ -322,16 +423,16 @@
       "title": "Generated At",
       "type": "string"
     },
-    "links": {
+    "groups": {
       "default": [],
       "items": {
-        "$ref": "#/$defs/ReportLink"
+        "$ref": "#/$defs/ReportGroup"
       },
-      "title": "Links",
+      "title": "Groups",
       "type": "array"
     },
     "note": {
-      "default": "Only links an Inspector approved. A link is a lead, not proof.",
+      "default": "Only groups an Inspector approved. A link is a lead, not proof.",
       "title": "Note",
       "type": "string"
     }

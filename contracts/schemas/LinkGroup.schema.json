@@ -1,0 +1,394 @@
+{
+  "$defs": {
+    "EvidenceItem": {
+      "properties": {
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "GroupMember": {
+      "description": "One record in a group. The officer can mark a single member \"not related\" (with a reason).",
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/RecordRef"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "related": {
+          "default": true,
+          "title": "Related",
+          "type": "boolean"
+        },
+        "not_related_reason": {
+          "default": "",
+          "title": "Not Related Reason",
+          "type": "string"
+        },
+        "marked_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Marked By"
+        },
+        "marked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Marked At"
+        },
+        "approved": {
+          "default": false,
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "title": "GroupMember",
+      "type": "object"
+    },
+    "RecordRef": {
+      "properties": {
+        "record_type": {
+          "enum": [
+            "conversation",
+            "complaint",
+            "case",
+            "website",
+            "snapshot"
+          ],
+          "title": "Record Type",
+          "type": "string"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "District"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "amount_inr": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Inr"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "title": "RecordRef",
+      "type": "object"
+    }
+  },
+  "description": "All records that share one value (e.g. UPI synvijay758@ybl: 1 chat + 4 complaints). The officer decides on the\ngroup; the pairwise LinkSuggestion records behind it stay in the store as the audit trail.",
+  "properties": {
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "kinds": {
+      "items": {
+        "enum": [
+          "past",
+          "live",
+          "web"
+        ],
+        "type": "string"
+      },
+      "title": "Kinds",
+      "type": "array"
+    },
+    "strength": {
+      "enum": [
+        "strong",
+        "possible",
+        "weak"
+      ],
+      "title": "Strength",
+      "type": "string"
+    },
+    "match_type": {
+      "enum": [
+        "same_detail",
+        "same_website",
+        "same_payment_on_two_sites",
+        "same_file",
+        "same_scam_pattern"
+      ],
+      "title": "Match Type",
+      "type": "string"
+    },
+    "shared_value": {
+      "title": "Shared Value",
+      "type": "string"
+    },
+    "value_kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Kind"
+    },
+    "members": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/GroupMember"
+      },
+      "title": "Members",
+      "type": "array"
+    },
+    "pair_link_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Pair Link Ids",
+      "type": "array"
+    },
+    "why": {
+      "title": "Why",
+      "type": "string"
+    },
+    "context": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Context",
+      "type": "array"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    },
+    "status": {
+      "default": "suggested",
+      "enum": [
+        "suggested",
+        "officer_correct",
+        "officer_not_correct",
+        "sent_for_approval",
+        "approved",
+        "sent_back"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "decided_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decided By"
+    },
+    "decided_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decided At"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "sent_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sent By"
+    },
+    "sent_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sent At"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By"
+    },
+    "approved_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved At"
+    },
+    "approval_remarks": {
+      "default": "",
+      "title": "Approval Remarks",
+      "type": "string"
+    },
+    "needs_review": {
+      "default": false,
+      "title": "Needs Review",
+      "type": "boolean"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "group_id",
+    "kinds",
+    "strength",
+    "match_type",
+    "shared_value",
+    "why",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "LinkGroup",
+  "type": "object"
+}
