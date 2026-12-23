@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
@@ -32,10 +33,42 @@ _B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _IFSC = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
 _HANDLE = re.compile(r"^[A-Za-z0-9_.]{3,32}$")
 _LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
-_EMAIL = re.compile(r"^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
+_EMAIL = re.compile(r"^[a-z0-9._%+-]+@(?=[a-z0-9.-]*[a-z])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$")   # letters-only last label: `offer@11.5` is not an email
 _UPI = re.compile(r"^[a-z0-9][a-z0-9._-]{1,48}@[a-z][a-z0-9]{1,20}$")
 _TWO_LEVEL_SUFFIXES = {"co.in", "org.in", "net.in", "gov.in", "nic.in", "ac.in", "edu.in",
                        "co.uk", "org.uk", "com.au", "co.nz", "co.za", "com.sg", "com.my"}
+
+
+# ---- obfuscation normalisers ----------------------------------------------------
+# People (and scammers) write values in ways that defeat a plain pattern. These helpers undo the
+# common tricks. They only ever make a value MORE readable; a value that still fails validation
+# afterwards is reported as invalid, never guessed.
+
+def fold_digits(text: str) -> str:
+    """Turn digits of other scripts (Tamil, Devanagari, ...) into ASCII 0-9.
+
+    One character in, one character out, so character offsets in the original text stay valid.
+    """
+    return "".join(str(unicodedata.decimal(c)) if (not c.isascii() and c.isdecimal()) else c for c in text)
+
+
+_AT_WORD = re.compile(r"\s*[\[(\{]\s*at\s*[\])\}]\s*", re.I)
+_DOT_WORD = re.compile(r"\s*[\[(\{]\s*dot\s*[\])\}]\s*", re.I)
+
+
+def deobfuscate(value: str) -> str:
+    """`name [at] bank [dot] example` -> `name@bank.example`; spaces inside the value are removed."""
+    v = fold_digits(value)
+    v = _AT_WORD.sub("@", v)
+    v = _DOT_WORD.sub(".", v)
+    return re.sub(r"\s+", "", v)
+
+
+def _letter_o_to_zero(s: str) -> str:
+    """`9000O53183` -> `9000053183`, but only when the whole value is otherwise digits and separators."""
+    if re.fullmatch(r"[+0-9Oo\s\-().]+", s) and re.search(r"[0-9]", s):
+        return re.sub(r"[Oo]", "0", s)
+    return s
 
 
 def _b58decode(s: str) -> bytes | None:
@@ -83,7 +116,7 @@ def registrable_domain(host: str) -> str:
 # ---- per-type validators --------------------------------------------------------
 
 def _phone(value: str) -> Validated:
-    s = re.sub(r"[\s\-().]", "", value.strip())
+    s = re.sub(r"[\s\-().]", "", _letter_o_to_zero(fold_digits(value.strip())))
     digits = re.sub(r"\D", "", s)
     e164 = None
     if s.startswith("+"):
@@ -105,7 +138,7 @@ def _phone(value: str) -> Validated:
 
 
 def _upi(value: str) -> Validated:
-    v = re.sub(r"\s+", "", value.strip()).lower()
+    v = deobfuscate(value.strip()).lower()
     if _EMAIL.match(v):
         return Validated("upi", None, "invalid", "This looks like an email address, not a UPI ID.")
     if not _UPI.match(v):
@@ -114,21 +147,21 @@ def _upi(value: str) -> Validated:
 
 
 def _email(value: str) -> Validated:
-    v = re.sub(r"\s+", "", value.strip()).lower()
+    v = deobfuscate(value.strip()).lower()
     if not _EMAIL.match(v):
         return Validated("email", None, "invalid", "Not a valid email address.")
     return Validated("email", v, "valid", "", v.endswith(".example"), "email")
 
 
 def _website(value: str) -> Validated:
-    host = hostname_of(value)
+    host = hostname_of(_DOT_WORD.sub(".", value))
     if not host:
         return Validated("website_url", None, "invalid", "Could not read a website name from this value.")
     return Validated("website_url", host, "valid", "", registrable_domain(host).endswith(".example"), "domain")
 
 
 def _profile_url(value: str) -> Validated:
-    v = value.strip()
+    v = _DOT_WORD.sub(".", value.strip())
     host = hostname_of(v)
     if not host:
         return Validated("profile_url", None, "invalid", "Could not read a web address from this value.")
@@ -156,7 +189,7 @@ def _messaging_id(value: str) -> Validated:
 
 
 def _bank_account(value: str) -> Validated:
-    v = value.strip().upper()
+    v = fold_digits(value.strip()).upper()
     ifsc_m = re.search(r"[A-Z]{4}0[A-Z0-9]{6}", v)
     ifsc = ifsc_m.group(0) if ifsc_m else None
     rest = v.replace(ifsc, " ") if ifsc else v

@@ -1,0 +1,477 @@
+"""Stage A: deterministic extraction (regex + the shared validators). No model, no network.
+
+Every hit records the text exactly as written (`raw`), the clean form (`normalized`), where it is
+(`message_id`, `index`, `start`/`end` offsets into the ORIGINAL message text) and the SHA-256 of that
+message. Digits in other scripts (Tamil, ...) are folded to ASCII before matching; folding keeps one
+character per character, so offsets stay valid.
+
+Only values written in a `suspect` message get the label `written_by_them`. Values from `victim`,
+`ai_persona` or `officer` messages are kept with their `source_role` but carry no label, so they can
+never be mistaken for a suspect identifier.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass, field
+
+from extraction.validators import fold_digits, validate_identifier
+
+# ---- result types ------------------------------------------------------------------
+
+
+@dataclass
+class Hit:
+    type: str
+    raw: str
+    normalized: str | None
+    message_id: str
+    index: int
+    source_role: str
+    start: int
+    end: int
+    sha256: str
+    validation: str = "valid"           # valid | invalid | unchecked | partial
+    validation_note: str = ""
+    synthetic: bool = False
+    label: str | None = None            # "written_by_them" only for suspect-written values
+    found_by: str = "rules"
+    role: str | None = None             # what the value is used for (set by the model stage)
+    partial: bool = False
+    extra: dict = field(default_factory=dict)
+
+
+@dataclass
+class SecretSpan:
+    type: str                           # otp | pin | cvv | password | card_number | aadhaar | pan | recovery_code
+    message_id: str
+    index: int
+    start: int                          # span of the secret VALUE only
+    end: int
+
+
+# ---- small helpers -----------------------------------------------------------------
+
+def message_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# PSP handles that may appear after `@` in a UPI ID. Used when the value is written with spaces
+# (`name @ ybl`): without a known handle, "word @ word" in prose would be a false match.
+KNOWN_PSP = {
+    "ybl", "ibl", "axl", "okaxis", "okhdfcbank", "oksbi", "okicici", "paytm", "apl", "upi", "sbi",
+    "icici", "hdfcbank", "axisbank", "pnb", "boi", "cnrb", "kotak", "barodampay", "fbl", "rbl",
+    "idfcfirst", "indus", "federal", "airtel", "jio", "freecharge", "postbank", "yapl", "ikwik", "abfspay",
+}
+REMOTE_ACCESS_APPS = {"anydesk": "anydesk", "teamviewer": "teamviewer", "quicksupport": "quicksupport",
+                      "rustdesk": "rustdesk", "airdroid": "airdroid", "ultraviewer": "ultraviewer"}
+BARE_DOMAIN_TLDS = "example|com|in|net|org|co|xyz|top|online|site|info|shop|store|app|me|cc"
+
+_CURRENCY_BEFORE = re.compile(r"(?i)(?:₹|\brs\.?|\binr)\s*$")
+_ACCOUNT_WORDS = re.compile(r"(a/c|acct|account|bank ac|கணக்கு|खाता)", re.I)
+_AADHAAR_WORDS = re.compile(r"(aadhaar|aadhar|ஆதார்|आधार)", re.I)
+
+_UPI_PSP = "|".join(sorted(KNOWN_PSP, key=len, reverse=True))
+
+# ---- regexes (all run on the digit-folded text) --------------------------------------
+
+_URL_RE = re.compile(r"(?i)\b(?:https?://|www\.)[A-Za-z0-9\-._~:/?#@!$&*+=%]+")
+_EMAIL_RE = re.compile(
+    r"[A-Za-z0-9._%+\-]+(?:@|\s*[\[({]\s*at\s*[\])}]\s*)[A-Za-z0-9\-]+"
+    r"(?:(?:\.|\s*[\[({]\s*dot\s*[\])}]\s*)[A-Za-z0-9\-]+)+", re.I)
+_UPI_PLAIN_RE = re.compile(
+    r"(?<![\w.@\-])([A-Za-z0-9][A-Za-z0-9._\-]{1,48})@([A-Za-z][A-Za-z0-9]{1,20})(?![\w@\-]|\.[A-Za-z0-9])")
+_UPI_SPACED_RE = re.compile(
+    rf"(?<![\w.@\-])([A-Za-z0-9][A-Za-z0-9._\-]{{1,48}})\s?@\s?({_UPI_PSP})(?![\w@\-]|\.[A-Za-z0-9])", re.I)
+_HANDLE_RE = re.compile(r"(?<![\w@./])@([A-Za-z][A-Za-z0-9_.]{2,31})")
+_IFSC_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])")
+_NUMRUN_RE = re.compile(r"(?<![\w+@./\-])\+?[0-9Oo][0-9Oo \-]{7,24}[0-9Oo](?![\w@])")
+_ACCT_ENDING_RE = re.compile(r"(?i)\b(?:account|a/c)\s+(?:number\s+)?ending\s+(?:in\s+|with\s+)?(\d{4})\b")
+_WALLET_STRICT_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:0x[0-9a-fA-F]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|bc1[a-z0-9]{25,60}|[13][1-9A-HJ-NP-Za-km-z]{25,34})(?![A-Za-z0-9])")
+_WALLET_CTX_RE = re.compile(
+    r"(?i)\b(?:wallet|usdt|trc-?20|erc-?20|btc|bitcoin|ethereum|crypto(?:currency)?\s+address|address)\b[^A-Za-z0-9\n]{0,25}"
+    r"([A-Za-z0-9]{26,64})(?![A-Za-z0-9])")
+_AMOUNT_SYMBOL_RE = re.compile(
+    r"(?i)(?:₹|\brs\.?|\binr\b)\s*(\d[\d,]*(?:\.\d+)?)(?:\s*(lakhs?|lacs?|crores?|thousand)\b)?")
+_AMOUNT_WORD_RE = re.compile(
+    r"(?i)\b(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|thousand)?\s*(?:rupees|rs\b)")
+_TAMIL_NUM = {"ஒன்று": 1, "இரண்டு": 2, "மூன்று": 3, "நான்கு": 4, "ஐந்து": 5, "ஆறு": 6, "ஏழு": 7,
+              "எட்டு": 8, "ஒன்பது": 9, "பத்து": 10}
+_TAMIL_MULT = {"ஆயிரம்": 1_000, "லட்சம்": 100_000, "கோடி": 10_000_000}
+_AMOUNT_TAMIL_RE = re.compile(
+    r"(" + "|".join(_TAMIL_NUM) + r")\s+(" + "|".join(_TAMIL_MULT) + r")(?:\s+ரூபாய்)?")
+_REF_KEYWORD_RE = re.compile(
+    r"(?i)\b(?:ticket|ref(?:erence)?|case|complaint|order|txn|transaction|booking)\b\s*(?:no\.?|number|id|#)?\s*[:#]?\s*"
+    r"([A-Z0-9][A-Z0-9\-]{3,19})\b")
+_REF_WORDS = re.compile(r"(?i)\b(?:ticket|ref(?:erence)?|case|note|id|order|txn|transaction|complaint|fir|ack(?:nowledg\w*)?|booking|token|application|claim|request|file)\b")
+_REF_CODE_RE = re.compile(r"\b[A-Z]{2,6}-\d{2,6}(?:-\d{2,4})?\b")
+_APP_NAMED_RE = re.compile(r"(?:செயலி|\bapp\s+called|\bapp\s+named|\bapplication\s+called)\s+([A-Z][A-Za-z0-9]{3,24})\b")
+_APK_RE = re.compile(r"(?i)([A-Za-z0-9_\-]{3,40})\.apk\b")
+_REMOTE_APP_RE = re.compile(r"(?i)\b(" + "|".join(REMOTE_ACCESS_APPS) + r")\b")
+_BARE_DOMAIN_RE = re.compile(
+    rf"(?i)(?<![\w@./\-])((?:[a-z0-9][a-z0-9\-]*\.)+(?:{BARE_DOMAIN_TLDS}))(?![\w@\-]|\.[a-z0-9])")
+
+# secrets
+_OTP_RE = re.compile(r"(?i)\b(?:otp|one[\s\-]?time[\s\-]?(?:password|pin|code)|verification\s+code|security\s+code)\b[^\d\n]{0,20}?(\d{4,8})\b")
+_RECOVERY_RE = re.compile(r"(?i)\brecovery\s+code\b[^\d\n]{0,20}?(\d{4,10})\b")
+_PIN_RE = re.compile(r"(?i)\bpin\b[^\d\n]{0,15}?(\d{4,6})\b")
+_CVV_RE = re.compile(r"(?i)\bcvv\b[^\d\n]{0,10}?(\d{3,4})\b")
+_PASSWORD_RE = re.compile(r"(?i)\bpassword\s*(?:is|:|=)\s*(\S{3,})")
+_CARD_RE = re.compile(r"(?<![\w\-])(?:\d[ \-]?){13,19}(?![\w\-])")
+_PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])")
+_AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ \-]?\d{4}[ \-]?\d{4}(?!\d)")
+
+# phrases that state a loss that already happened (victim side), English / Tamil / Tanglish
+_LOSS_RES = [
+    re.compile(r"(?i)\b(?:i|we)\b[^.!?\n]{0,30}?\b(?:transferred|sent|paid|deposited|lost|wired|remitted)\b"),
+    re.compile(r"(?i)\b(?:is|was|are|were|got)\s+gone\b"),
+    re.compile(r"(?i)\bdebit(?:ed)?\b"),
+    re.compile(r"(?i)\b(?:anuppi(?:tt|t)en|anupinen|pannitten|panninen|kattitten|kattinen|senditten|ilandhuten|ilanthuten)\b"),
+    re.compile(r"அனுப்பிவிட்டேன்|அனுப்பினேன்|செலுத்தினேன்|செலுத்திவிட்டேன்|இழந்தேன்|இழந்துவிட்டேன்"),
+]
+_LOSS_NEGATION = re.compile(r"(?i)\b(?:not|never|won'?t|didn'?t|haven'?t|no)\b|மாட்டேன்|இல்லை|pannala|anuppala")
+
+
+def _negated(text: str, m: re.Match) -> bool:
+    """True if the loss phrase is negated ("I will not send ..."). Looks only inside the same sentence."""
+    seg = text[m.start():m.end() + 20]
+    cut = re.search(r"[.!?\n]", seg[m.end() - m.start():])
+    if cut:
+        seg = seg[:m.end() - m.start() + cut.start()]
+    return bool(_LOSS_NEGATION.search(seg))
+
+
+# ---- scanning ------------------------------------------------------------------------
+
+def _clean_tail(s: str) -> str:
+    return s.rstrip(".,;:!?")
+
+
+def _digits_only(s: str) -> str:
+    return re.sub(r"[^0-9]", "", s.replace("O", "0").replace("o", "0"))
+
+
+def _luhn_ok(digits: str) -> bool:
+    total, alt = 0, False
+    for ch in reversed(digits):
+        d = int(ch)
+        if alt:
+            d = d * 2 - 9 if d * 2 > 9 else d * 2
+        total += d
+        alt = not alt
+    return total % 10 == 0
+
+
+def scan_secrets(message: dict) -> list[SecretSpan]:
+    """Find secret VALUES (OTP, PIN, CVV, password, card, Aadhaar, PAN). Used to redact, never to keep."""
+    text = message["text"]
+    scan = fold_digits(text)
+    mid, idx = message["message_id"], message["index"]
+    out: list[SecretSpan] = []
+
+    def add(kind: str, m: re.Match, group: int = 1) -> None:
+        out.append(SecretSpan(kind, mid, idx, m.start(group), m.end(group)))
+
+    for m in _OTP_RE.finditer(scan):
+        add("otp", m)
+    for m in _RECOVERY_RE.finditer(scan):
+        add("recovery_code", m)
+    for m in _PIN_RE.finditer(scan):
+        add("pin", m)
+    for m in _CVV_RE.finditer(scan):
+        add("cvv", m)
+    for m in _PASSWORD_RE.finditer(scan):
+        add("password", m)
+    for m in _PAN_RE.finditer(text):
+        out.append(SecretSpan("pan", mid, idx, m.start(), m.end()))
+    for m in _AADHAAR_RE.finditer(scan):
+        if _AADHAAR_WORDS.search(scan[max(0, m.start() - 30):m.start()]):
+            out.append(SecretSpan("aadhaar", mid, idx, m.start(), m.end()))
+    for m in _CARD_RE.finditer(scan):
+        d = re.sub(r"\D", "", m.group(0))
+        if 13 <= len(d) <= 19 and _luhn_ok(d):
+            out.append(SecretSpan("card_number", mid, idx, m.start(), m.end()))
+    return _merge_overlapping_secrets(out)
+
+
+def _merge_overlapping_secrets(spans: list[SecretSpan]) -> list[SecretSpan]:
+    spans = sorted(spans, key=lambda s: (s.start, -(s.end - s.start)))
+    out: list[SecretSpan] = []
+    for s in spans:
+        if out and s.start < out[-1].end:
+            continue
+        out.append(s)
+    return out
+
+
+def redact_text(text: str, spans: list[tuple[int, int]], offset: int = 0) -> str:
+    """Replace secret value spans inside `text` (which begins at `offset` in the original) with [REDACTED]."""
+    pieces, pos = [], 0
+    for s, e in sorted(spans):
+        s, e = s - offset, e - offset
+        if e <= 0 or s >= len(text):
+            continue
+        s, e = max(s, 0), min(e, len(text))
+        pieces.append(text[pos:s])
+        pieces.append("[REDACTED]")
+        pos = e
+    pieces.append(text[pos:])
+    return "".join(pieces)
+
+
+def _make_hit(kind: str, scan_span: tuple[int, int], message: dict, sha: str, *, normalized: str | None,
+              validation: str = "valid", note: str = "", synthetic: bool = False, partial: bool = False,
+              extra: dict | None = None) -> Hit:
+    s, e = scan_span
+    role = message["role"]
+    return Hit(type=kind, raw=message["text"][s:e], normalized=normalized, message_id=message["message_id"],
+               index=message["index"], source_role=role, start=s, end=e, sha256=sha, validation=validation,
+               validation_note=note, synthetic=synthetic, partial=partial,
+               label="written_by_them" if role == "suspect" else None, extra=extra or {})
+
+
+def _amount_value(num: str, mult: str | None) -> int | None:
+    try:
+        v = float(num.replace(",", "").rstrip("."))
+    except ValueError:
+        return None
+    m = {"lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000, "crore": 10_000_000,
+         "crores": 10_000_000, "thousand": 1_000}.get((mult or "").lower(), 1)
+    return int(round(v * m))
+
+
+# higher number wins when two hits overlap in the same message
+_PRIORITY = {"url": 9, "email": 8, "upi": 7, "crypto_wallet": 7, "handle": 6, "ifsc": 6, "bank_account": 5,
+             "phone": 5, "reference": 4, "domain": 3, "amount": 3, "app_name": 2}
+
+
+def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
+    """All Stage A hits for one message, plus the secret spans found in it."""
+    text = message["text"]
+    scan = fold_digits(text)
+    sha = message_sha256(text)
+    secrets = scan_secrets(message)
+    secret_ranges = [(s.start, s.end) for s in secrets]
+    hits: list[Hit] = []
+
+    def in_secret(s: int, e: int) -> bool:
+        return any(s < se and e > ss for ss, se in secret_ranges)
+
+    # -- URLs ---------------------------------------------------------------------
+    for m in _URL_RE.finditer(scan):
+        raw = _clean_tail(m.group(0))
+        v = validate_identifier("website_url", raw)
+        extra = {"host": v.normalized, "apk": bool(re.search(r"(?i)\.apk(?:$|[?#])", raw))}
+        hits.append(_make_hit("url", (m.start(), m.start() + len(raw)), message, sha,
+                              normalized=raw.lower(), validation=v.validation, note=v.note,
+                              synthetic=v.synthetic, extra=extra))
+        am = _APK_RE.search(raw)
+        if am:
+            hits.append(_make_hit("app_name", (m.start() + am.start(1), m.start() + am.end(1)), message, sha,
+                                  normalized=am.group(1).lower(), validation="unchecked",
+                                  note="Read from the .apk file name.", extra={"nested_in_url": True}))
+
+    # -- emails ---------------------------------------------------------------------
+    for m in _EMAIL_RE.finditer(scan):
+        raw = _clean_tail(m.group(0))
+        v = validate_identifier("email", raw)
+        if v.validation == "valid":
+            hits.append(_make_hit("email", (m.start(), m.start() + len(raw)), message, sha,
+                                  normalized=v.normalized, synthetic=v.synthetic))
+
+    # -- UPI IDs ---------------------------------------------------------------------
+    seen_upi: set[tuple[int, int]] = set()
+    for rx in (_UPI_PLAIN_RE, _UPI_SPACED_RE):
+        for m in rx.finditer(scan):
+            span = (m.start(), m.end())
+            if span in seen_upi:
+                continue
+            seen_upi.add(span)
+            raw = m.group(0)
+            if re.search(r"(?i)\.(?:com|in|net|org|co|example)$", m.group(1)):
+                continue
+            v = validate_identifier("upi", raw)
+            if v.validation == "valid":
+                hits.append(_make_hit("upi", span, message, sha, normalized=v.normalized, synthetic=v.synthetic))
+
+    # -- handles ---------------------------------------------------------------------
+    for m in _HANDLE_RE.finditer(scan):
+        raw = m.group(0).rstrip(".")
+        if re.match(r"(?i)@(?:rs|inr)\.?\d|@(?:rs|inr)\.", raw):
+            continue
+        v = validate_identifier("username", raw)
+        if v.validation == "valid":
+            hits.append(_make_hit("handle", (m.start(), m.start() + len(raw)), message, sha,
+                                  normalized=v.normalized, synthetic=v.synthetic))
+
+    # -- IFSC ---------------------------------------------------------------------------
+    for m in _IFSC_RE.finditer(scan):
+        hits.append(_make_hit("ifsc", (m.start(), m.end()), message, sha, normalized=m.group(0),
+                              synthetic=m.group(0).startswith("SYNR")))
+
+    # -- crypto wallets --------------------------------------------------------------------
+    for m in _WALLET_STRICT_RE.finditer(text):
+        v = validate_identifier("crypto_wallet", m.group(0))
+        hits.append(_make_hit("crypto_wallet", (m.start(), m.end()), message, sha,
+                              normalized=v.normalized or m.group(0), validation=v.validation, note=v.note))
+    for m in _WALLET_CTX_RE.finditer(text):
+        cand = m.group(1)
+        if not re.search(r"[A-Za-z]", cand) or re.fullmatch(r"\d+", cand):
+            continue
+        v = validate_identifier("crypto_wallet", cand)
+        hits.append(_make_hit("crypto_wallet", (m.start(1), m.end(1)), message, sha,
+                              normalized=v.normalized or cand, validation=v.validation,
+                              note=v.note or "Written next to the word wallet/address."))
+
+    # -- partial account number --------------------------------------------------------------
+    for m in _ACCT_ENDING_RE.finditer(scan):
+        hits.append(_make_hit("bank_account", (m.start(1), m.end(1)), message, sha, normalized=m.group(1),
+                              validation="partial", note="Only the last 4 digits are given.", partial=True))
+
+    # -- phone numbers and bank accounts (digit runs) -----------------------------------------
+    for m in _NUMRUN_RE.finditer(scan):
+        _classify_number_run(scan, m, message, sha, hits)
+
+    # -- amounts ------------------------------------------------------------------------------
+    for m in _AMOUNT_SYMBOL_RE.finditer(scan):
+        val = _amount_value(m.group(1), m.group(2))
+        if val is not None:
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_WORD_RE.finditer(scan):
+        val = _amount_value(m.group(1), m.group(2))
+        if val is not None:
+            hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_TAMIL_RE.finditer(text):
+        val = _TAMIL_NUM[m.group(1)] * _TAMIL_MULT[m.group(2)]
+        hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val),
+                              note="Amount written in Tamil words."))
+
+    # -- references --------------------------------------------------------------------------
+    for m in _REF_KEYWORD_RE.finditer(scan):
+        val = m.group(1)
+        if re.search(r"\d", val) and len(val) >= 4:
+            hits.append(_make_hit("reference", (m.start(1), m.end(1)), message, sha, normalized=val.upper(),
+                                  validation="unchecked"))
+    for m in _REF_CODE_RE.finditer(scan):
+        around = scan[max(0, m.start() - 40):m.end() + 25]
+        if not _REF_WORDS.search(around):
+            continue                              # "COVID-19", "SEC-88", "SL-1200": a code, but not a reference
+        hits.append(_make_hit("reference", (m.start(), m.end()), message, sha, normalized=m.group(0).upper(),
+                              validation="unchecked"))
+
+    # -- app names -----------------------------------------------------------------------------
+    for m in _APP_NAMED_RE.finditer(text):
+        hits.append(_make_hit("app_name", (m.start(1), m.end(1)), message, sha, normalized=m.group(1).lower(),
+                              validation="unchecked"))
+    for m in _REMOTE_APP_RE.finditer(scan):
+        hits.append(_make_hit("app_name", (m.start(1), m.end(1)), message, sha,
+                              normalized=REMOTE_ACCESS_APPS[m.group(1).lower()], validation="unchecked",
+                              note="Remote-access app."))
+
+    # -- bare domains (no https://) ---------------------------------------------------------------
+    for m in _BARE_DOMAIN_RE.finditer(scan):
+        if re.search(r"\.[A-Z][a-z]+$", m.group(1)):
+            continue                              # "procurement.In 1964": a missing space after a full stop, not a domain
+        v = validate_identifier("website_url", m.group(1))
+        if v.validation == "valid":
+            hits.append(_make_hit("domain", (m.start(1), m.end(1)), message, sha, normalized=v.normalized,
+                                  synthetic=v.synthetic))
+
+    hits = _resolve_overlaps(hits, in_secret)
+    hits.sort(key=lambda h: (h.start, h.type))
+    return hits, secrets
+
+
+def _classify_number_run(scan: str, m: re.Match, message: dict, sha: str, hits: list[Hit]) -> None:
+    """A run of digits (and letter O). A valid mobile number is a phone, unless the words just before it
+    say 'account'; a long run next to those words is a bank account."""
+    if _CURRENCY_BEFORE.search(scan[max(0, m.start() - 6):m.start()]):
+        return                                   # "₹9876543210" / "Rs 9876543210" is an amount, not a phone
+    run = m.group(0)
+    groups = [(g.start() + m.start(), g.end() + m.start()) for g in re.finditer(r"\+?[0-9Oo]+", run)]
+    near = bool(_ACCOUNT_WORDS.search(scan[max(0, m.start() - 30):m.start()]))
+    wide = bool(_ACCOUNT_WORDS.search(scan[max(0, m.start() - 60):m.start()]))
+    ifsc_after = bool(_IFSC_RE.search(scan[m.end():m.end() + 40]))
+    i = 0
+    while i < len(groups):
+        found = None
+        for j in range(len(groups) - 1, i - 1, -1):          # longest first
+            s, e = groups[i][0], groups[j][1]
+            digits = _digits_only(scan[s:e])
+            if not 9 <= len(digits) <= 18 or not any(ch in "0123456789" for ch in scan[s:e]):
+                continue
+            span_text = scan[s:e]
+            v = validate_identifier("phone", span_text)
+            if v.validation == "valid" and not (near or ifsc_after):
+                found = ("phone", s, e, v.normalized, v.synthetic)
+                break
+            if (near or ifsc_after or (wide and v.validation != "valid")) and 9 <= len(digits) <= 18:
+                found = ("bank_account", s, e, digits, digits.startswith("9000") or digits.startswith("90000"))
+                break
+        if found:
+            kind, s, e, norm, syn = found
+            vb = validate_identifier("bank_account", norm) if kind == "bank_account" else None
+            hits.append(_make_hit(kind, (s, e), message, sha, normalized=norm,
+                                  validation=(vb.validation if vb else "valid"), synthetic=syn))
+            while i < len(groups) and groups[i][1] <= e:
+                i += 1
+        else:
+            i += 1
+
+
+def _resolve_overlaps(hits: list[Hit], in_secret) -> list[Hit]:
+    """Keep the best hit where two overlap; drop anything that lies inside a secret value."""
+    hits = [h for h in hits if not in_secret(h.start, h.end)]
+    nested = [h for h in hits if h.extra.get("nested_in_url")]      # an app name read out of a URL lives inside it
+    hits = [h for h in hits if not h.extra.get("nested_in_url")]
+    hits.sort(key=lambda h: (-_PRIORITY.get(h.type, 0), -(h.end - h.start), h.start))
+    kept: list[Hit] = []
+    for h in hits:
+        clash = [k for k in kept if h.start < k.end and h.end > k.start]
+        if any(_contained(h, k) or _PRIORITY.get(k.type, 0) >= _PRIORITY.get(h.type, 0) for k in clash):
+            continue
+        kept.append(h)
+    return kept + [n for n in nested if any(k.type == "url" and k.start <= n.start and n.end <= k.end for k in kept)]
+
+
+def _contained(h: Hit, k: Hit) -> bool:
+    return k.start <= h.start and h.end <= k.end
+
+
+# ---- conversation level ---------------------------------------------------------------------
+
+def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
+    hits: list[Hit] = []
+    secrets: list[SecretSpan] = []
+    for msg in conv["messages"]:
+        h, s = extract_message(msg)
+        hits.extend(h)
+        secrets.extend(s)
+    return hits, secrets
+
+
+def loss_statement(conv: dict, hits: list[Hit]) -> dict | None:
+    """If a victim message states a completed loss AND names an amount, return the evidence.
+
+    Rule-based on purpose: the model is not trusted to decide this. Negations ("I will not send more")
+    never count.
+    """
+    best: dict | None = None
+    for msg in conv["messages"]:
+        if msg["role"] != "victim":
+            continue
+        text = fold_digits(msg["text"])
+        amounts = [h for h in hits if h.type == "amount" and h.message_id == msg["message_id"]]
+        if not amounts:
+            continue
+        for rx in _LOSS_RES:
+            for m in rx.finditer(text):
+                if _negated(text, m):
+                    continue
+                nearest = min(amounts, key=lambda a: min(abs(a.start - m.end()), abs(a.end - m.start())))
+                cand = {"index": msg["index"], "message_id": msg["message_id"],
+                        "amount_inr": int(nearest.normalized), "start": m.start(), "end": m.end()}
+                if best is None or cand["amount_inr"] > best["amount_inr"]:
+                    best = cand
+    return best

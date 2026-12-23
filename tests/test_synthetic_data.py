@@ -60,14 +60,10 @@ def test_every_gold_value_is_in_its_message_with_the_right_label():
 
 def test_gold_normalization_agrees_with_the_validators():
     types = {"phone": "phone", "upi": "upi", "email": "email", "url": "website_url"}
-    skipped = []
     for cid, g in GOLD.items():
         for e in g["identifiers"] + g["decoys_not_suspect"]:
             t = types.get(e["type"])
             if not t:
-                continue
-            if "Letter O" in e.get("note", "") or "Tamil digits" in e.get("note", ""):
-                skipped.append((cid, e["raw"]))          # obfuscation: handled by the Stage A rules in the next step
                 continue
             v = validate_identifier(t, e["raw"])
             expect = registrable_domain(v.normalized) if False else e["normalized"]
@@ -75,7 +71,7 @@ def test_gold_normalization_agrees_with_the_validators():
                 assert v.normalized == e["normalized"].split("//")[1].split("/")[0].removeprefix("www."), (cid, e)
             else:
                 assert v.normalized == expect, (cid, e, v)
-    assert len(skipped) == 2                                  # the letter-O phone and the Tamil-digit phone
+    # the letter-O phone and the Tamil-digit phone are checked too (no skips any more)
 
 
 def test_gold_bank_accounts_and_ifsc_validate():
