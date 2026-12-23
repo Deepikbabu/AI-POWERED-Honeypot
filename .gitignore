@@ -18,5 +18,4 @@ __pycache__/
 *.gguf
 *.safetensors
 data/store/
-results/
-!results/examples/
+*.egg-info/

@@ -1,0 +1,47 @@
+{
+  "conversation_id": "HCONV-0009",
+  "platform": "whatsapp",
+  "mode": "rules_only",
+  "model": null,
+  "model_note": null,
+  "pipeline_version": "1.0",
+  "processed_at": "2026-12-23T07:37:16.189113Z",
+  "synthetic": true,
+  "identifiers": [
+    {
+      "type": "reference",
+      "raw": "884291",
+      "normalized": "884291",
+      "label": "written_by_them",
+      "source_role": "suspect",
+      "role": null,
+      "message_id": "HCONV-0009-M009",
+      "index": 9,
+      "start": 7,
+      "end": 13,
+      "evidence": "Ticket 884291. The case is time-sensitive, and if you",
+      "sha256": "4c9fa10d1e39000dd0873a19b629bb2ab106157083717c2b0150cb20cf24f583",
+      "found_by": "rules",
+      "validation": "unchecked",
+      "validation_note": "",
+      "synthetic": false,
+      "partial": false
+    }
+  ],
+  "claims": [],
+  "tactics": [],
+  "fraud_type": null,
+  "outcome": {
+    "money_lost": null,
+    "amount_inr": null,
+    "evidence": null,
+    "message_id": null,
+    "index": null,
+    "decided_by": "none",
+    "conflict": null
+  },
+  "summary": null,
+  "secrets_seen": [],
+  "dropped": {},
+  "corrections": []
+}

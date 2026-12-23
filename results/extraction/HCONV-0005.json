@@ -1,0 +1,27 @@
+{
+  "conversation_id": "HCONV-0005",
+  "platform": "call_transcript",
+  "mode": "rules_only",
+  "model": null,
+  "model_note": null,
+  "pipeline_version": "1.0",
+  "processed_at": "2026-12-23T07:37:16.185368Z",
+  "synthetic": true,
+  "identifiers": [],
+  "claims": [],
+  "tactics": [],
+  "fraud_type": null,
+  "outcome": {
+    "money_lost": null,
+    "amount_inr": null,
+    "evidence": null,
+    "message_id": null,
+    "index": null,
+    "decided_by": "none",
+    "conflict": null
+  },
+  "summary": null,
+  "secrets_seen": [],
+  "dropped": {},
+  "corrections": []
+}

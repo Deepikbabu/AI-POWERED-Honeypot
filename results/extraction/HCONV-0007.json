@@ -1,0 +1,47 @@
+{
+  "conversation_id": "HCONV-0007",
+  "platform": "whatsapp",
+  "mode": "rules_only",
+  "model": null,
+  "model_note": null,
+  "pipeline_version": "1.0",
+  "processed_at": "2026-12-23T07:37:16.187370Z",
+  "synthetic": true,
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 12,000",
+      "normalized": "12000",
+      "label": "written_by_them",
+      "source_role": "suspect",
+      "role": null,
+      "message_id": "HCONV-0007-M005",
+      "index": 5,
+      "start": 64,
+      "end": 73,
+      "evidence": "ll; the doctor is with me. Can you send Rs 12,000 for the medicine and cab? I will return",
+      "sha256": "487c5b11d29cc25fec82c35c069ba6877c53d887dbd3ab6f984c9e5ebb420ac0",
+      "found_by": "rules",
+      "validation": "valid",
+      "validation_note": "",
+      "synthetic": false,
+      "partial": false
+    }
+  ],
+  "claims": [],
+  "tactics": [],
+  "fraud_type": null,
+  "outcome": {
+    "money_lost": null,
+    "amount_inr": null,
+    "evidence": null,
+    "message_id": null,
+    "index": null,
+    "decided_by": "none",
+    "conflict": null
+  },
+  "summary": null,
+  "secrets_seen": [],
+  "dropped": {},
+  "corrections": []
+}

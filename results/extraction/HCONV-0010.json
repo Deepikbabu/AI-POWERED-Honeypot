@@ -1,0 +1,47 @@
+{
+  "conversation_id": "HCONV-0010",
+  "platform": "instagram",
+  "mode": "rules_only",
+  "model": null,
+  "model_note": null,
+  "pipeline_version": "1.0",
+  "processed_at": "2026-12-23T07:37:16.189113Z",
+  "synthetic": true,
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 22,000",
+      "normalized": "22000",
+      "label": "written_by_them",
+      "source_role": "suspect",
+      "role": null,
+      "message_id": "HCONV-0010-M005",
+      "index": 5,
+      "start": 94,
+      "end": 103,
+      "evidence": "ssed asking, but could you help me with Rs 22,000 just for today?",
+      "sha256": "afe8810801d37f01a9d7ba43b856cf23df90826d02a3f0bfc86fa833a061b950",
+      "found_by": "rules",
+      "validation": "valid",
+      "validation_note": "",
+      "synthetic": false,
+      "partial": false
+    }
+  ],
+  "claims": [],
+  "tactics": [],
+  "fraud_type": null,
+  "outcome": {
+    "money_lost": null,
+    "amount_inr": null,
+    "evidence": null,
+    "message_id": null,
+    "index": null,
+    "decided_by": "none",
+    "conflict": null
+  },
+  "summary": null,
+  "secrets_seen": [],
+  "dropped": {},
+  "corrections": []
+}

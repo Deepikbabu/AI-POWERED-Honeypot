@@ -1,5 +1,7 @@
 # TODO
 
+Handover note with the full status, decisions and set-up steps: **`docs/STATUS.md`** (updated 23 Dec 2026).
+
 ## Standing decision: models (recorded 2026-12-23, do not ask again)
 - **Do NOT pull any model and do NOT run any model for now.** That includes `qwen3:8b`, `bge-m3` and llama models.
   We are only setting things up.
@@ -17,8 +19,15 @@
 ## Next (needs the owner's go-ahead)
 - [x] Step 3: correlation built and tested without any model (see README "Correlation"). The scam-pattern rule is OFF
       until calibrated; the calibration script is built, not run.
-- [ ] Step 4: API routes for extraction and links
-- [ ] Step 5: README polish, commits (no push until told)
+- [x] Step 4: API routes for extraction, link GROUPS (one per shared value), approval, report evidence, bot service token
+      (`docs/api_examples.md`). Built before the stop message arrived; tested; kept.
+- [ ] Step 5: `make correlate` target, credit Harsh in the README, `.gitignore` review, final report
+- [ ] Create the missing scenarios S2 to S8 and S10 with `data/synthetic/SCENARIOS.md`
+- [ ] Add `docs/case-intake-spec.md` and `docs/EXTRACTION_CORRELATION_TASK.md` (not in the repo), then compare with the build
+- [ ] Wire `web/` to `/api` (the console still shows demo data)
+- [ ] A third blind hold-out (fresh sub-agent, never shown the rules or holdouts 1 and 2). No holdout3 for now.
+- [ ] Complaints need a SHA-256 field (a report's complaint evidence item has `sha256: null` today)
+- [ ] A route to add page snapshots (`engine.index_snapshot` exists, no route yet)
 
 ## Later, when models are allowed
 - [ ] `python scripts/doctor.py`, then `python scripts/eval_extraction.py --full` (needs `enabled: true`)
