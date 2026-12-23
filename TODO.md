@@ -36,5 +36,5 @@
 - Rules were tuned while looking at the 29 synthetic conversations, so the 100% there is optimistic. A separate
   read-only probe on public SMS data (not committed) found and fixed several false matches; some remain
   (see README "Known limits").
-- Tamil number words are handled for 1-10 x thousand/lakh/crore only.
+- Tamil number words: see README "Known limits" and `docs/tamil_number_words_check.md`.
 - Image/OCR evidence is not handled.

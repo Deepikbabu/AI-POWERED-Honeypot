@@ -55,10 +55,17 @@ They are not model output.
   reference). Some remain: e.g. `APPTS@2772p.sq.ft` still reads as an email, and place names glued to `.in` in
   broken SMS text read as bare domains.
 - Bare domains (no `https://`) are found only for common endings (`.example .com .in .net .org .co .xyz ...`).
-- Tamil number words: 1-10 times thousand/lakh/crore only. Other Indian scripts' digits are folded, but only Tamil
-  has been tested. No image/OCR evidence.
+- Tamil number words: numbers up to 999 plus thousand/lakh/crore, fused forms (ஐம்பதாயிரம்), half forms (ஒன்றரை லட்சம்)
+  and digits with a Tamil multiplier (5 லட்சம்). Generated from rules and **not yet checked by a native speaker**:
+  see `docs/tamil_number_words_check.md`. Tanglish number words (`pathu ayiram`) are not read. Other Indian scripts'
+  digits are folded, but only Tamil has been tested. No image/OCR evidence.
 - A claim's `value` is matched inside its quote ignoring capitals and spacing; an identifier must match exactly.
-- The loss rule reads English, Tamil and Tanglish phrases it knows. A loss worded in another way is left to the model.
+- The loss rule (`extraction/loss.py`) reads completed-loss phrase families in English, Tanglish and Tamil, from victim
+  messages only. A loss worded in another way is left to the model. When several amounts are stated, the largest wins
+  (victims often end with a total), so a total is only right if the victim states it. The "previous victim message"
+  fallback takes the last amount there even if it was a promise ("ok sending 45k").
+- References need a context word (ref, ticket, case, order, tracking, loan id, KYC ...). A reference with no word in
+  front of it is not read. Handles in `config/handle_stoplist.txt` (@admin, @everyone ...) are ignored.
 
 ## Running the models later
 

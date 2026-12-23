@@ -34,6 +34,12 @@ HUNDREDS = {100: ("நூறு",), 200: ("இருநூறு",), 300: ("ம�
 MULTS = {"ஆயிரம்": 1_000, "ஆயிரத்து": 1_000, "லட்சம்": 100_000, "லட்சத்து": 100_000, "இலட்சம்": 100_000,
          "இலட்சத்து": 100_000, "கோடி": 10_000_000, "கோடியே": 10_000_000}
 CURRENCY = {"ரூபாய்", "ரூபாயை", "ரூ", "ரூபாய்க்கு"}
+# one-and-a-half, two-and-a-half ... and half / quarter: only meaningful in front of a thousand/lakh/crore word
+HALVES = {"ஒன்றரை": 1.5, "இரண்டரை": 2.5, "மூன்றரை": 3.5, "நான்கரை": 4.5, "ஐந்தரை": 5.5, "ஆறரை": 6.5, "ஏழரை": 7.5,
+          "எட்டரை": 8.5, "ஒன்பதரை": 9.5, "பத்தரை": 10.5, "அரை": 0.5, "கால்": 0.25}
+# a word for people / things / units right after the number means a count, not money ("ஐம்பது ஆயிரம் பேர்")
+COUNT_NOUN_PREFIXES = ("பேர்", "நபர்", "மக்கள்", "ஆட்கள்", "மாணவ", "வீரர்", "பயணி", "ஊழியர்", "வாக்கு", "ஆண்டு", "வருட",
+                       "நாட்", "கிலோ", "கிமீ", "பக்கங்", "வீடுகள்", "பேரை", "பேருக்கு")
 _THOUSAND_TAILS = ("ாயிரம்", "ாயிரத்து")      # fused onto a number whose final ு is dropped: ஐம்பது -> ஐம்பதாயிரம்
 
 
@@ -79,6 +85,8 @@ def _classify(tok: str):
         return "mult", MULTS[tok]
     if tok in CURRENCY:
         return "currency", 0
+    if tok in HALVES:
+        return "frac", HALVES[tok]
     return None
 
 
@@ -97,14 +105,29 @@ def parse_amounts(text: str) -> list[tuple[int, int, int]]:
             core = [(c, t) for c, t in run if c[0] != "currency"]
             has_currency = len(core) != len(run)
             total = cur = 0
+            pending = None                                      # a half form waiting for its multiplier word
             ok, explicit_big = True, False
             for n, ((kind, v), tok) in enumerate(core):
                 if kind == "small":
                     cur += v
+                elif kind == "frac":
+                    if pending is not None or cur:
+                        ok = False
+                        break
+                    pending = v
                 elif kind == "fused":
-                    total += v
+                    if cur and cur < 100 and cur % 10 == 0 and v <= 9000:
+                        total += cur * 1000 + v                 # எழுபத்து + ஐந்தாயிரம் = 70 thousand + 5 thousand
+                        cur = 0
+                    else:
+                        total += v
                     explicit_big = True
                 else:                                           # a multiplier word
+                    if pending is not None:
+                        total += int(round(pending * v))
+                        pending = None
+                        explicit_big = True
+                        continue
                     if cur == 0 and total == 0:
                         # "ஆயிரத்து ஐநூறு" (a thousand and five hundred) is fine; a lone "ஆயிரம்" or "லட்சம்" is not
                         # a value, unless a rupee word comes with it ("ஆயிரம் ரூபாய்")
@@ -115,7 +138,9 @@ def parse_amounts(text: str) -> list[tuple[int, int, int]]:
                     cur = 0
                     explicit_big = True
             value = total + cur
-            if ok and value >= 100 and (explicit_big or has_currency):
+            nxt = text[toks[j][0]:toks[j][1]] if j < len(toks) and text[toks[j - 1][1]:toks[j][0]].strip(" \t") == "" else ""
+            counted = nxt.startswith(COUNT_NOUN_PREFIXES) and not has_currency
+            if ok and pending is None and not counted and value >= 100 and (explicit_big or has_currency):
                 out.append((toks[i][0], toks[j - 1][1], value))
         i = max(j, i + 1)
     return out

@@ -171,3 +171,35 @@ anywhere in the message; `$£€` excluded; 4+ digits for a bare number; `401k` 
 - The look-alike handle `@admin` (1 of 28 near-miss wrongly extracted).
 - The persona-written `Rs.2,500` gold/scorer gap above.
 - Loss detection, 2 of 8 (outside a to d): it needs a loss phrase in English, Tanglish or Tamil.
+
+## Open items round (loss, references, wallets, handles, one gold entry, Tamil words)
+
+Not blind (used for fixing). The official blind score is still the first run, 55.0%. Every change is a general rule, not
+the strings seen in the hold-out. `holdout2` (a new blind set) comes after this round.
+
+| Item | What changed |
+|---|---|
+| Loss detection | New `extraction/loss.py`. Phrase *families* with spelling variants in English (paid, sent, transferred, gone, lost, debited, deducted ...), Tanglish (anuppiten, pay panniten, kattiten, kaasu poiduchu, eduthutaanga, kazhinjiduchu ...) and Tamil script (அனுப்பிட்டேன், கட்டிட்டேன், போச்சு, இழந்தேன், கழிஞ்சுடுச்சு, எடுத்துட்டாங்க ...). Victim messages only. A phrase counts only as a completed event: negation, future, wish, condition, question, and another person as the subject ("my friend paid ...") cancel it. The amount is taken from the same sentence (close to the phrase), or from the previous victim message when this one names no amount; a plain number right next to the phrase counts, unless it is an id, OTP, account or year. `Outcome` records `amount_message_id / amount_index / amount_evidence` when the amount came from an earlier message. |
+| References | A context word (strong: ref, ticket, case, order, txn, tracking, awb, வழக்கு, புகார் ...; weak: loan, application, KYC, policy, claim, எண் ...) followed by a code with `- / _` separators. Weak words need a filler ("no", "id", "#", ":") before a digits-only code, so "loan 500000" stays an amount. Years, dates, amounts glued to the word (Rs2000), hosts and e-mail/UPI parts are rejected. |
+| Wallets | `raw` stays as written; `normalized` is lower case for Ethereum-style addresses. The scorer compares wallets on the normalized value through the one shared normalizer. EIP-55 checksum stays in TODO.md. |
+| Handles | `config/handle_stoplist.txt` (whole-handle match): @admin, @support, @help, @team, @user, @everyone ... `@syn_support_desk` is still a handle. |
+| HOLD-0014 gold | The AI persona's `Rs.2,500` moved from `identifiers` to `decoys_not_suspect` (it was already marked `ai_persona`). Gold-only change, no extraction change; `data/eval/holdout/MANIFEST.sha256` regenerated for that one file. |
+| Count nouns | A number followed by a count noun ("25,000 soldiers", "50 ஆயிரம் பேர்") is not an amount. |
+| Tamil number words | `docs/tamil_number_words_check.md` is generated from the code's tables, and each of its 376 rows was run through the real extractor. Writing it exposed three bugs, now fixed: `எழுபத்து ஐந்தாயிரம்` was read as 5,070 (now 75,000); `5 லட்சம்` / `50 ஆயிரம்` (digits + Tamil word) were not read, and `ரூ 5 லட்சம்` read as 5; `ஐம்பது ஆயிரம் பேர்` was read as money. Half forms (ஒன்றரை லட்சம் = 150,000) were added. |
+
+| Set | Before this round (after d) | After |
+|---|---|---|
+| Tuning set (29) | recall 100%, precision 100%, loss 11/11, 0 false alarms | unchanged |
+| Hold-out (**not blind**) | recall 95.0% (114/120), precision 98.3% (114/116); loss detected 2/8; near-miss wrongly extracted 1 of 28 | **recall 100% (119/119), precision 100% (119/119)**; loss 8/8 with the right amount, 0 false alarms; near-miss 0 of 28; leaks 0; evidence checks failed 0. The denominator is 119, not 120, because of the HOLD-0014 gold fix. |
+| india-spam-sms (20,010) | none | 0 new, 0 disappeared (all rules of this round) |
+| ScamShield-IN (8,066) | none | **3 disappeared** (the false counts "9,000 verses", "500,000 personnel", "paid 25,000 soldiers"), **2 new** (both genuine: `Policy No.0007421`, `Policy#- 0000717414`). A first, looser reference rule produced 4 false references (`request Rs2000`, `Claim Rs85,000`, `Loan Rs5Lac`, `loan avlble.Call-956...`); they were fixed before keeping the rule. |
+
+**Loss rule stress test on public text.** Loss applies only to victim messages, so the public sets cannot score it. As a
+stress test I fed every SMS to the loss rule as if a victim had written it. india-spam-sms: 641 hits, all of them bank
+"debited" alerts (a real loss if a victim forwards one). ScamShield-IN: 5 hits at first, 4 of them false ("Land of the
+Lost (2009)", "Raiders of the Lost Ark (1981)", "27,000 soldiers lost their lives", "paid 25,000 soldiers"); after
+fixing titles, years in brackets, "lost their lives/job/way" and head counts: 1 hit, a genuine "A/c debited Rs49,990".
+
+Tests: `test_loss.py` (145), `test_references.py` (91), `test_handles_wallets.py` (69), `test_tamil_amounts.py` (54) and the
+existing suites: 823 pass. Mutation checks: loss rule 9 mutants (the "future/wish ignored" one first survived, then a
+test was added), reference rule 9 mutants (2 first survived, tests added), handles/wallets 2, Tamil 6; all caught.

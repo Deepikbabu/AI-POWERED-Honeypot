@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from extraction.loss import find_loss
-from extraction.tamil_numbers import parse_amounts as parse_tamil_amounts
+from extraction.tamil_numbers import COUNT_NOUN_PREFIXES, parse_amounts as parse_tamil_amounts
 from extraction.validators import fold_digits, normalize_url, validate_identifier
 
 # ---- result types ------------------------------------------------------------------
@@ -133,6 +133,14 @@ _AMOUNT_SYMBOL_RE = re.compile(
 # the currency word after the number: "45000 rs", "45,000 rupees", "4500 ரூபாய்"
 _AMOUNT_WORD_RE = re.compile(
     r"(?i)(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|thousand)?\s*(?:rupees?\b|rs\b|inr\b|ரூபாய்|ரூ(?![\u0B80-\u0BFF]))")
+# digits followed by a Tamil multiplier word: "5 லட்சம்", "50 ஆயிரம்", "ரூ 2 கோடி" (not before a word for people: "50 ஆயிரம் பேர்")
+_TAMIL_MULT_WORDS = {"ஆயிரம்": 1_000, "ஆயிரத்து": 1_000, "லட்சம்": 100_000, "இலட்சம்": 100_000, "லட்சத்து": 100_000,
+                     "இலட்சத்து": 100_000, "கோடி": 10_000_000, "கோடியே": 10_000_000}
+_TAMIL_COUNT_AFTER = re.compile(r"\s*(?:" + "|".join(COUNT_NOUN_PREFIXES) + r")")
+_NUM = r"\d[\d,]*(?:\.\d+)?"
+_AMOUNT_DIGIT_TAMIL_RE = re.compile(
+    r"(?i)(?:(?P<sym>₹|\brs\.?|\binr\b|ரூ\.?)\s*(?P<n1>" + _NUM + r")|(?<![\w.,])(?P<n2>" + _NUM + r"))\s?(?P<mult>"
+    + "|".join(_TAMIL_MULT_WORDS) + r")(?![\u0B80-\u0BFF])")
 # no currency written, but the unit says it is money in India: "1.2 lakh", "5 crore"
 _AMOUNT_LAKH_RE = re.compile(r"(?i)(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s?(lakhs?|lacs?|crores?)\b")
 # "45k", "1.5k" (thousands); not "10k followers / steps / km"
@@ -168,11 +176,6 @@ _COUNT_NOUN = (r"%|am\b|pm\b|days?\b|hrs?\b|hours?\b|min\w*\b|people\b|persons?\
 _BARE_NOT_MONEY_AFTER = re.compile(r"(?i)^\s*(?:" + _COUNT_NOUN + r")")
 _BARE_NOT_MONEY_BEFORE = re.compile(r"(?i)(?:\bno\.?|number|\bid|code|otp|pin|ref|order|ticket|case|#)\s*$")
 _BARE_AMOUNT_RE = re.compile(r"(?<![\w.:/,\-$£€])(\d{4,7})(?![\w.:/,\-]\d|\w)")
-_TAMIL_NUM = {"ஒன்று": 1, "இரண்டு": 2, "மூன்று": 3, "நான்கு": 4, "ஐந்து": 5, "ஆறு": 6, "ஏழு": 7,
-              "எட்டு": 8, "ஒன்பது": 9, "பத்து": 10}
-_TAMIL_MULT = {"ஆயிரம்": 1_000, "லட்சம்": 100_000, "கோடி": 10_000_000}
-_AMOUNT_TAMIL_RE = re.compile(
-    r"(" + "|".join(_TAMIL_NUM) + r")\s+(" + "|".join(_TAMIL_MULT) + r")(?:\s+ரூபாய்)?")
 # A reference (ticket, case, order, tracking, loan, KYC, application ... number) is read only when a context word sits in
 # front of it. "Strong" words are references on their own; "weak" words ("loan 500000" is an amount, not a reference)
 # also need a filler such as "no", "id", "#" or ":" before a digits-only code.
@@ -536,6 +539,15 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
         val = _amount_value(m.group(1), m.group(2))
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
+    for m in _AMOUNT_DIGIT_TAMIL_RE.finditer(scan):
+        if not m.group("sym") and (_TAMIL_COUNT_AFTER.match(scan[m.end():m.end() + 12]) or _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 16])):
+            continue                          # "50 ஆயிரம் பேர்": a head count
+        try:
+            val = int(round(float((m.group("n1") or m.group("n2")).replace(",", "")) * _TAMIL_MULT_WORDS[m.group("mult")]))
+        except ValueError:
+            continue
+        hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val),
+                              note="Amount written as digits with a Tamil word for thousand/lakh/crore."))
     for m in _AMOUNT_LAKH_RE.finditer(scan):
         val = _amount_value(m.group(1), m.group(2))
         if val is not None:
@@ -567,10 +579,6 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
                                   note="No currency written; read from the word for sending money next to it."))
     for s_, e_, val in parse_tamil_amounts(text):
         hits.append(_make_hit("amount", (s_, e_), message, sha, normalized=str(val), note="Amount written in Tamil words."))
-    for m in _AMOUNT_TAMIL_RE.finditer(text):
-        val = _TAMIL_NUM[m.group(1)] * _TAMIL_MULT[m.group(2)]
-        hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val),
-                              note="Amount written in Tamil words."))
 
     # -- references --------------------------------------------------------------------------
     for m in _REF_KEYWORD_RE.finditer(scan):
