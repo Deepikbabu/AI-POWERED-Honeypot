@@ -223,6 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write-results", action="store_true", help=f"also write results/extraction/<id>.json")
     ap.add_argument("--json", help="also save the metrics as JSON to this path")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):      # Tamil text in the miss list must not crash printing on a cp1252 console
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
     gold_dir, chat_dir, prefix = (HOLDOUT_DIR / "gold", HOLDOUT_DIR / "chats", "HOLD-") if args.holdout else (GOLD_DIR, CONVERSATIONS, "HCONV-")
     ids = sorted(p.stem for p in gold_dir.glob(f"{prefix}*.json"))
