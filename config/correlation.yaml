@@ -1,0 +1,11 @@
+# Settings for the correlation step.
+#
+# "Same scam pattern" compares the suspect messages of two conversations with local embeddings (bge-m3, through Ollama).
+# It is OFF until the threshold has been calibrated on labelled pairs with scripts/calibrate_scam_pattern.py.
+# The threshold is never guessed: while it is null the rule produces nothing, and turning `enabled` on without a
+# threshold is an error.
+scam_pattern:
+  enabled: false
+  threshold: null            # cosine similarity; set by the calibration script
+  require_same_fraud_type: true
+  calibrated_on: null        # filled in by the calibration script (pairs file, counts, date)

@@ -1,0 +1,35 @@
+{
+  "_note": "STARTER file, far too small to calibrate (the script needs 20+ pairs of each kind). Only one same-script pair exists in the synthetic data (HCONV-0026 and HCONV-0027: the same hotel-review job script on Telegram and WhatsApp, no shared identifier). The negatives are same-fraud-type chats with a different script. Add pairs judged by a person; do not generate them with the model.",
+  "pairs": [
+    {
+      "a": "HCONV-0026",
+      "b": "HCONV-0027",
+      "same_script": true,
+      "note": "same hotel-review job script on two platforms, no shared identifier"
+    },
+    {
+      "a": "HCONV-0026",
+      "b": "HCONV-0016",
+      "same_script": false,
+      "note": "both part-time job offers, different script"
+    },
+    {
+      "a": "HCONV-0027",
+      "b": "HCONV-0016",
+      "same_script": false,
+      "note": "both part-time job offers, different script"
+    },
+    {
+      "a": "HCONV-0026",
+      "b": "HCONV-0028",
+      "same_script": false,
+      "note": "both task / job offers, different script"
+    },
+    {
+      "a": "HCONV-0027",
+      "b": "HCONV-0028",
+      "same_script": false,
+      "note": "both task / job offers, different script"
+    }
+  ]
+}
