@@ -40,6 +40,10 @@ HALVES = {"ஒன்றரை": 1.5, "இரண்டரை": 2.5, "மூன்
 # a word for people / things / units right after the number means a count, not money ("ஐம்பது ஆயிரம் பேர்")
 COUNT_NOUN_PREFIXES = ("பேர்", "நபர்", "மக்கள்", "ஆட்கள்", "மாணவ", "வீரர்", "பயணி", "ஊழியர்", "வாக்கு", "ஆண்டு", "வருட",
                        "நாட்", "கிலோ", "கிமீ", "பக்கங்", "வீடுகள்", "பேரை", "பேருக்கு")
+# Units whose number word changes shape in front of ஆயிரம்: மூன்று -> மூவாயிரம் (3,000), ஐந்து -> ஐயாயிரம் (5,000),
+# ஒன்று -> ஓராயிரம் (1,000), நான்கு -> நாலாயிரம் (4,000), பதின்மூன்று -> பதின்மூவாயிரம் (13,000). The stem already holds the
+# joining vowel sign, so the word ends in "யிரம்" / "யிரத்து".
+IRREGULAR_THOUSAND_STEMS = {"ஓரா": 1, "ஒரா": 1, "மூவா": 3, "ஐயா": 5, "நாலா": 4, "பதின்மூவா": 13, "பதிமூவா": 13}
 _THOUSAND_TAILS = ("ாயிரம்", "ாயிரத்து")      # fused onto a number whose final ு is dropped: ஐம்பது -> ஐம்பதாயிரம்
 
 
@@ -68,6 +72,9 @@ def _tables() -> tuple[dict[str, int], dict[str, int]]:
     for v, (w, stem) in TENS.items():
         for tail in _THOUSAND_TAILS:
             fused[stem[:-1] + tail] = v * 1000  # ஐம்பத + ாயிரம்
+    for stem, v in IRREGULAR_THOUSAND_STEMS.items():
+        for tail in ("யிரம்", "யிரத்து"):
+            fused[stem + tail] = v * 1000       # மூவாயிரம், ஐயாயிரம் ...
     return small, fused
 
 

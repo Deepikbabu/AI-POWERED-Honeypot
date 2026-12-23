@@ -155,7 +155,8 @@ _MONEY_CONTEXT = re.compile(
     r"\baccount\b|\ba/c\b|\bbank\b|\bbalance\b|\bdebit\w*|\bcredit\w*|\beduth\w*|\bwithdrew\b|\btook\b|"
     r"\bcash\b|\bsal(?:ary)?\b|\bin-?hand\b|\bincome\b|\bearn\w*|\bbonus\b|\bprice\b|\bcost\b|\bprem(?:ium)?\b|"
     r"\bcharges?\b|\bstipend\b|\bpackage\b|\bctc\b|\bpayment\b|\bwon\b|\bprize\b|\breward\b|\bgift\b|\bcommission\b|"
-    r"ரூ|பணம்|அனுப்ப|கட்ட|செலுத்த)")
+    r"\bgone\b|\bcheated\b|\bscammed\b|\bpoi(?:du|yidu)chu\b|\bpoyi(?:tu|du)\w*|\bpoch(?:u|e|chu)\b|"
+    r"ரூ|பணம்|அனுப்ப|கட்ட|செலுத்த|இழ|போச்சு|போயிடு|போயிட|ஏமாற்)")
 # a number written with thousands separators and no sign: "2,40,000", "45,000", "1,250.50" (not after $ / pound / euro)
 _AMOUNT_GROUPED_RE = re.compile(
     r"(?<![\w.,$£€])(\d{1,3}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?(?![\w,%]|\.\d)")
@@ -167,6 +168,20 @@ def _money_near(scan: str, start: int, end: int) -> bool:
     return bool(_MONEY_CONTEXT.search(scan[max(0, start - 40):end + 25]))
 # a bare 3-7 digit number right next to a word for sending money: "send 12000", "12000 அனுப்புங்க"
 _BARE_BEFORE = re.compile(r"(?i)(?:\bsend|\bsent|\bpay|\bpaid|\btransfer(?:red)?|\bdeposit(?:ed)?|\bfee|\bcharges?|\bamount|\bkattu\w*)\W{0,3}$")
+# A bare 4-7 digit number is also read as money when a word about paying or losing money is anywhere in the same message
+# or in the message just before it ("₹5000 போட்டா ... 20000 ஆகும்", "app deducted fees ... i took only 3000").
+_PAY_CONTEXT = re.compile(
+    r"(?i)(?:\bsend\w*|\bsent\b|\bpay\w*|\btransfer\w*|\bdeposit\w*|\bfees?\b|\bcharges?\b|\bamount\b|\bdeduct\w*|"
+    r"\bdebit\w*|\bcredit\w*|\binvest\w*|\brefund\w*|\blost\b|\bloss\b|\bprofit\b|\btotal\b|\bkatt\w*|\banupp\w*|"
+    r"\bpod\w*|\bpott\w*|\bbhej\w*|\bpoch\w*|\bpoiduchu\b|"
+    r"கட்ட|கட்டி|அனுப்ப|அனுப்பி|செலுத்த|போட்ட|போடு|இழ|போச்சு|போயிடு)")
+# (a currency sign or "Rs" is NOT in this list: it already makes its own number an amount, and in a bill or a bank SMS it
+# sits next to order numbers, dates and codes that are not money)
+# a bare number that is a code, a phone short code, a pincode or a year, not money
+_BARE_NOT_MONEY_WIDE_BEFORE = re.compile(
+    r"(?i)(?:\b(?:call|dial|toll[\s\-]*free|helpline|sms|whatsapp|pin[\s\-]?code|pincode|zip|ext|extension|room|flat|door|account|a/c|acct|acc|mobile|phone|contact|upi|ifsc|"
+    r"on|at|from|dated?|order|bill|invoice|till|until|since|before|after|from|to|in|during|born|died|year|by|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b"
+    r"|\bno\.?|number|\bid|code|otp|pin|ref|order|ticket|case|#|[-/])\W{0,3}$")
 _BARE_AFTER = re.compile(r"^\s{0,2}(?:அனுப்ப|கட்ட|செலுத்த|போட்ட|bhej|kattu)")
 # a number followed by one of these is a count of people, things or units, not money ("25,000 soldiers", "5000 people")
 _COUNT_NOUN = (r"%|am\b|pm\b|days?\b|hrs?\b|hours?\b|min\w*\b|people\b|persons?\b|members?\b|items?\b|pcs\b|kg\b|gb\b|mb\b|km\b|"
@@ -229,6 +244,8 @@ _BARE_DOMAIN_RE = re.compile(
 
 # secrets
 _OTP_RE = re.compile(r"(?i)\b(?:otp|one[\s\-]?time[\s\-]?(?:password|pin|code)|verification\s+code|security\s+code)\b[^\d\n]{0,20}?(\d{4,8})\b")
+# the words right before a number that say it is an amount of money ("lost 15000", "paid Rs 500")
+_MONEY_JUST_BEFORE = re.compile(r"(?i)(?:\blost|\bloss|\blose|\bpaid|\bsent|\bfees?|\bamount|\btotal|\bworth|\brs\.?|₹|\brupees?|\binr)\W{0,3}$")
 _RECOVERY_RE = re.compile(r"(?i)\brecovery\s+code\b[^\d\n]{0,20}?(\d{4,10})\b")
 _PIN_RE = re.compile(r"(?i)(?<![a-z])(?:m|upi\s?|atm\s?|net\s?)?pin\b[^\d\n]{0,15}?(\d{4,6})\b")
 _CVV_RE = re.compile(r"(?i)\b(?:cvv2?|cvc2?|cvn)\b[^\d\n]{0,10}?(\d{3,4})\b")
@@ -319,6 +336,9 @@ def scan_secrets(message: dict) -> list[SecretSpan]:
         out.append(SecretSpan(kind, mid, idx, m.start(group), m.end(group)))
 
     for m in _OTP_RE.finditer(scan):
+        gap = scan[m.start():m.start(1)]
+        if re.search(r"[.!?]\s", gap) and _MONEY_JUST_BEFORE.search(scan[max(0, m.start(1) - 14):m.start(1)]):
+            continue                      # "i dont share otp. my friend lost 15000": a new sentence about money, not the code
         add("otp", m)
     for m in _RECOVERY_RE.finditer(scan):
         add("recovery_code", m)
@@ -436,8 +456,9 @@ _PRIORITY = {"url": 9, "email": 8, "upi": 7, "crypto_wallet": 7, "handle": 6, "i
              "phone": 5, "reference": 4, "domain": 3, "amount": 3, "app_name": 2}
 
 
-def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
-    """All Stage A hits for one message, plus the secret spans found in it."""
+def extract_message(message: dict, prev_text: str = "") -> tuple[list[Hit], list[SecretSpan]]:
+    """All Stage A hits for one message, plus the secret spans found in it. `prev_text` is the text of the message
+    just before (any speaker); it only gives context for bare numbers."""
     text = message["text"]
     scan = fold_digits(text)
     sha = message_sha256(text)
@@ -591,8 +612,18 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
             continue                          # "population 2,356,000", "8,840 m": a plain count, not money
         hits.append(_make_hit("amount", (m.start(1), m.end(1)), message, sha, normalized=str(int(m.group(1).replace(",", ""))),
                               note="No currency written; read from the thousands separators."))
+    pay_ctx = bool(_PAY_CONTEXT.search(scan) or _PAY_CONTEXT.search(fold_digits(prev_text)))
     for m in _BARE_AMOUNT_RE.finditer(scan):
-        if (_BARE_BEFORE.search(scan[max(0, m.start() - 14):m.start()]) or _BARE_AFTER.search(scan[m.end():m.end() + 14])) \
+        near_pay = bool(_BARE_BEFORE.search(scan[max(0, m.start() - 14):m.start()])
+                        or _BARE_AFTER.search(scan[m.end():m.end() + 14]))
+        wide_pay = pay_ctx and len(m.group(1)) <= 5 and not _BARE_NOT_MONEY_WIDE_BEFORE.search(scan[max(0, m.start() - 16):m.start()]) \
+            and not (len(m.group(1)) == 4 and 1900 <= int(m.group(1)) <= 2100) \
+            and not (len(m.group(1)) == 4 and 1000 <= int(m.group(1)) < 1900
+                     and not _PAY_CONTEXT.search(scan[max(0, m.start() - 40):m.end() + 25])) \
+            and not re.match(r"[ \-]\d", scan[m.end():m.end() + 2]) \
+            and not re.search(r"\d[ \-]$", scan[max(0, m.start() - 2):m.start()]) \
+            and not (scan[:m.start()].strip() == "" and re.search(r"\d\W{0,2}$", prev_text))
+        if (near_pay or wide_pay) \
                 and not _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 14]) \
                 and not _BARE_NOT_MONEY_BEFORE.search(scan[max(0, m.start() - 12):m.start()]):
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(int(m.group(1))),
@@ -793,8 +824,10 @@ def _split_number_hits(conv: dict, secrets: list[SecretSpan], known: list[Hit]) 
 def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
     hits: list[Hit] = []
     secrets: list[SecretSpan] = []
+    prev = ""
     for msg in conv["messages"]:
-        h, s = extract_message(msg)
+        h, s = extract_message(msg, prev)
+        prev = msg["text"]
         hits.extend(h)
         secrets.extend(s)
     hits.extend(_split_number_hits(conv, secrets, hits))

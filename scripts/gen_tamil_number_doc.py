@@ -185,8 +185,12 @@ def build() -> str:
     w("- The tens **stems** இருபத்தி / இருபத்து / முப்பத்தி ... are listed in section A with the value of the tens (20, 30 ...) "
       "so that they work in front of a separate unit word (இருபத்தி ஐந்து ஆயிரம் = 25,000). I do not know whether "
       "people also write them alone, so by themselves they would be read as 20 thousand.")
-    w("- Units 3 and 4 (மூன்று, நான்கு) start with a consonant, so I only join them as a separate word (இருபத்து மூன்று), "
-      "never fused (there is no இருபத்துமூன்று in the tables). Is that right?")
+    w("- Units 3 and 4 (மூன்று, நான்கு) start with a consonant, so after a tens word I only join them as a separate word "
+      "(இருபத்து மூன்று), never fused (there is no இருபத்துமூன்று in the tables). Is that right?")
+    w("- **Irregular forms in front of ஆயிரம்** (added after a real miss): மூவாயிரம் = 3,000, ஐயாயிரம் = 5,000, "
+      "ஓராயிரம் = 1,000, நாலாயிரம் = 4,000, பதின்மூவாயிரம் = 13,000 (and the \"and\" forms ending in ...த்து). They are in "
+      "section B. Are these the right spellings, and are there other numbers that change shape this way "
+      "(for example for 2, 6, 7, 8, 9, or for 14-19)?")
     w("- ஒரு (one) is allowed in front of ஆயிரம், லட்சம், கோடி (ஒரு லட்சம் = 100,000). ஒரு ஆயிரம் is read as 1,000.")
     w("- The \"and\" forms ஆயிரத்து / லட்சத்து / கோடியே are only read when another number follows them.")
     w("- Spoken forms I included: ஒண்ணு, ஒன்னு, ரெண்டு, மூணு, நாலு, அஞ்சு, ஒம்பது, ஒரு, ஓர், இரு. Others people really write?")
