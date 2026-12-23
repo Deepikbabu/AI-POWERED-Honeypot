@@ -35,6 +35,9 @@ _EN_DEBIT = re.compile(
     r"(?i)\bdebit(?:ed)?\b(?!\s+cards?)|\b(?:deducted|withdrawn|siphoned)\b|"
     r"\b(?:taken|cut|removed|transferred)\s+(?:out\s+)?(?:from|of)\s+my\b")
 
+# "total 13000 loss", "loss of 40k": the noun, not a verb. "no loss" and "loss of weight / hair / life" are not money.
+_EN_LOSS_NOUN = re.compile(r"(?i)(?<!\bno )(?<!profit or )(?<!profit and )(?<!profit/)\blosse?s?\b(?!\s+of\s+(?:weight|hair|life|lives|data|signal|appetite|sleep|memory|face|hope)|\s+to\b)")
+
 _TANGLISH_SENT = re.compile(
     r"(?i)\banup{1,2}i(?:tt?|nn?)?(?:en|aen|ean)\b|"                       # anuppiten, anuppitten, anupinen
     r"\b(?:pay|payment|transfer|send|gpay|phonepe|paytm)\s+pann?(?:i|e)(?:t{1,2}|n)?(?:en|aen)\b|"   # pay panniten
@@ -62,7 +65,7 @@ _NEAR = 60
 _NEAR_BARE = 28
 
 _FAMILIES: list[tuple[re.Pattern, int]] = [
-    (_EN_SUBJECT, _NEAR), (_EN_GONE, _NEAR), (_EN_DEBIT, _NEAR),
+    (_EN_SUBJECT, _NEAR), (_EN_GONE, _NEAR), (_EN_DEBIT, _NEAR), (_EN_LOSS_NOUN, _NEAR),
     (_TANGLISH_SENT, _NEAR), (_TANGLISH_LOST, _NEAR), (_TANGLISH_GONE, _NEAR),
     (_TAMIL_SENT, _NEAR), (_TAMIL_LOST, _NEAR), (_TAMIL_GONE, _NEAR),
 ]
@@ -138,6 +141,23 @@ def _other_subject(text: str, start: int, end: int) -> bool:
 
 def _amounts_of(hits, message_id: str) -> list:
     return [h for h in hits if h.type == "amount" and h.message_id == message_id]
+
+
+# a sentence that opens with a total word and follows the loss sentence gives that loss its amount:
+# "கட்டிட்டேன். மொத்தம் மூவாயிரம் ரூபாய்", "I paid. Total 30k".
+_TOTAL_OPENER = re.compile(
+    r"(?i)^\W*(?:(?:total|altogether|overall|in\s+all|all\s+together|motham|mottham|mothama)\b|மொத்தம்|மொத்தமா|சேர்த்து)")
+
+
+def _total_next(text: str, end: int, own: list):
+    """The amount in the sentence right after the phrase's sentence, if that sentence opens with a total word."""
+    brk = _SENTENCE_BREAK.search(text, end)
+    if not brk or not _TOTAL_OPENER.match(text[brk.end():brk.end() + 30]):
+        return None
+    stop = _SENTENCE_BREAK.search(text, brk.end() + 1)
+    limit = stop.start() if stop else len(text)
+    inside = [a for a in own if brk.end() <= a.start < limit]
+    return min(inside, key=lambda a: a.start) if inside else None
 
 
 _HARD_STOP = _SENTENCE_BREAK
@@ -224,8 +244,11 @@ def find_loss(conv: dict, hits: list, secrets=()) -> dict | None:
                     a0 = min(after, key=lambda a: a.start - end)
                     value, a_start, a_end = int(a0.normalized), a0.start, a0.end
                 else:
-                    b0 = _bare_amount(text, start, end, taken)
-                    if b0 and b0[1] >= end:
+                    t0 = _total_next(text, end, own)
+                    b0 = None if t0 else _bare_amount(text, start, end, taken)
+                    if t0:
+                        value, a_start, a_end = int(t0.normalized), t0.start, t0.end
+                    elif b0 and b0[1] >= end:
                         value, a_start, a_end = b0[0], b0[1], b0[2]
             else:
                 close = [a for a in own
@@ -235,8 +258,11 @@ def find_loss(conv: dict, hits: list, secrets=()) -> dict | None:
                     a0 = min(close, key=lambda a: min(abs(a.start - end), abs(a.end - start)))
                     value, a_start, a_end = int(a0.normalized), a0.start, a0.end
                 else:
-                    b0 = _bare_amount(text, start, end, taken)
-                    if b0:
+                    t0 = _total_next(text, end, own)
+                    b0 = None if t0 else _bare_amount(text, start, end, taken)
+                    if t0:
+                        value, a_start, a_end = int(t0.normalized), t0.start, t0.end
+                    elif b0:
                         value, a_start, a_end = b0[0], b0[1], b0[2]
                     elif not own and prev_victim is not None:   # nothing named here: use the previous victim message
                         prev_amts = _amounts_of(hits, prev_victim["message_id"])
