@@ -1,0 +1,50 @@
+{
+  "_fixture_note": "BAD: (1) an identifier whose QUOTE is not in the message it points at (must be dropped); (2) a claim pointing at message 99, which does not exist (must be dropped). A good claim is kept.",
+  "identifier_roles": [
+    {
+      "type": "upi",
+      "value": "syndevpatel.rapid@okhdfcbank",
+      "role": "payment to suspect"
+    }
+  ],
+  "identifiers": [
+    {
+      "type": "phone",
+      "value": "+91 90000 12345",
+      "index": 7,
+      "evidence": "Call me directly on +91 90000 12345 for the loan"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "organisation",
+      "value": "RapidRupee Finance",
+      "index": 1,
+      "evidence": "this is Dev Patel from RapidRupee Finance"
+    },
+    {
+      "kind": "location",
+      "value": "Chennai",
+      "index": 99,
+      "evidence": "our Chennai head office"
+    }
+  ],
+  "tactics": [
+    {
+      "tactic": "fee_before_payout",
+      "index": 7,
+      "evidence": "Pay by UPI to syndevpatel.rapid@okhdfcbank and the loan will arrive within thirty minutes"
+    }
+  ],
+  "fraud_type": {
+    "value": "loan_app",
+    "confidence": 0.85
+  },
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 4250,
+    "index": 10,
+    "evidence": "I transferred Rs 4,250."
+  },
+  "summary": "A loan offer was followed by a request to pay a fee by UPI before the loan was released."
+}

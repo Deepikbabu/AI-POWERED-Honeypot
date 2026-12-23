@@ -1,0 +1,63 @@
+{
+  "_fixture_note": "GOOD answer (control). Nothing should be dropped.",
+  "identifier_roles": [
+    {
+      "type": "url",
+      "value": "https://marketplace-release.example/verify",
+      "role": "fake verification page"
+    },
+    {
+      "type": "email",
+      "value": "rohan.mehta@marketplace-help.example",
+      "role": "suspect contact"
+    },
+    {
+      "type": "phone",
+      "value": "+91 90000 41021",
+      "role": "suspect contact"
+    }
+  ],
+  "identifiers": [],
+  "claims": [
+    {
+      "kind": "name",
+      "value": "Rohan Mehta",
+      "index": 2,
+      "evidence": "I am Rohan Mehta from Marketplace Seller Help"
+    },
+    {
+      "kind": "organisation",
+      "value": "Marketplace Seller Help",
+      "index": 2,
+      "evidence": "Rohan Mehta from Marketplace Seller Help"
+    }
+  ],
+  "tactics": [
+    {
+      "tactic": "impersonation",
+      "index": 2,
+      "evidence": "I am Rohan Mehta from Marketplace Seller Help"
+    },
+    {
+      "tactic": "fake_website",
+      "index": 4,
+      "evidence": "Use our verification page at https://marketplace-release.example/verify"
+    },
+    {
+      "tactic": "urgency",
+      "index": 12,
+      "evidence": "If it expires, the buyer can cancel and your seller account will be suspended"
+    }
+  ],
+  "fraud_type": {
+    "value": "fake_ecommerce",
+    "confidence": 0.8
+  },
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 18900,
+    "index": 15,
+    "evidence": "a Rs 18,900 debit appeared from my account"
+  },
+  "summary": "A person posing as marketplace seller help said a buyer payment was held and sent the victim to a verification page. A debit of Rs 18,900 later appeared on the victim's account."
+}

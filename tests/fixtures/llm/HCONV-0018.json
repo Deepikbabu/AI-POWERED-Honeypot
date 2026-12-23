@@ -1,0 +1,49 @@
+{
+  "_fixture_note": "BAD: (1) the model reports the OTP VALUE as an identifier (must be dropped, never kept); (2) the summary repeats the OTP (must be scrubbed to [REDACTED]); (3) the model says money was lost with no transfer or amount in any victim message (must be left undecided); (4) a claim quoted from a VICTIM message (must be dropped).",
+  "identifier_roles": [
+    {
+      "type": "bank_account",
+      "value": "9000 0055 1234",
+      "role": "payment to suspect"
+    }
+  ],
+  "identifiers": [
+    {
+      "type": "otp",
+      "value": "482913",
+      "index": 4,
+      "evidence": "OTP 482913 vandhuruku"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "offer",
+      "value": "share pannamaaten",
+      "index": 4,
+      "evidence": "OTP 482913 vandhuruku, aana share pannamaaten"
+    }
+  ],
+  "tactics": [
+    {
+      "tactic": "request_for_secret",
+      "index": 5,
+      "evidence": "ippove OTP anuppunga, illana account freeze"
+    },
+    {
+      "tactic": "urgency",
+      "index": 1,
+      "evidence": "24 mani neram-la update pannala-na account block aagum"
+    }
+  ],
+  "fraud_type": {
+    "value": "customer_care_kyc",
+    "confidence": 0.9
+  },
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 10,
+    "index": 4,
+    "evidence": "Naan bank branch poren"
+  },
+  "summary": "A fake bank KYC message asked for a Rs 10 charge and an OTP. The victim received OTP 482913 but did not share it."
+}

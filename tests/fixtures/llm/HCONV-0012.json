@@ -1,0 +1,45 @@
+{
+  "_fixture_note": "BAD: (1) model says no money was lost although the victim writes 'My Rs 50,000 is gone' (Stage C must set true); (2) a UPI value that is NOT inside its quote (must be dropped).",
+  "identifier_roles": [
+    {
+      "type": "crypto_wallet",
+      "value": "TQ8m7F2pNorthStarDemoWallet19",
+      "role": "payment to suspect"
+    },
+    {
+      "type": "upi",
+      "value": "synsettle.northstar@okaxis",
+      "role": "payment to suspect"
+    },
+    {
+      "type": "url",
+      "value": "https://northstar-returns.example",
+      "role": "fake company site"
+    }
+  ],
+  "identifiers": [
+    {
+      "type": "upi",
+      "value": "northstar.pay@okaxis",
+      "index": 11,
+      "evidence": "Send it to synsettle.northstar@okaxis and write NS-4821 in the note"
+    }
+  ],
+  "claims": [],
+  "tactics": [
+    {
+      "tactic": "guaranteed_returns",
+      "index": 3,
+      "evidence": "a guaranteed monthly return between 12 and 18 percent"
+    }
+  ],
+  "fraud_type": {
+    "value": "trading_investment",
+    "confidence": 0.9
+  },
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null
+  },
+  "summary": "The suspect promised guaranteed trading returns and asked for a wallet transfer and a UPI payment."
+}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from contracts import models  # noqa: E402
+from contracts import extraction, models  # noqa: E402
 
 NAMES = ["Officer", "RelatedRef", "CaseRecord", "SuspectLead", "EngagementPlan", "AuditEntry",
          "ComplaintRecord", "ChatRecord", "IntakeMatch", "LeadCheckResult", "IntakeCheck", "IntakeDecision"]
@@ -17,4 +17,6 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     for n in NAMES:
         (out / f"{n}.schema.json").write_text(json.dumps(getattr(models, n).model_json_schema(), indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(NAMES)} schemas to {out}")
+    (out / "ExtractionResult.schema.json").write_text(
+        json.dumps(extraction.ExtractionResult.model_json_schema(), indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(NAMES) + 1} schemas to {out}")

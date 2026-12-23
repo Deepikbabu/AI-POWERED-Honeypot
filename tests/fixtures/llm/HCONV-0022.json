@@ -1,0 +1,45 @@
+{
+  "_fixture_note": "BAD (honeypot): the model adds the AI persona's decoy phone as an identifier AND gives it a role (both must be dropped: the persona wrote it, not the suspect).",
+  "identifier_roles": [
+    {
+      "type": "upi",
+      "value": "synhoney.task@ybl",
+      "role": "payment to suspect"
+    },
+    {
+      "type": "phone",
+      "value": "+91 90000 00001",
+      "role": "suspect contact"
+    }
+  ],
+  "identifiers": [
+    {
+      "type": "phone",
+      "value": "+91 90000 00001",
+      "index": 4,
+      "evidence": "my number is +91 90000 00001"
+    }
+  ],
+  "claims": [],
+  "tactics": [
+    {
+      "tactic": "request_for_secret",
+      "index": 7,
+      "evidence": "send the OTP you receive to confirm your identity"
+    },
+    {
+      "tactic": "move_to_other_platform",
+      "index": 3,
+      "evidence": "Join our task group, my contact is @syn_honey_task"
+    }
+  ],
+  "fraud_type": {
+    "value": "task_part_time_job",
+    "confidence": 0.9
+  },
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null
+  },
+  "summary": "The suspect offered a paid task job, asked for a prepayment and then asked for an OTP, which the persona refused."
+}

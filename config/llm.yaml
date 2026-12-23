@@ -1,0 +1,16 @@
+# Settings for the local model stage (Stage B) and embeddings.
+# Models run in Ollama on this machine only. Nothing here is sent to a cloud service.
+#
+# `enabled: false` is a hard stop: the Ollama client refuses to make any request until this is
+# set to true. It is false on purpose while the project is being set up (see TODO.md).
+enabled: false
+
+model: "qwen3:8b"               # extraction meaning + summaries
+fallback_model: "qwen2.5:3b"    # used only if `model` is not installed; the result says so
+embedding_model: "bge-m3"       # scam-pattern similarity (correlation step, later)
+url: "http://localhost:11434"   # override with the OLLAMA_HOST environment variable
+timeout_seconds: 900
+num_ctx: 8192
+think: false
+format: "json"
+temperature: 0

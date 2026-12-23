@@ -1,0 +1,518 @@
+{
+  "$defs": {
+    "Claim": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "const": "they_claim",
+          "default": "they_claim",
+          "title": "Label",
+          "type": "string"
+        },
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "message_id",
+        "index",
+        "evidence"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ExtractedIdentifier": {
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "const": "written_by_them",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Label"
+        },
+        "source_role": {
+          "title": "Source Role",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "found_by": {
+          "default": "rules",
+          "enum": [
+            "rules",
+            "llm"
+          ],
+          "title": "Found By",
+          "type": "string"
+        },
+        "validation": {
+          "default": "valid",
+          "title": "Validation",
+          "type": "string"
+        },
+        "validation_note": {
+          "default": "",
+          "title": "Validation Note",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "partial": {
+          "default": false,
+          "title": "Partial",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "raw",
+        "normalized",
+        "label",
+        "source_role",
+        "message_id",
+        "index",
+        "start",
+        "end",
+        "evidence",
+        "sha256"
+      ],
+      "title": "ExtractedIdentifier",
+      "type": "object"
+    },
+    "FraudType": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "label": {
+          "const": "ai_guess",
+          "default": "ai_guess",
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "FraudType",
+      "type": "object"
+    },
+    "Outcome": {
+      "properties": {
+        "money_lost": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Money Lost"
+        },
+        "amount_inr": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Inr"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message Id"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "decided_by": {
+          "default": "none",
+          "enum": [
+            "rule",
+            "llm",
+            "none"
+          ],
+          "title": "Decided By",
+          "type": "string"
+        },
+        "conflict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conflict"
+        }
+      },
+      "title": "Outcome",
+      "type": "object"
+    },
+    "SecretSeen": {
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "default": "[REDACTED]",
+          "title": "Value",
+          "type": "string"
+        },
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "message_id",
+        "index"
+      ],
+      "title": "SecretSeen",
+      "type": "object"
+    },
+    "Summary": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "label": {
+          "const": "ai_guess",
+          "default": "ai_guess",
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "Tactic": {
+      "properties": {
+        "tactic": {
+          "title": "Tactic",
+          "type": "string"
+        },
+        "label": {
+          "const": "ai_guess",
+          "default": "ai_guess",
+          "title": "Label",
+          "type": "string"
+        },
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tactic",
+        "message_id",
+        "index",
+        "evidence"
+      ],
+      "title": "Tactic",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "conversation_id": {
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "platform": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Platform"
+    },
+    "mode": {
+      "enum": [
+        "rules_only",
+        "full"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "model_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Note"
+    },
+    "pipeline_version": {
+      "default": "1.0",
+      "title": "Pipeline Version",
+      "type": "string"
+    },
+    "processed_at": {
+      "format": "date-time",
+      "title": "Processed At",
+      "type": "string"
+    },
+    "synthetic": {
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "identifiers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ExtractedIdentifier"
+      },
+      "title": "Identifiers",
+      "type": "array"
+    },
+    "claims": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "tactics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Tactic"
+      },
+      "title": "Tactics",
+      "type": "array"
+    },
+    "fraud_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FraudType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome",
+      "default": {
+        "money_lost": null,
+        "amount_inr": null,
+        "evidence": null,
+        "message_id": null,
+        "index": null,
+        "decided_by": "none",
+        "conflict": null
+      }
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Summary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "secrets_seen": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SecretSeen"
+      },
+      "title": "Secrets Seen",
+      "type": "array"
+    },
+    "dropped": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Dropped",
+      "type": "object"
+    },
+    "corrections": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Corrections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "mode",
+    "processed_at"
+  ],
+  "title": "ExtractionResult",
+  "type": "object"
+}

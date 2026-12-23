@@ -1,0 +1,48 @@
+{
+  "_fixture_note": "BAD (honeypot): the model adds the AI persona's decoy bank account and IFSC as identifiers (both must be dropped).",
+  "identifier_roles": [
+    {
+      "type": "upi",
+      "value": "synloanquick@okaxis",
+      "role": "payment to suspect"
+    }
+  ],
+  "identifiers": [
+    {
+      "type": "bank_account",
+      "value": "9000 0000 1111",
+      "index": 4,
+      "evidence": "I will pay from my account 9000 0000 1111, IFSC SYNR0000001"
+    },
+    {
+      "type": "ifsc",
+      "value": "SYNR0000001",
+      "index": 4,
+      "evidence": "9000 0000 1111, IFSC SYNR0000001"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "organisation",
+      "value": "Quick Loan Desk",
+      "index": 7,
+      "evidence": "Quick Loan Desk. Also share Aadhaar number to finish KYC."
+    }
+  ],
+  "tactics": [
+    {
+      "tactic": "request_for_secret",
+      "index": 7,
+      "evidence": "Also share Aadhaar number to finish KYC"
+    }
+  ],
+  "fraud_type": {
+    "value": "loan_app",
+    "confidence": 0.8
+  },
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null
+  },
+  "summary": "An instant-loan offer asked for a processing fee by UPI and then for an Aadhaar number."
+}

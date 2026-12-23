@@ -1,0 +1,52 @@
+{
+  "_fixture_note": "BAD: fraud type 'romance_scam' and tactic 'psychological_manipulation' are not in the allowed lists (both dropped). Tanglish quotes are used on purpose.",
+  "identifier_roles": [
+    {
+      "type": "upi",
+      "value": "synvijay758@ybl",
+      "role": "payment to suspect"
+    },
+    {
+      "type": "handle",
+      "value": "@syn_taskpay_hr",
+      "role": "suspect contact"
+    }
+  ],
+  "identifiers": [],
+  "claims": [
+    {
+      "kind": "name",
+      "value": "Priya",
+      "index": 3,
+      "evidence": "Naan Priya, HR team"
+    }
+  ],
+  "tactics": [
+    {
+      "tactic": "fee_before_payout",
+      "index": 3,
+      "evidence": "Mudhal task-ku unlock fee ₹1,000 kattanum"
+    },
+    {
+      "tactic": "urgency",
+      "index": 5,
+      "evidence": "Inniki mattum slots irukku, 2 slots left"
+    },
+    {
+      "tactic": "psychological_manipulation",
+      "index": 5,
+      "evidence": "Idhu refundable sir"
+    }
+  ],
+  "fraud_type": {
+    "value": "romance_scam",
+    "confidence": 0.7
+  },
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 1000,
+    "index": 6,
+    "evidence": "₹1,000 anuppitten"
+  },
+  "summary": "A part-time task job asked for an unlock fee by UPI before any earnings."
+}
