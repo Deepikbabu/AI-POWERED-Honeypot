@@ -14,6 +14,8 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 from extraction.loss import find_loss
 from extraction.tamil_numbers import parse_amounts as parse_tamil_amounts
@@ -53,6 +55,18 @@ class SecretSpan:
 
 
 # ---- small helpers -----------------------------------------------------------------
+
+_HANDLE_STOPLIST_FILE = Path(__file__).resolve().parent.parent / "config" / "handle_stoplist.txt"
+
+
+@lru_cache(maxsize=1)
+def handle_stoplist() -> frozenset[str]:
+    """Generic words that are not handles ("@admin", "@everyone"), read from config/handle_stoplist.txt."""
+    if not _HANDLE_STOPLIST_FILE.exists():
+        return frozenset()
+    return frozenset(ln.strip().lstrip("@").lower() for ln in _HANDLE_STOPLIST_FILE.read_text(encoding="utf-8").splitlines()
+                     if ln.strip() and not ln.lstrip().startswith("#"))
+
 
 def message_sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -466,6 +480,8 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
         raw = m.group(0).rstrip(".")
         if re.match(r"(?i)@(?:rs|inr)\.?\d|@(?:rs|inr)\.", raw):
             continue
+        if raw.lstrip("@").lower() in handle_stoplist():
+            continue                                  # "@admin", "@everyone": a word, not an account
         v = validate_identifier("username", raw)
         if v.validation == "valid":
             hits.append(_make_hit("handle", (m.start(), m.start() + len(raw)), message, sha,

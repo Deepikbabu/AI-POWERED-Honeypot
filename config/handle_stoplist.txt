@@ -1,0 +1,63 @@
+# Generic words that are NOT a person's or a scammer's handle when written after "@" ("contact @admin", "@everyone",
+# "message @support"). One per line, lower case, without the "@". The whole handle must equal a line; "@syn_support_desk"
+# is still a handle. Edit this file, not the code.
+# --- group / chat mentions
+everyone
+all
+here
+channel
+group
+anyone
+someone
+me
+you
+# --- roles and departments
+admin
+admins
+administrator
+mod
+mods
+moderator
+owner
+manager
+staff
+team
+user
+users
+agent
+agents
+support
+help
+helpdesk
+service
+services
+customer
+customercare
+care
+contact
+sales
+hr
+info
+official
+bot
+# --- platforms and mail providers
+gmail
+yahoo
+outlook
+hotmail
+telegram
+whatsapp
+instagram
+facebook
+messenger
+twitter
+# --- UPI handles that are not accounts on their own
+ybl
+ibl
+axl
+okaxis
+oksbi
+okhdfcbank
+okicici
+paytm
+upi

@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from extraction.checks import verify_result  # noqa: E402
+from extraction.validators import validate_identifier  # noqa: E402
 from extraction.llm import (FakeLLMClient, LLMDisabledError, OllamaClient, load_llm_settings)  # noqa: E402
 from extraction.pipeline import CONVERSATIONS, load_conversation, run_extraction  # noqa: E402
 from extraction.validators import fold_digits  # noqa: E402
@@ -70,6 +71,10 @@ def secret_leaks(msg: dict, gold: dict, dump_folded: str) -> list[str]:
 
 
 def _key(t: str, n) -> tuple[str, str]:
+    """(type, normalized value). A wallet is compared on its normalized form, so a gold file that wrote an Ethereum-style
+    address in mixed case still matches the lower-case value the pipeline reports (the same one normalizer is used)."""
+    if t == "crypto_wallet":
+        return (t, validate_identifier("crypto_wallet", str(n)).normalized or str(n))
     return (t, str(n))
 
 

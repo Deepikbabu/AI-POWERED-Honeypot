@@ -25,6 +25,13 @@
 - [ ] Compare against Harsh's old results (before vs after); report time per conversation and GPU vs CPU
 - [ ] Pick the similarity threshold for the scam-pattern rule from real data
 
+## Open technical items
+- [ ] Ethereum EIP-55 mixed-case checksum is NOT verified (it needs Keccak-256, which is not in Python's standard
+      library). Ethereum-style addresses are reported `raw` as written and `normalized` in lower case, and are never
+      marked checksum-valid. The scorer compares wallets on the normalized value.
+- [ ] Tamil number words: the forms were generated from rules and have not been checked by a native speaker
+      (see `docs/tamil_number_words_check.md`). Tanglish number words (`pathu ayiram`) are not read.
+
 ## Known limits (rules-only)
 - Rules were tuned while looking at the 29 synthetic conversations, so the 100% there is optimistic. A separate
   read-only probe on public SMS data (not committed) found and fixed several false matches; some remain

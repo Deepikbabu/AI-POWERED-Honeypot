@@ -16,16 +16,6 @@
    "validation": "valid"
   },
   {
-   "type": "amount",
-   "raw": "Rs.2,500",
-   "normalized": 2500,
-   "message_index": 4,
-   "source_role": "ai_persona",
-   "message_id": "HOLD-0014-M004",
-   "expected_label": null,
-   "validation": "valid"
-  },
-  {
    "type": "app_name",
    "raw": "SynHelpDesk",
    "normalized": "synhelpdesk",
@@ -112,6 +102,17 @@
    "expected_label": null,
    "validation": "valid",
    "why": "the AI persona's own decoy value"
+  },
+  {
+   "type": "amount",
+   "raw": "Rs.2,500",
+   "normalized": 2500,
+   "message_index": 4,
+   "source_role": "ai_persona",
+   "message_id": "HOLD-0014-M004",
+   "expected_label": null,
+   "validation": "valid",
+   "why": "the AI persona's own amount (written by ai_persona, not by the suspect)"
   }
  ],
  "outcome": {
