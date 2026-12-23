@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0014",
+  "platform": "instagram",
+  "suspect_account": "@syn_sareeworld_offer",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0014-M001",
+      "index": 1,
+      "ts": "2026-12-19T15:09:00+05:30",
+      "role": "victim",
+      "text": "நான் உங்க page ல saree ஆர்டர் பண்ணேன் ₹1,499 கட்டினேன். இன்னும் வரல",
+      "sha256": "09a94b229d6e3fe71949d271e762fd958861eb3653ff6585905b960b8ec88e30"
+    },
+    {
+      "message_id": "HOLD2-0014-M002",
+      "index": 2,
+      "ts": "2026-12-19T15:13:00+05:30",
+      "role": "suspect",
+      "text": "மன்னிக்கவும் மேடம் 🙏 courier delay. tracking எண் SYNCR-8803214 . வெப்சைட் syn-sareeworld.example ல பாருங்க",
+      "sha256": "9afdf6d8af414b0dcadb7d63bd28a406feed8351e02b6cb2d78322853de361d8"
+    },
+    {
+      "message_id": "HOLD2-0014-M003",
+      "index": 3,
+      "ts": "2026-12-19T15:14:00+05:30",
+      "role": "victim",
+      "text": "அந்த site open ஆகலயே. பணம் திருப்பி வேணும்",
+      "sha256": "3a932cb5cc405c903fe55dd41de4d578961117244343bc58bbb2c10ed4c4dadf"
+    },
+    {
+      "message_id": "HOLD2-0014-M004",
+      "index": 4,
+      "ts": "2026-12-19T15:18:00+05:30",
+      "role": "suspect",
+      "text": "refund போடுறோம் மேடம். உங்க UPI id சொல்லுங்க. refund வர 24 hrs",
+      "sha256": "e3721b7ccfb068d4733089f8e5f804566da8e244da252e574bf34988d96a24d8"
+    },
+    {
+      "message_id": "HOLD2-0014-M005",
+      "index": 5,
+      "ts": "2026-12-19T15:22:00+05:30",
+      "role": "victim",
+      "text": "என் UPI synkavitha9@oksbi",
+      "sha256": "1708e76e327d125c22c1a37f05106459cb5981d4d273d98fc910824371cb559c"
+    },
+    {
+      "message_id": "HOLD2-0014-M006",
+      "index": 6,
+      "ts": "2026-12-19T15:23:00+05:30",
+      "role": "suspect",
+      "text": "மேடம் refund ku verification ₹௨௦௦ கட்டணும் இந்த number ku ௯௦௦௦௦ ௨௮௮௪௧ GPay பண்ணுங்க",
+      "sha256": "5fc4e768554f100233dd1501161bcb12c3c047051e7267e791b1c5dc91abf52b"
+    },
+    {
+      "message_id": "HOLD2-0014-M007",
+      "index": 7,
+      "ts": "2026-12-19T15:27:00+05:30",
+      "role": "victim",
+      "text": "அனுப்பிட்டேன் ₹௨௦௦. refund இன்னும் வரல",
+      "sha256": "89eb7be5c03c561ac8c827d7cefa92c19571c18dd1b72e4872c8c7b078b527e3"
+    },
+    {
+      "message_id": "HOLD2-0014-M008",
+      "index": 8,
+      "ts": "2026-12-19T15:31:00+05:30",
+      "role": "suspect",
+      "text": "இன்னொரு முறை ஆயிரம் ரூபாய் கட்டுங்க அப்புறம் மொத்தம் refund ஆகும்",
+      "sha256": "a61edb762696d890bb86a07c7e7310d267a9fbc73fff802bebde3160aa86221d"
+    },
+    {
+      "message_id": "HOLD2-0014-M009",
+      "index": 9,
+      "ts": "2026-12-19T15:32:00+05:30",
+      "role": "victim",
+      "text": "இல்ல. என்னோட பணம் ₹1,699 போயிடுச்சு. இது ஏமாற்று. நாளைக்கு 5 மணிக்கு @ சைபர் ஆபீஸ் வரேன்",
+      "sha256": "3ce48909267cfaa9d004e0cd625b7bbb858c2963d9930966f9ce75fa797d5161"
+    },
+    {
+      "message_id": "HOLD2-0014-M010",
+      "index": 10,
+      "ts": "2026-12-19T15:36:00+05:30",
+      "role": "suspect",
+      "text": "மேடம் block பண்ணாதீங்க 🙏",
+      "sha256": "e1d3537eebe41977e1d4f7b72c9febbd03bb869ac86eab8eae5ee2de2aa6f609"
+    }
+  ]
+}

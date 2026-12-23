@@ -1,0 +1,139 @@
+{
+  "conversation_id": "HOLD2-0007",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "sms",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹25,00,000",
+      "normalized": 2500000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "90000 71455",
+      "normalized": "+919000071455",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYN-LK-30918",
+      "normalized": "SYN-LK-30918",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "url",
+      "raw": "www.syn-luckydraw.example/claim?utm_medium=sms&ref=a1",
+      "normalized": "https://syn-luckydraw.example/claim?ref=a1",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஐந்நூறு ரூபாய்",
+      "normalized": 500,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synlucky05@okaxis",
+      "normalized": "synlucky05@okaxis",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஐந்நூறு ரூபாய்",
+      "normalized": 500,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HOLD2-0007-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹௨,௫௦௦",
+      "normalized": 2500,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "claim@syn-luckydraw.example",
+      "normalized": "claim@syn-luckydraw.example",
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "மூவாயிரம் ரூபாய்",
+      "normalized": 3000,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HOLD2-0007-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹7,000",
+      "normalized": 7000,
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0007-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "12000",
+      "normalized": 12000,
+      "message_index": 10,
+      "source_role": "victim",
+      "message_id": "HOLD2-0007-M010",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 3000,
+    "evidence_message_index": 8,
+    "note": "paid 500 + 2500, total three thousand; brother's 12000 is someone else's"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

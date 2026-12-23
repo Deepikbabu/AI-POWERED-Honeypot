@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0008",
+  "platform": "website",
+  "suspect_account": "chat-agent-14",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0008-M001",
+      "index": 1,
+      "ts": "2026-12-22T09:09:00+05:30",
+      "role": "victim",
+      "text": "hi i ordered shoes from syn-shopzone.example order id SYNORD-55102 . still not delivered. money debited Rs 2,999",
+      "sha256": "8154fde72b64d376a0074b42b81d71300cec8a4be5358cbe92939ee9443d3cb3"
+    },
+    {
+      "message_id": "HOLD2-0008-M002",
+      "index": 2,
+      "ts": "2026-12-22T09:13:00+05:30",
+      "role": "suspect",
+      "text": "Welcome to SynShopZone support 🙏 sorry sir. we will refund. ur txn time 1766400000 noted. pls share ur phone number",
+      "sha256": "6780df9adadd3249c08eb6b8d3fb665ff2e983b229d181fdd406ab0ef011c95c"
+    },
+    {
+      "message_id": "HOLD2-0008-M003",
+      "index": 3,
+      "ts": "2026-12-22T09:14:00+05:30",
+      "role": "victim",
+      "text": "my number nine zero zero zero zero four one seven two three",
+      "sha256": "a1a97276290f2a92a4311b644ce14f19f68544f67bc5554f79d83867919f1194"
+    },
+    {
+      "message_id": "HOLD2-0008-M004",
+      "index": 4,
+      "ts": "2026-12-22T09:18:00+05:30",
+      "role": "suspect",
+      "text": "ok sir refund ku, install AnyDesk app and give 9 digit code. ref ticket# TK-99-2031",
+      "sha256": "bb492dccaf546c58c2f62d911bfee59a851953668cf308845ae0a3b378dfbe48"
+    },
+    {
+      "message_id": "HOLD2-0008-M005",
+      "index": 5,
+      "ts": "2026-12-22T09:22:00+05:30",
+      "role": "victim",
+      "text": "installed. ok what next sir",
+      "sha256": "1ec45b4740b29f44eb899bf03cc4990ef63d04920ea9f59826cdb6de9f42e326"
+    },
+    {
+      "message_id": "HOLD2-0008-M006",
+      "index": 6,
+      "ts": "2026-12-22T09:23:00+05:30",
+      "role": "suspect",
+      "text": "now open ur bank app sir. i will send Rs 29,990 by mistake, you return Rs 29,000 to upi synshopzone.ref@ybl",
+      "sha256": "fd77899a3ec14c19fc5cba4384ddf637d4d6432d49baa5b23a7b59ae27ba4eb1"
+    },
+    {
+      "message_id": "HOLD2-0008-M007",
+      "index": 7,
+      "ts": "2026-12-22T09:27:00+05:30",
+      "role": "victim",
+      "text": "sir you sent 29990? i see 2,99,900 in my account?? typo ah",
+      "sha256": "79c69ed55f348e0912699b8a0740960a0b25702b95edebdb26afc53d576edd2d"
+    },
+    {
+      "message_id": "HOLD2-0008-M008",
+      "index": 8,
+      "ts": "2026-12-22T09:31:00+05:30",
+      "role": "suspect",
+      "text": "yes mistake sir pls return 2,70,000 fast else police case",
+      "sha256": "80fd689aeb9bf1ec1c70c1b46a3700dc7bc73634c5ce38bc10947ad65325c2f6"
+    },
+    {
+      "message_id": "HOLD2-0008-M009",
+      "index": 9,
+      "ts": "2026-12-22T09:32:00+05:30",
+      "role": "victim",
+      "text": "ok sent 2.7L to that upi. so total lost 2,72,999 😭",
+      "sha256": "63df47fae07a5e7faf62a005598aa2d1fb07345e0064739a2f9bd90acdbee23c"
+    },
+    {
+      "message_id": "HOLD2-0008-M010",
+      "index": 10,
+      "ts": "2026-12-22T09:36:00+05:30",
+      "role": "victim",
+      "text": "my chrome 120.0.6099.71 also showing site not found",
+      "sha256": "e17fc9b09797dabff50c3f2733d5f900fe3f07224180d8b92c81ea3d75efaa6b"
+    }
+  ]
+}

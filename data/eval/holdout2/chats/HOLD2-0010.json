@@ -1,0 +1,84 @@
+{
+  "conversation_id": "HOLD2-0010",
+  "platform": "instagram",
+  "suspect_account": "@syn_profit_mentor",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0010-M001",
+      "index": 1,
+      "ts": "2026-12-15T11:09:00+05:30",
+      "role": "suspect",
+      "text": "bro join my vip signals group, 10x returns guaranteed 🚀 dm 'PROFIT' ",
+      "sha256": "5003e826f033427db8886cb58b244d95ce6b0f944e74d034fcb38d652061ec22"
+    },
+    {
+      "message_id": "HOLD2-0010-M002",
+      "index": 2,
+      "ts": "2026-12-15T11:13:00+05:30",
+      "role": "victim",
+      "text": "bro evlo invest pananum",
+      "sha256": "67859eab27a28d702d1db14f6738784b9965ef8bc224fb08a2197a10af1c6998"
+    },
+    {
+      "message_id": "HOLD2-0010-M003",
+      "index": 3,
+      "ts": "2026-12-15T11:14:00+05:30",
+      "role": "suspect",
+      "text": "min 10k bro, deposit direct to a/c 9000 8811 2200 ifsc synr088112a. or join syn-fxbroker.example/reg?utm_campaign=ig&igshid=abc123",
+      "sha256": "8d322ed915ab40fcdf10b231fb4813dabbe4445edcb71c6f77ca113ce69614a3"
+    },
+    {
+      "message_id": "HOLD2-0010-M004",
+      "index": 4,
+      "ts": "2026-12-15T11:18:00+05:30",
+      "role": "victim",
+      "text": "pay panniten 10k bro. athuku apram profit screen la 45k nu kaatuthu",
+      "sha256": "bb30e7c18ef5b1419c7b81047e858086f4d35a87fc40f52d393dead9b4381967"
+    },
+    {
+      "message_id": "HOLD2-0010-M005",
+      "index": 5,
+      "ts": "2026-12-15T11:22:00+05:30",
+      "role": "suspect",
+      "text": "see bro told u!! withdraw ku 20% tax first pay 9k",
+      "sha256": "b43ca31941f41310155dfdb5bed6aa8efacb7d841a3fd9c471ff62a534b89ae8"
+    },
+    {
+      "message_id": "HOLD2-0010-M006",
+      "index": 6,
+      "ts": "2026-12-15T11:23:00+05:30",
+      "role": "victim",
+      "text": "9k um anupiten. ipo total 19k poiduchu. withdraw button work agala, error code T4F9X-22",
+      "sha256": "65555e671d88eef80502df695465d325d0c045a5cd1502610ef7345a39a03ea2"
+    },
+    {
+      "message_id": "HOLD2-0010-M007",
+      "index": 7,
+      "ts": "2026-12-15T11:27:00+05:30",
+      "role": "suspect",
+      "text": "server issue bro. one more 15k for premium acct then all money back. trade ref TRD#7781",
+      "sha256": "4ed9682258b7511592b23b7df0e421a89ef298b07d10b4f14759749d1adeba89"
+    },
+    {
+      "message_id": "HOLD2-0010-M008",
+      "index": 8,
+      "ts": "2026-12-15T11:31:00+05:30",
+      "role": "victim",
+      "text": "illa bro. nee scam. cyber crime 1930 ku report panren. payments to ravi@@oksbi failed also",
+      "sha256": "08ca19fd1d3760a761da0cc190b6434c13e4eb1fc3abc8d778d2143d98a1c71b"
+    },
+    {
+      "message_id": "HOLD2-0010-M009",
+      "index": 9,
+      "ts": "2026-12-15T11:32:00+05:30",
+      "role": "suspect",
+      "text": "report pannunga, nothing will happen 😂 @syn_profit_mentor will block u",
+      "sha256": "cdfcd69058897c96be705ccaf4c2b9c6e13403fe29bc8e545b7601943d953aae"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0007",
+  "platform": "sms",
+  "suspect_account": "+91 90000 71455",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0007-M001",
+      "index": 1,
+      "ts": "2026-12-21T16:09:00+05:30",
+      "role": "suspect",
+      "text": "வாழ்த்துக்கள்! உங்களுக்கு SynMart லக்கி டிரா-வில் ₹25,00,000 பரிசு விழுந்துள்ளது. 90000 71455 ஐ அழைக்கவும்",
+      "sha256": "88a92b4c8dd45a6160326bde74fd5ec6baa0acfaef7a27e5ee6e51ce2b69138e"
+    },
+    {
+      "message_id": "HOLD2-0007-M002",
+      "index": 2,
+      "ts": "2026-12-21T16:13:00+05:30",
+      "role": "victim",
+      "text": "இது உண்மையா? நான் எந்த டிரா-விலும் சேரல",
+      "sha256": "159fc37a8d0674d36a5b928eeaa87e52068646225cfc69103102d7746d0e775b"
+    },
+    {
+      "message_id": "HOLD2-0007-M003",
+      "index": 3,
+      "ts": "2026-12-21T16:14:00+05:30",
+      "role": "suspect",
+      "text": "ஆமா சார், உங்க mobile எண்ணுக்கு குலுக்கல். claim எண் SYN-LK-30918. link: www.syn-luckydraw.example/claim?utm_medium=sms&ref=a1",
+      "sha256": "20da8cc286101e8c3e4cae7dff531b0d9146c69f7ac47c626d22b47d0973f70a"
+    },
+    {
+      "message_id": "HOLD2-0007-M004",
+      "index": 4,
+      "ts": "2026-12-21T16:18:00+05:30",
+      "role": "victim",
+      "text": "எவ்வளவு கட்டணும் அதுக்கு?",
+      "sha256": "f8b495385ed9699abc3bb6a3e537b41d4f685cde2a7a6bf01bae2ef20ecd9868"
+    },
+    {
+      "message_id": "HOLD2-0007-M005",
+      "index": 5,
+      "ts": "2026-12-21T16:22:00+05:30",
+      "role": "suspect",
+      "text": "வெறும் ஐந்நூறு ரூபாய் processing fee. GPay: synlucky05@okaxis",
+      "sha256": "2289e74d2873974fa6652f9d9237cd090a0b69634f99492728a2f671b30f6cf2"
+    },
+    {
+      "message_id": "HOLD2-0007-M006",
+      "index": 6,
+      "ts": "2026-12-21T16:23:00+05:30",
+      "role": "victim",
+      "text": "அனுப்பிட்டேன் ஐந்நூறு ரூபாய். இப்ப?",
+      "sha256": "0b4f1712a669db92af5e2a780dd86f873dba71301c508486c3a761ec522c948b"
+    },
+    {
+      "message_id": "HOLD2-0007-M007",
+      "index": 7,
+      "ts": "2026-12-21T16:27:00+05:30",
+      "role": "suspect",
+      "text": "அடுத்து GST ₹௨,௫௦௦ கட்டுங்க. email: claim@syn-luckydraw.example",
+      "sha256": "1110e4f637ca1ca5d03418facad7d13f247ba4601c3911441281a86998598651"
+    },
+    {
+      "message_id": "HOLD2-0007-M008",
+      "index": 8,
+      "ts": "2026-12-21T16:31:00+05:30",
+      "role": "victim",
+      "text": "கட்டிட்டேன். மொத்தம் மூவாயிரம் ரூபாய். இன்னும் பரிசு வரல",
+      "sha256": "a86ae7c5bf0b75316b400f2f3cb545e188ad7f259bf86bef825e1304397a8359"
+    },
+    {
+      "message_id": "HOLD2-0007-M009",
+      "index": 9,
+      "ts": "2026-12-21T16:32:00+05:30",
+      "role": "suspect",
+      "text": "இன்னும் ₹7,000 insurance கட்டணும் சார்",
+      "sha256": "28064568e0635d780c763cd42e2e68bc432aad234ea9d1e245f8da315bb2b097"
+    },
+    {
+      "message_id": "HOLD2-0007-M010",
+      "index": 10,
+      "ts": "2026-12-21T16:36:00+05:30",
+      "role": "victim",
+      "text": "இல்ல இனி கட்ட மாட்டேன். என் தம்பி போன மாசம் இதே மாதிரி 12000 இழந்தான்",
+      "sha256": "085b5d387bcdb0cd006f8bb298071e218842a4f7e816a02256e88f9f26c89407"
+    }
+  ]
+}

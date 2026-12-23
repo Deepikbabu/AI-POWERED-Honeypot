@@ -1,0 +1,100 @@
+{
+  "conversation_id": "HOLD2-0001",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 11201",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0001-M001",
+      "index": 1,
+      "ts": "2026-12-15T10:09:00+05:30",
+      "role": "suspect",
+      "text": "Hello!! SynApex Careers 2026 batch here. Part time job, earn Rs.3,000 daily just liking videos 😊 interested??",
+      "sha256": "445e49eaf19cc5939ab2be6db6db8c04d69745e51bf9b4b8420dba054d1e4877"
+    },
+    {
+      "message_id": "HOLD2-0001-M002",
+      "index": 2,
+      "ts": "2026-12-15T10:13:00+05:30",
+      "role": "victim",
+      "text": "who gave my number. what work exactly",
+      "sha256": "0b13704b39937ab72490af77cdb2d807d3a0234f7efa6089de75c9f4c6dc07ae"
+    },
+    {
+      "message_id": "HOLD2-0001-M003",
+      "index": 3,
+      "ts": "2026-12-15T10:14:00+05:30",
+      "role": "suspect",
+      "text": "no investment first task free. join telegram @syn_apex_work94 . for HR call or whatsapp 9000 0",
+      "sha256": "df25e5d8a3aaeeb73c9910b33605b150c3f44158414bcee9abdaf6c5c5445aec"
+    },
+    {
+      "message_id": "HOLD2-0001-M004",
+      "index": 4,
+      "ts": "2026-12-15T10:18:00+05:30",
+      "role": "suspect",
+      "text": "53183 sorry network problem",
+      "sha256": "0e51b0cba56aa0f7f9a903a028df14cba40bf9416fdff22177f6d79aae261026"
+    },
+    {
+      "message_id": "HOLD2-0001-M005",
+      "index": 5,
+      "ts": "2026-12-15T10:22:00+05:30",
+      "role": "victim",
+      "text": "ok joined. what is first task",
+      "sha256": "985f9471d46b8f3e3b19ae88c2c177ff51ba72dfe98e43ceb222ce32362bd3d2"
+    },
+    {
+      "message_id": "HOLD2-0001-M006",
+      "index": 6,
+      "ts": "2026-12-15T10:23:00+05:30",
+      "role": "suspect",
+      "text": "first task deposit Rs 500 only refund with commission Rs800. pay to UPI synapexpay88@ybl  ok",
+      "sha256": "1f3b2e7841f0463e6d294dc2b28e15ec8577bcf1923105a2fcbb4343eef989d6"
+    },
+    {
+      "message_id": "HOLD2-0001-M007",
+      "index": 7,
+      "ts": "2026-12-15T10:27:00+05:30",
+      "role": "victim",
+      "text": "paid Rs500 just now. screenshot sent",
+      "sha256": "4705d0f311f82ee3c67466cb6e6e027e419e6b1638b0cd7941a92f17ee161d91"
+    },
+    {
+      "message_id": "HOLD2-0001-M008",
+      "index": 8,
+      "ts": "2026-12-15T10:31:00+05:30",
+      "role": "suspect",
+      "text": "good!! next task bigger. pay 2.5k for level 2 same upi. your order id SYN-TK-44821 ok",
+      "sha256": "a5593683c951adf7652e4b0c5a1c4f9abb1ad0b74f38dd151616979308f030f5"
+    },
+    {
+      "message_id": "HOLD2-0001-M009",
+      "index": 9,
+      "ts": "2026-12-15T10:32:00+05:30",
+      "role": "victim",
+      "text": "paid 2.5k also. where is my refund?? total i paid Rs.3,000 now",
+      "sha256": "780288a46884996bdb018ef7477ffb55dedcc77193698ed76a18dc04a3e9683e"
+    },
+    {
+      "message_id": "HOLD2-0001-M010",
+      "index": 10,
+      "ts": "2026-12-15T10:36:00+05:30",
+      "role": "suspect",
+      "text": "level 3 need 12k, then withdraw all. hurry sir offer closes at 5.30pm",
+      "sha256": "df0c47e65fff2eca77fc407c717503e9854554346c118bd4b8ab91929f7ef4c2"
+    },
+    {
+      "message_id": "HOLD2-0001-M011",
+      "index": 11,
+      "ts": "2026-12-15T10:40:00+05:30",
+      "role": "victim",
+      "text": "this is scam i think. i will not pay more. your id looks like junk like synpay@ . blocking",
+      "sha256": "2719cf05bc84e63e66b14a19c87709c135fc9300a2080da8badafa56847c7b1b"
+    }
+  ]
+}

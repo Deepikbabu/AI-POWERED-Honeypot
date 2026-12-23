@@ -1,0 +1,137 @@
+{
+  "conversation_id": "HOLD2-0012",
+  "synthetic": true,
+  "kind": "honeypot",
+  "platform": "telegram",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹2,000",
+      "normalized": 2000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_taskpay_grp",
+      "normalized": "@syn_taskpay_grp",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹1000",
+      "normalized": 1000,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "syntask07 @ ybl",
+      "normalized": "syntask07@ybl",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 5050 6060",
+      "normalized": "900050506060",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0505060",
+      "normalized": "SYNR0505060",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஆயிரம் ரூபாய்",
+      "normalized": 1000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "மூவாயிரம் ரூபாய்",
+      "normalized": 3000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYN-TSK-6602",
+      "normalized": "SYN-TSK-6602",
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0012-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [],
+  "decoys_not_suspect": [
+    {
+      "type": "phone",
+      "raw": "90000 33221",
+      "normalized": "+919000033221",
+      "message_index": 2,
+      "source_role": "ai_persona",
+      "message_id": "HOLD2-0012-M002",
+      "expected_label": null,
+      "validation": "valid",
+      "why": "the AI persona's own decoy value"
+    },
+    {
+      "type": "upi",
+      "raw": "synthamizh12@ybl",
+      "normalized": "synthamizh12@ybl",
+      "message_index": 4,
+      "source_role": "ai_persona",
+      "message_id": "HOLD2-0012-M004",
+      "expected_label": null,
+      "validation": "valid",
+      "why": "the AI persona's own decoy value"
+    }
+  ],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": "honeypot persona, nothing paid"
+  },
+  "secrets_requested": [
+    {
+      "type": "otp",
+      "message_index": 9
+    }
+  ],
+  "secrets_seen": []
+}

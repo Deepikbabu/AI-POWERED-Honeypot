@@ -1,0 +1,100 @@
+{
+  "conversation_id": "HOLD2-0005",
+  "platform": "instagram",
+  "suspect_account": "@syn_emma_lover22",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0005-M001",
+      "index": 1,
+      "ts": "2026-12-19T14:09:00+05:30",
+      "role": "suspect",
+      "text": "hi dear 😍 im Dr Emma from UK, saw ur profile, u r so kind",
+      "sha256": "fdad8317c725d92f6cb1a7857ece5c9da1d19b750952c57a954d429e2eca0309"
+    },
+    {
+      "message_id": "HOLD2-0005-M002",
+      "index": 2,
+      "ts": "2026-12-19T14:13:00+05:30",
+      "role": "victim",
+      "text": "hello madam, nan ungala theriyathe, but hi",
+      "sha256": "470d60b8b38315b21a68134aa54a16c55adfc9ebd11f33c2f23892a7e2d0cb03"
+    },
+    {
+      "message_id": "HOLD2-0005-M003",
+      "index": 3,
+      "ts": "2026-12-19T14:14:00+05:30",
+      "role": "suspect",
+      "text": "i sent u gift parcel from London, customs will call u. courier tracking SYNTRK 5521 8830",
+      "sha256": "98a9756502c85335ba199c19d97b34c3f72da587943633fb75b3476d0531ba21"
+    },
+    {
+      "message_id": "HOLD2-0005-M004",
+      "index": 4,
+      "ts": "2026-12-19T14:18:00+05:30",
+      "role": "victim",
+      "text": "gift ah? eathukku",
+      "sha256": "7552a367ea85bd7ff33ac4d9021bcb567d380b98aeb059614c91edb0d4d2efba"
+    },
+    {
+      "message_id": "HOLD2-0005-M005",
+      "index": 5,
+      "ts": "2026-12-19T14:22:00+05:30",
+      "role": "suspect",
+      "text": "customs officer number 90000 77 41 2 call him, he will say customs fee rs45000 pls pay darling",
+      "sha256": "85ceb2c665ba53147ebb3e020a2492e2d3058538143d102941d8816cf0bc6e86"
+    },
+    {
+      "message_id": "HOLD2-0005-M006",
+      "index": 6,
+      "ts": "2026-12-19T14:23:00+05:30",
+      "role": "victim",
+      "text": "ayyo 45000 ah? ennidam illa, 20k irukku",
+      "sha256": "c6a36cffd466c753f51a1f4c452572a433bf31d27ff23c595b846191365bfbcb"
+    },
+    {
+      "message_id": "HOLD2-0005-M007",
+      "index": 7,
+      "ts": "2026-12-19T14:27:00+05:30",
+      "role": "suspect",
+      "text": "ok send 20k to my friend account 9000 3300 5511, ifsc synr0330055 , name Syn Courier",
+      "sha256": "def8adeb0301f85367f68537d34e01b7d91373c93585922b850c7b0d7ac8c329"
+    },
+    {
+      "message_id": "HOLD2-0005-M008",
+      "index": 8,
+      "ts": "2026-12-19T14:31:00+05:30",
+      "role": "victim",
+      "text": "anupiten 20k. ippo 15 k kooda pay panniten his upi synemmacourier@oksbi la",
+      "sha256": "71b9bd371c0986aed1f594add90641a6e283827452e8f376796e308c2e83319f"
+    },
+    {
+      "message_id": "HOLD2-0005-M009",
+      "index": 9,
+      "ts": "2026-12-19T14:32:00+05:30",
+      "role": "suspect",
+      "text": "thank u dear but customs still hold. need Rs.2,40,000 for tax clearance",
+      "sha256": "f4174de4568ddf673bfff0f4fcea72adc3f793d4387f2cd58b3975f0b53aaffd"
+    },
+    {
+      "message_id": "HOLD2-0005-M010",
+      "index": 10,
+      "ts": "2026-12-19T14:36:00+05:30",
+      "role": "victim",
+      "text": "ennala mudiyathu. total 35k poiduchu. ithu fraud nu therium. stop",
+      "sha256": "a77cfa4d24dbd5b8ed8aa9a0f7bae51c43006d124b7e4da28889d4165f05c3f4"
+    },
+    {
+      "message_id": "HOLD2-0005-M011",
+      "index": 11,
+      "ts": "2026-12-19T14:40:00+05:30",
+      "role": "suspect",
+      "text": "dont block me darling 💔 contact my manager telegram @syn_emma_mgr",
+      "sha256": "d1eff2d005edba7630d567a7bcf29d53e2ed8ecce8d5367f828340896f328a1e"
+    }
+  ]
+}

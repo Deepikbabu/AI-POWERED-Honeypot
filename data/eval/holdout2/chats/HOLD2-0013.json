@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0013",
+  "platform": "sms",
+  "suspect_account": "VM-SYNBNK",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0013-M001",
+      "index": 1,
+      "ts": "2026-12-18T14:09:00+05:30",
+      "role": "suspect",
+      "text": "SynBank: Ur a/c will be blocked. Update PAN now: syn-bank-pan[dot]example/u?fbclid=zz91 . Call 9000 0 13 3 0 0",
+      "sha256": "0f96dabebcda727e35ade4e06e72a26b633fe52b8f89cf36ccda5d718f7faf14"
+    },
+    {
+      "message_id": "HOLD2-0013-M002",
+      "index": 2,
+      "ts": "2026-12-18T14:13:00+05:30",
+      "role": "victim",
+      "text": "sir naan nethu dhaan bank poitu vandhen, a/c ok. my card ending 4421 only",
+      "sha256": "db9566e88b2642ffacaa014c664498fc1a6acd973a5c9ef907e191c0ea4a4c97"
+    },
+    {
+      "message_id": "HOLD2-0013-M003",
+      "index": 3,
+      "ts": "2026-12-18T14:14:00+05:30",
+      "role": "suspect",
+      "text": "sir system update. PAN, aadhaar and card CVV send pannunga verify ku",
+      "sha256": "d351556943900a93a21c5a0827e16cc861defa99421ac0429832e4e86dfce240"
+    },
+    {
+      "message_id": "HOLD2-0013-M004",
+      "index": 4,
+      "ts": "2026-12-18T14:18:00+05:30",
+      "role": "victim",
+      "text": "ok sir PAN ABCDE1234F anupitten",
+      "sha256": "c1be31fbc119289b3700f0e174d43f1a4b2456aac199c3177cad719fadad799b"
+    },
+    {
+      "message_id": "HOLD2-0013-M005",
+      "index": 5,
+      "ts": "2026-12-18T14:22:00+05:30",
+      "role": "suspect",
+      "text": "thanks. otp vandhirukum athaiyum sollunga",
+      "sha256": "062b5eae9b89652ac987c4dc5aa7e86405c5782db5d46e8a28de605a72b4f1f4"
+    },
+    {
+      "message_id": "HOLD2-0013-M006",
+      "index": 6,
+      "ts": "2026-12-18T14:23:00+05:30",
+      "role": "victim",
+      "text": "otp 482913",
+      "sha256": "583593837b9183c0d34cba7aea7d7c8205a59f0b6c3a5cf4767c2bbd3ca1211a"
+    },
+    {
+      "message_id": "HOLD2-0013-M007",
+      "index": 7,
+      "ts": "2026-12-18T14:27:00+05:30",
+      "role": "suspect",
+      "text": "verification done. Rs 12,500 debit aachu by mistake, refund ku pay Rs 500 to synbankref@okaxis ref no SBREF-2026-0098",
+      "sha256": "fc9fcd4cd5b5b4a5493375836585c6f08838b1eeaa1b756116e9ee01bc7e0a1f"
+    },
+    {
+      "message_id": "HOLD2-0013-M008",
+      "index": 8,
+      "ts": "2026-12-18T14:31:00+05:30",
+      "role": "victim",
+      "text": "ayyo en account la irunthu 12,500 pochu!! kaasu poiduchu. pay pannitten 500 um",
+      "sha256": "848e71fb467826ffd41009af8f3fbaf63d0b8991b2c16d068f5525cbfa22c635"
+    },
+    {
+      "message_id": "HOLD2-0013-M009",
+      "index": 9,
+      "ts": "2026-12-18T14:32:00+05:30",
+      "role": "victim",
+      "text": "ippo total 13000 loss. help pannunga",
+      "sha256": "1c3cb0fdd7adc16419505061bf13349943b9742f675b876127f49d02a0ff47ba"
+    },
+    {
+      "message_id": "HOLD2-0013-M010",
+      "index": 10,
+      "ts": "2026-12-18T14:36:00+05:30",
+      "role": "suspect",
+      "text": "refund 24 hrs la varum sir. wait. branch code SYNR0123 only ignore",
+      "sha256": "608b48752d9c9350aa01951f2b96fd7af18ca91f95b1670b02583edc44983d10"
+    }
+  ]
+}

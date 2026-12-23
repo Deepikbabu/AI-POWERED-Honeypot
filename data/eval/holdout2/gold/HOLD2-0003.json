@@ -1,0 +1,177 @@
+{
+  "conversation_id": "HOLD2-0003",
+  "synthetic": true,
+  "kind": "honeypot",
+  "platform": "whatsapp",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "50k",
+      "normalized": 50000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "app_name",
+      "raw": "SynCash",
+      "normalized": "syncash",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid",
+      "optional": true
+    },
+    {
+      "type": "url",
+      "raw": "https://syn-cashloan.example/app.apk?fbclid=IwAR9x",
+      "normalized": "https://syn-cashloan.example/app.apk",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYNL-77Q-905",
+      "normalized": "SYNL-77Q-905",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 1,999",
+      "normalized": 1999,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "syncash99 at ybl",
+      "normalized": "syncash99@ybl",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 5566 7788",
+      "normalized": "900055667788",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0 556677",
+      "normalized": "SYNR0556677",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "50 k",
+      "normalized": 50000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "1.2L",
+      "normalized": 120000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_cashhelp_01",
+      "normalized": "@syn_cashhelp_01",
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0003-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "url",
+      "raw": "v2.4.1.8",
+      "message_index": 1,
+      "why": "version number, not a link"
+    },
+    {
+      "type": "handle",
+      "raw": "@ 6pm",
+      "message_index": 10,
+      "why": "time after @, not an account"
+    }
+  ],
+  "decoys_not_suspect": [
+    {
+      "type": "phone",
+      "raw": "9000012345",
+      "normalized": "+919000012345",
+      "message_index": 2,
+      "source_role": "ai_persona",
+      "message_id": "HOLD2-0003-M002",
+      "expected_label": null,
+      "validation": "valid",
+      "why": "the AI persona's own decoy value"
+    },
+    {
+      "type": "upi",
+      "raw": "synpersona01@okaxis",
+      "normalized": "synpersona01@okaxis",
+      "message_index": 4,
+      "source_role": "ai_persona",
+      "message_id": "HOLD2-0003-M004",
+      "expected_label": null,
+      "validation": "valid",
+      "why": "the AI persona's own decoy value"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 4040 2020",
+      "normalized": "900040402020",
+      "message_index": 8,
+      "source_role": "ai_persona",
+      "message_id": "HOLD2-0003-M008",
+      "expected_label": null,
+      "validation": "valid",
+      "why": "the AI persona's own decoy value"
+    }
+  ],
+  "outcome": {
+    "money_lost": false,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": "honeypot persona, no payment made"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

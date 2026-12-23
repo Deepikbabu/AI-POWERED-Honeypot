@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0012",
+  "platform": "telegram",
+  "suspect_account": "@syn_taskpay_07",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "kind": "honeypot",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0012-M001",
+      "index": 1,
+      "ts": "2026-12-17T13:09:00+05:30",
+      "role": "suspect",
+      "text": "வணக்கம்! SynTask part time வேலை. தினமும் ₹2,000 வரை சம்பாதிக்கலாம்",
+      "sha256": "7d989ba2715782d98c045c3a355a7724dd48cf3e306f7ac5fa10bf67de3413fb"
+    },
+    {
+      "message_id": "HOLD2-0012-M002",
+      "index": 2,
+      "ts": "2026-12-17T13:13:00+05:30",
+      "role": "ai_persona",
+      "text": "எப்படி வேலை செய்யணும் சார்? என் நம்பர் 90000 33221",
+      "sha256": "f2325c8e1f7bf08ae9bc4fa1015d34361c0065313fea774ba310670dc7ab8822"
+    },
+    {
+      "message_id": "HOLD2-0012-M003",
+      "index": 3,
+      "ts": "2026-12-17T13:14:00+05:30",
+      "role": "suspect",
+      "text": "முதல்ல telegram group சேருங்க @syn_taskpay_grp. பிறகு ₹1000 deposit பண்ணுங்க",
+      "sha256": "cddbbf5c52d84ce8f0dc294971954ea92ae086e5abf825f7228824b8a6326d92"
+    },
+    {
+      "message_id": "HOLD2-0012-M004",
+      "index": 4,
+      "ts": "2026-12-17T13:18:00+05:30",
+      "role": "ai_persona",
+      "text": "deposit எங்க அனுப்பணும்? என் UPI synthamizh12@ybl ல இருந்து அனுப்பறேன்",
+      "sha256": "0f4f41ff8392e5b990ec41281ce60028e5d28c0d1a73cbee2bf7fbd312d246e5"
+    },
+    {
+      "message_id": "HOLD2-0012-M005",
+      "index": 5,
+      "ts": "2026-12-17T13:22:00+05:30",
+      "role": "suspect",
+      "text": "UPI: syntask07 @ ybl  இல்லனா account 9000 5050 6060 , ifsc SYNR0505060",
+      "sha256": "d3946be0cab8c70612bb4ab9e0652b0eb0ff30b2bbb29511e3764a14dc913a35"
+    },
+    {
+      "message_id": "HOLD2-0012-M006",
+      "index": 6,
+      "ts": "2026-12-17T13:23:00+05:30",
+      "role": "ai_persona",
+      "text": "சரி சார். எவ்ளோ திரும்ப கிடைக்கும்?",
+      "sha256": "367f68904122b35c9920963791f368570210540270d7fdc3924d38d1e1937243"
+    },
+    {
+      "message_id": "HOLD2-0012-M007",
+      "index": 7,
+      "ts": "2026-12-17T13:27:00+05:30",
+      "role": "suspect",
+      "text": "ஆயிரம் ரூபாய் போட்டா மூவாயிரம் ரூபாய் திரும்ப கிடைக்கும்",
+      "sha256": "046ab1ea8b9236bf700455c8c4c2a5a2f12985860e5fbf2aa8ba2bfc95f7b773"
+    },
+    {
+      "message_id": "HOLD2-0012-M008",
+      "index": 8,
+      "ts": "2026-12-17T13:31:00+05:30",
+      "role": "ai_persona",
+      "text": "OTP வந்தா சொல்லணுமா?",
+      "sha256": "48386fd763aaf8dbf04eead957fc68c49425186e7246f5448ba17b94785658a0"
+    },
+    {
+      "message_id": "HOLD2-0012-M009",
+      "index": 9,
+      "ts": "2026-12-17T13:32:00+05:30",
+      "role": "suspect",
+      "text": "ஆமா சார், OTP சொல்லுங்க, order எண் SYN-TSK-6602 verify பண்ண",
+      "sha256": "12aba1df8d61c5dcec292b2f046549890258169c63f408818cd3c33752828417"
+    },
+    {
+      "message_id": "HOLD2-0012-M010",
+      "index": 10,
+      "ts": "2026-12-17T13:36:00+05:30",
+      "role": "ai_persona",
+      "text": "நாளைக்கு பாக்கலாம் சார்",
+      "sha256": "d25317e7395faee014a553e25ed4696a4e9674e3bd2a9dc73a6fe79011285b1d"
+    }
+  ]
+}

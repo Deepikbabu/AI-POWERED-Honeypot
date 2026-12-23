@@ -1,0 +1,160 @@
+{
+  "conversation_id": "HOLD2-0002",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "sms",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "url",
+      "raw": "syn-bankkyc[dot]example/update?utm_source=sms&id=88",
+      "normalized": "https://syn-bankkyc.example/update?id=88",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "90000-21877",
+      "normalized": "+919000021877",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "support@syn-bankkyc.example",
+      "normalized": "support@syn-bankkyc.example",
+      "message_index": 2,
+      "source_role": "victim",
+      "message_id": "HOLD2-0002-M002",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "KYC/2026/4471",
+      "normalized": "KYC/2026/4471",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "15000",
+      "normalized": 15000,
+      "message_index": 4,
+      "source_role": "victim",
+      "message_id": "HOLD2-0002-M004",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 10",
+      "normalized": 10,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 1234 567",
+      "normalized": "90001234567",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid",
+      "split": true,
+      "raw_parts": [
+        "9000 1234",
+        "567"
+      ],
+      "message_indexes": [
+        5,
+        6
+      ]
+    },
+    {
+      "type": "ifsc",
+      "raw": "synr0 004512",
+      "normalized": "SYNR0004512",
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 10",
+      "normalized": 10,
+      "message_index": 7,
+      "source_role": "victim",
+      "message_id": "HOLD2-0002-M007",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs.2,500",
+      "normalized": 2500,
+      "message_index": 8,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0002-M008",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2510",
+      "normalized": 2510,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0002-M009",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "handle",
+      "raw": "@ home",
+      "message_index": 10,
+      "why": "word after @, not an account"
+    },
+    {
+      "type": "email",
+      "raw": "yourname@domain",
+      "message_index": 10,
+      "why": "placeholder, not an address"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 2510,
+    "evidence_message_index": 9,
+    "note": "Rs 10 + Rs 2,500 sent; friend's 15000 loss is someone else's"
+  },
+  "secrets_requested": [
+    {
+      "type": "card_number",
+      "message_index": 3
+    },
+    {
+      "type": "otp",
+      "message_index": 3
+    }
+  ],
+  "secrets_seen": []
+}

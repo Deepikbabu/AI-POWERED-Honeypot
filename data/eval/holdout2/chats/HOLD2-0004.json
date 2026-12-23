@@ -1,0 +1,108 @@
+{
+  "conversation_id": "HOLD2-0004",
+  "platform": "telegram",
+  "suspect_account": "@syn_tradeguru_21",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0004-M001",
+      "index": 1,
+      "ts": "2026-12-18T13:09:00+05:30",
+      "role": "suspect",
+      "text": "வணக்கம் சார்! SynTrade கிரிப்டோ முதலீடு. ₹5000 போட்டா ஒரு வாரத்துல 20000 ஆகும் 🔥🔥",
+      "sha256": "50bbb672faec9723f128418f95a8cf7f14b8c4adf160995050a14f6295943e5b"
+    },
+    {
+      "message_id": "HOLD2-0004-M002",
+      "index": 2,
+      "ts": "2026-12-18T13:13:00+05:30",
+      "role": "victim",
+      "text": "உண்மையா? எப்படி போடணும்",
+      "sha256": "24e7e193eebd335139ec1c75716b9d6e58ddc4273660347ee8bb5ff85c94e7ba"
+    },
+    {
+      "message_id": "HOLD2-0004-M003",
+      "index": 3,
+      "ts": "2026-12-18T13:14:00+05:30",
+      "role": "suspect",
+      "text": "இந்த wallet-ku USDT அனுப்புங்க: TSynFakeWallet9910AbCdEfGhJkLmNpQr அல்லது UPI synfx7788@paytm",
+      "sha256": "e60e63c2590f46b26ba959aea4d354fc11dcafa5077e234b002fa11d304725f0"
+    },
+    {
+      "message_id": "HOLD2-0004-M004",
+      "index": 4,
+      "ts": "2026-12-18T13:18:00+05:30",
+      "role": "victim",
+      "text": "ரெண்டு இலட்சம் போடலாமா",
+      "sha256": "d957d33a8803a8b0540a6b4b528587efeaae755a53d036943eef4dd3bee4f918"
+    },
+    {
+      "message_id": "HOLD2-0004-M005",
+      "index": 5,
+      "ts": "2026-12-18T13:22:00+05:30",
+      "role": "suspect",
+      "text": "சார் அவ்ளோ வேணாம். முதல்ல ஐயாயிரம் ரூபாய் போடுங்க. app: SynTrade Pro, link syn-trade-pro [dot] example",
+      "sha256": "60b5b945a2a2d46ab4a07a65056c65bec9b58a5f5ddc43d470199265e73d9e0a"
+    },
+    {
+      "message_id": "HOLD2-0004-M006",
+      "index": 6,
+      "ts": "2026-12-18T13:23:00+05:30",
+      "role": "victim",
+      "text": "சரி போட்டுட்டேன் ₹௫௦௦௦",
+      "sha256": "e7cd4171e33053046d00a7d08709bd34e3feb43ffba06319da1d76856af90926"
+    },
+    {
+      "message_id": "HOLD2-0004-M007",
+      "index": 7,
+      "ts": "2026-12-18T13:27:00+05:30",
+      "role": "suspect",
+      "text": "நல்லது! இப்போ உங்க profit ₹18,000 ஆயிடுச்சு. withdraw பண்ண 15% tax கட்டணும்",
+      "sha256": "3975190ddd2b3c785e88b5d60a7514dff148503f026bda7596290af8029000ec"
+    },
+    {
+      "message_id": "HOLD2-0004-M008",
+      "index": 8,
+      "ts": "2026-12-18T13:31:00+05:30",
+      "role": "victim",
+      "text": "வரி எவ்ளோ? hash 0xabc123 ன்னு ஏதோ வருது",
+      "sha256": "a4377560b60374a895cba07bd30962a277b8ad138576844b84ef2ee17a44c2b8"
+    },
+    {
+      "message_id": "HOLD2-0004-M009",
+      "index": 9,
+      "ts": "2026-12-18T13:32:00+05:30",
+      "role": "suspect",
+      "text": "மூவாயிரம் ரூபாய் மட்டும். ticket no SYN-INV-90311 போடுங்க",
+      "sha256": "f8b9bd02a833428e2a9d5d87380fc5703c7f3fc79337099aa2f0ea25747b08b4"
+    },
+    {
+      "message_id": "HOLD2-0004-M010",
+      "index": 10,
+      "ts": "2026-12-18T13:36:00+05:30",
+      "role": "victim",
+      "text": "கட்டிட்டேன். மொத்தம் எட்டாயிரம் ரூபாய் போயிடுச்சு. இன்னும் பணம் வரல",
+      "sha256": "7798db64d0dc817f362da42666b74235dc040faaad3d729ed24cb8647ef6ba66"
+    },
+    {
+      "message_id": "HOLD2-0004-M011",
+      "index": 11,
+      "ts": "2026-12-18T13:40:00+05:30",
+      "role": "suspect",
+      "text": "இன்னும் ₹10,000 கட்டுங்க அப்பதான் வரும்",
+      "sha256": "7ebc1d3a18080d62d739ac50fa03826f2c7036ba3c0fcc0c8d406ca02d8b44ef"
+    },
+    {
+      "message_id": "HOLD2-0004-M012",
+      "index": 12,
+      "ts": "2026-12-18T13:41:00+05:30",
+      "role": "victim",
+      "text": "மோசடி! போலீஸ்ல சொல்றேன்",
+      "sha256": "0af3ff569359dc446975c3f39732119ea903569d8977f6deda4c17485b72d61e"
+    }
+  ]
+}

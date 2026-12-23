@@ -1,0 +1,164 @@
+{
+  "conversation_id": "HOLD2-0010",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "instagram",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "10k",
+      "normalized": 10000,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 8811 2200",
+      "normalized": "900088112200",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "synr088112a",
+      "normalized": "SYNR088112A",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "url",
+      "raw": "syn-fxbroker.example/reg?utm_campaign=ig&igshid=abc123",
+      "normalized": "https://syn-fxbroker.example/reg",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "10k",
+      "normalized": 10000,
+      "message_index": 4,
+      "source_role": "victim",
+      "message_id": "HOLD2-0010-M004",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "45k",
+      "normalized": 45000,
+      "message_index": 4,
+      "source_role": "victim",
+      "message_id": "HOLD2-0010-M004",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "9k",
+      "normalized": 9000,
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "9k",
+      "normalized": 9000,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HOLD2-0010-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "19k",
+      "normalized": 19000,
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HOLD2-0010-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "15k",
+      "normalized": 15000,
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "TRD#7781",
+      "normalized": "TRD#7781",
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_profit_mentor",
+      "normalized": "@syn_profit_mentor",
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0010-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "amount",
+      "raw": "20%",
+      "message_index": 5,
+      "why": "percentage, not money"
+    },
+    {
+      "type": "amount",
+      "raw": "1930",
+      "message_index": 8,
+      "why": "helpline number, not money"
+    },
+    {
+      "type": "crypto_wallet",
+      "raw": "T4F9X-22",
+      "message_index": 6,
+      "why": "short error code, not a wallet"
+    },
+    {
+      "type": "upi",
+      "raw": "ravi@@oksbi",
+      "message_index": 8,
+      "why": "double @, invalid UPI"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 19000,
+    "evidence_message_index": 6,
+    "note": "paid 10k then 9k, states total 19k"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

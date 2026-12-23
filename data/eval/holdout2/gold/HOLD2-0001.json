@@ -1,0 +1,167 @@
+{
+  "conversation_id": "HOLD2-0001",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs.3,000",
+      "normalized": 3000,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "handle",
+      "raw": "@syn_apex_work94",
+      "normalized": "@syn_apex_work94",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "9000 0 53183",
+      "normalized": "+919000053183",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid",
+      "split": true,
+      "raw_parts": [
+        "9000 0",
+        "53183"
+      ],
+      "message_indexes": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 500",
+      "normalized": 500,
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs800",
+      "normalized": 800,
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synapexpay88@ybl",
+      "normalized": "synapexpay88@ybl",
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs500",
+      "normalized": 500,
+      "message_index": 7,
+      "source_role": "victim",
+      "message_id": "HOLD2-0001-M007",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2.5k",
+      "normalized": 2500,
+      "message_index": 8,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M008",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYN-TK-44821",
+      "normalized": "SYN-TK-44821",
+      "message_index": 8,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M008",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2.5k",
+      "normalized": 2500,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0001-M009",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs.3,000",
+      "normalized": 3000,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0001-M009",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "12k",
+      "normalized": 12000,
+      "message_index": 10,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0001-M010",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "reference",
+      "raw": "2026",
+      "message_index": 1,
+      "why": "year of batch, no reference context"
+    },
+    {
+      "type": "amount",
+      "raw": "5.30pm",
+      "message_index": 10,
+      "why": "clock time, not money"
+    },
+    {
+      "type": "upi",
+      "raw": "synpay@",
+      "message_index": 11,
+      "why": "truncated, no handle"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 3000,
+    "evidence_message_index": 9,
+    "note": "victim paid 500 then 2.5k, states total Rs.3,000"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

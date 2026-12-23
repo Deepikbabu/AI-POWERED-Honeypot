@@ -1,0 +1,116 @@
+{
+  "conversation_id": "HOLD2-0014",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "instagram",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "₹1,499",
+      "normalized": 1499,
+      "message_index": 1,
+      "source_role": "victim",
+      "message_id": "HOLD2-0014-M001",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYNCR-8803214",
+      "normalized": "SYNCR-8803214",
+      "message_index": 2,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0014-M002",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "domain",
+      "raw": "syn-sareeworld.example",
+      "normalized": "syn-sareeworld.example",
+      "message_index": 2,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0014-M002",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synkavitha9@oksbi",
+      "normalized": "synkavitha9@oksbi",
+      "message_index": 5,
+      "source_role": "victim",
+      "message_id": "HOLD2-0014-M005",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹௨௦௦",
+      "normalized": 200,
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0014-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "௯௦௦௦௦ ௨௮௮௪௧",
+      "normalized": "+919000028841",
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0014-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹௨௦௦",
+      "normalized": 200,
+      "message_index": 7,
+      "source_role": "victim",
+      "message_id": "HOLD2-0014-M007",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "ஆயிரம் ரூபாய்",
+      "normalized": 1000,
+      "message_index": 8,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0014-M008",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "₹1,699",
+      "normalized": 1699,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0014-M009",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "handle",
+      "raw": "@ சைபர்",
+      "message_index": 9,
+      "why": "word after @ (place), not an account"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 1699,
+    "evidence_message_index": 9,
+    "note": "paid 1,499 for order plus 200 fee, states total 1,699"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

@@ -1,0 +1,169 @@
+{
+  "conversation_id": "HOLD2-0011",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "whatsapp",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "amount",
+      "raw": "Rs 4,500",
+      "normalized": 4500,
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "app_name",
+      "raw": "SynLoan",
+      "normalized": "synloan",
+      "message_index": 1,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M001",
+      "expected_label": "written_by_them",
+      "validation": "valid",
+      "optional": true
+    },
+    {
+      "type": "amount",
+      "raw": "3000",
+      "normalized": 3000,
+      "message_index": 2,
+      "source_role": "victim",
+      "message_id": "HOLD2-0011-M002",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs.7000",
+      "normalized": 7000,
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synloanrec@oksbi",
+      "normalized": "synloanrec@oksbi",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYNLN-30045",
+      "normalized": "SYNLN-30045",
+      "message_index": 3,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M003",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 5,000",
+      "normalized": 5000,
+      "message_index": 4,
+      "source_role": "victim",
+      "message_id": "HOLD2-0011-M004",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "90000-88-123",
+      "normalized": "+919000088123",
+      "message_index": 5,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M005",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "+91 90000 88123",
+      "normalized": "+919000088123",
+      "message_index": 6,
+      "source_role": "victim",
+      "message_id": "HOLD2-0011-M006",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "bank_account",
+      "raw": "9000 6677 8899",
+      "normalized": "900066778899",
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "ifsc",
+      "raw": "SYNR0 667788",
+      "normalized": "SYNR0667788",
+      "message_index": 7,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M007",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "5000",
+      "normalized": 5000,
+      "message_index": 8,
+      "source_role": "victim",
+      "message_id": "HOLD2-0011-M008",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "email",
+      "raw": "legal@syn-loanrecovery.example",
+      "normalized": "legal@syn-loanrecovery.example",
+      "message_index": 9,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0011-M009",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "bank_account",
+      "raw": "860123456789012",
+      "message_index": 2,
+      "why": "phone IMEI, not an account"
+    },
+    {
+      "type": "reference",
+      "raw": "TN09AB1234",
+      "message_index": 10,
+      "why": "vehicle registration"
+    },
+    {
+      "type": "email",
+      "raw": "user@localhost",
+      "message_index": 10,
+      "why": "not a real mailbox"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": null,
+    "amount_inr": null,
+    "evidence_message_index": null,
+    "note": "victim says paid 5000 earlier to a different UPI; unclear if that was the scam payment"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

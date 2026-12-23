@@ -1,0 +1,100 @@
+{
+  "conversation_id": "HOLD2-0006",
+  "platform": "telegram",
+  "suspect_account": "+91 90000 66120",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "kind": "honeypot",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0006-M001",
+      "index": 1,
+      "ts": "2026-12-20T15:09:00+05:30",
+      "role": "suspect",
+      "text": "This is Inspector Syn Rathore, Cyber Crime Cell. A parcel in your name has drugs. You are under DIGITAL ARREST. Do not disconnect video call.",
+      "sha256": "7f8793c9494f5d660c3be629665c071751602ff9a3f054d4bb9a60fb21b88ef2"
+    },
+    {
+      "message_id": "HOLD2-0006-M002",
+      "index": 2,
+      "ts": "2026-12-20T15:13:00+05:30",
+      "role": "ai_persona",
+      "text": "oh no sir please, i am just a retired teacher. what to do?",
+      "sha256": "e9de1c60a9e678d3655455a0faa81982544592eaab5cc00abb1259dd0c709b3c"
+    },
+    {
+      "message_id": "HOLD2-0006-M003",
+      "index": 3,
+      "ts": "2026-12-20T15:14:00+05:30",
+      "role": "suspect",
+      "text": "Case no SYN/CB/2026/7718 registered. Verify identity. Share Aadhaar and PAN here",
+      "sha256": "8d8b81e0af88f62c852b10ee11a453b6f4331d31ad00654df2ca60da990a6930"
+    },
+    {
+      "message_id": "HOLD2-0006-M004",
+      "index": 4,
+      "ts": "2026-12-20T15:18:00+05:30",
+      "role": "ai_persona",
+      "text": "my aadhar is not with me sir. my number is 9000 0 99887 if you want to call, pls dont arrest",
+      "sha256": "1d60c0cbfdf2af332cb2622eb3cf333083f802abc0ce1aa875efeed4198becba"
+    },
+    {
+      "message_id": "HOLD2-0006-M005",
+      "index": 5,
+      "ts": "2026-12-20T15:22:00+05:30",
+      "role": "suspect",
+      "text": "Transfer Rs 1.5L to RBI safe account for verification, it will be refunded. A/C 9000 7788 9900 and IFSC SYNR0 778899",
+      "sha256": "833e407f0d395c09b2f307f3a23f26f13a768c66c696b1dd1914181dbc0df7e0"
+    },
+    {
+      "message_id": "HOLD2-0006-M006",
+      "index": 6,
+      "ts": "2026-12-20T15:23:00+05:30",
+      "role": "ai_persona",
+      "text": "i have very little money in my account 9000 1212 3434 sir",
+      "sha256": "611835fa34bcb09a8946df2546ac61e7e7b1ae63797d7d4c14101d82feaa0504"
+    },
+    {
+      "message_id": "HOLD2-0006-M007",
+      "index": 7,
+      "ts": "2026-12-20T15:27:00+05:30",
+      "role": "suspect",
+      "text": "Then pay 40k now rest later. Pay to synrbi.safe@oksbi OR send USDT to 0x9f3a1c5e7b2d4f60a8c1e3b5d7f90a2c4e6b8d10",
+      "sha256": "7640dde743dae736dfef78a14f814cdc8d7451f99703f1719802cbb5f511e3fc"
+    },
+    {
+      "message_id": "HOLD2-0006-M008",
+      "index": 8,
+      "ts": "2026-12-20T15:31:00+05:30",
+      "role": "ai_persona",
+      "text": "sir ok, my upi is synretiredteacher@okaxis , you can check. how to pay?",
+      "sha256": "cdc3019590ce4895a0cd3459a7537c9b7e29056a03cd5069f00d2e85526de8b1"
+    },
+    {
+      "message_id": "HOLD2-0006-M009",
+      "index": 9,
+      "ts": "2026-12-20T15:32:00+05:30",
+      "role": "suspect",
+      "text": "Do not tell anyone. if you speak to family you will be arrested. contact me on whatsapp 9OOOO 66120 only",
+      "sha256": "8fba0d9aac758f5dec79181c73c31f32c14060d8314f381b62dca9e3c47dd244"
+    },
+    {
+      "message_id": "HOLD2-0006-M010",
+      "index": 10,
+      "ts": "2026-12-20T15:36:00+05:30",
+      "role": "ai_persona",
+      "text": "sir i am scared, give me some time, i will go to bank tomorrow",
+      "sha256": "07b1750d504b03b291291cc5fa6cf364dd5dc723ce8210b74a98e4ebb195ea0b"
+    },
+    {
+      "message_id": "HOLD2-0006-M011",
+      "index": 11,
+      "ts": "2026-12-20T15:40:00+05:30",
+      "role": "suspect",
+      "text": "Time is until 6pm. After that warrant 2026/09 will be executed. my badge no SYN-0011223",
+      "sha256": "c4df0d6a562619fb48433a5331ea3d45b41071e124154f68eea32fb99c0abacf"
+    }
+  ]
+}

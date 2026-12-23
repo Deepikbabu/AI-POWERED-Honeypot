@@ -1,0 +1,173 @@
+{
+  "conversation_id": "HOLD2-0008",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "platform": "website",
+  "authored": "by a blind sub-agent from the chat text, without seeing the extraction rules",
+  "identifiers": [
+    {
+      "type": "domain",
+      "raw": "syn-shopzone.example",
+      "normalized": "syn-shopzone.example",
+      "message_index": 1,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M001",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "reference",
+      "raw": "SYNORD-55102",
+      "normalized": "SYNORD-55102",
+      "message_index": 1,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M001",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 2,999",
+      "normalized": 2999,
+      "message_index": 1,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M001",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "phone",
+      "raw": "nine zero zero zero zero four one seven two three",
+      "normalized": "+919000041723",
+      "message_index": 3,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M003",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "app_name",
+      "raw": "AnyDesk",
+      "normalized": "anydesk",
+      "message_index": 4,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M004",
+      "expected_label": "written_by_them",
+      "validation": "valid",
+      "optional": true
+    },
+    {
+      "type": "reference",
+      "raw": "TK-99-2031",
+      "normalized": "TK-99-2031",
+      "message_index": 4,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M004",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 29,990",
+      "normalized": 29990,
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "Rs 29,000",
+      "normalized": 29000,
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "upi",
+      "raw": "synshopzone.ref@ybl",
+      "normalized": "synshopzone.ref@ybl",
+      "message_index": 6,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M006",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "29990",
+      "normalized": 29990,
+      "message_index": 7,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M007",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2,99,900",
+      "normalized": 299900,
+      "message_index": 7,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M007",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2,70,000",
+      "normalized": 270000,
+      "message_index": 8,
+      "source_role": "suspect",
+      "message_id": "HOLD2-0008-M008",
+      "expected_label": "written_by_them",
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2.7L",
+      "normalized": 270000,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M009",
+      "expected_label": null,
+      "validation": "valid"
+    },
+    {
+      "type": "amount",
+      "raw": "2,72,999",
+      "normalized": 272999,
+      "message_index": 9,
+      "source_role": "victim",
+      "message_id": "HOLD2-0008-M009",
+      "expected_label": null,
+      "validation": "valid"
+    }
+  ],
+  "near_miss_decoys": [
+    {
+      "type": "phone",
+      "raw": "1766400000",
+      "message_index": 2,
+      "why": "epoch timestamp, not a phone"
+    },
+    {
+      "type": "url",
+      "raw": "120.0.6099.71",
+      "message_index": 10,
+      "why": "browser version, not a link"
+    }
+  ],
+  "decoys_not_suspect": [],
+  "outcome": {
+    "money_lost": true,
+    "amount_inr": 272999,
+    "evidence_message_index": 9,
+    "note": "sent 2.7L plus 2,999 for shoes, states total"
+  },
+  "secrets_requested": [],
+  "secrets_seen": []
+}

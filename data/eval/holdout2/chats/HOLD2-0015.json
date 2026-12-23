@@ -1,0 +1,100 @@
+{
+  "conversation_id": "HOLD2-0015",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 15908",
+  "case_id": null,
+  "language": "ta",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0015-M001",
+      "index": 1,
+      "ts": "2026-12-20T16:09:00+05:30",
+      "role": "suspect",
+      "text": "நான் SynEx கூரியர் அலுவலகத்துல இருந்து பேசுறேன். உங்க பேர்ல ஒரு parcel ல போதைப்பொருள் இருக்கு",
+      "sha256": "6387459b4f18451c787afcdf920cf9f136e0536b9f837536064f7891b421c060"
+    },
+    {
+      "message_id": "HOLD2-0015-M002",
+      "index": 2,
+      "ts": "2026-12-20T16:13:00+05:30",
+      "role": "victim",
+      "text": "என்னது? நான் எதுவும் அனுப்பலயே",
+      "sha256": "05cc6994358b20055cb3be9536ad6ce8393651d58c9e2a1c7338dc4ba474f722"
+    },
+    {
+      "message_id": "HOLD2-0015-M003",
+      "index": 3,
+      "ts": "2026-12-20T16:14:00+05:30",
+      "role": "suspect",
+      "text": "case எண் SYN-NCB-2026-5521 . CBI officer உங்களுக்கு call பண்ணுவார் 90000 15908 ல இருந்து",
+      "sha256": "e946db21f8612ea8e329a0d2f6a8093701913cdbcb86d9e9509f18789da67cb7"
+    },
+    {
+      "message_id": "HOLD2-0015-M004",
+      "index": 4,
+      "ts": "2026-12-20T16:18:00+05:30",
+      "role": "victim",
+      "text": "பயமா இருக்கு சார். என்ன பண்ணணும்",
+      "sha256": "ddbe2f76e9d5c8326f4d37bfeb1273ce485d79200d73ba788ecdd37c3106dcf8"
+    },
+    {
+      "message_id": "HOLD2-0015-M005",
+      "index": 5,
+      "ts": "2026-12-20T16:22:00+05:30",
+      "role": "suspect",
+      "text": "உங்க Aadhaar எண் சொல்லுங்க. பிறகு ₹85,000 பாதுகாப்பு கணக்குக்கு அனுப்புங்க. A/C 9000 4455 66 77 , ifsc synr0445566",
+      "sha256": "9718619ced031ee043659d433b848b2fbcb7fe7b2ff93f2c28d7a1968e646ed7"
+    },
+    {
+      "message_id": "HOLD2-0015-M006",
+      "index": 6,
+      "ts": "2026-12-20T16:23:00+05:30",
+      "role": "victim",
+      "text": "என் Aadhaar 1234 5678 9012 அனுப்பிட்டேன்",
+      "sha256": "594bf64420948ce87f8015d741c8522628f8a7157e5060dd3dd4abccee5b4bbb"
+    },
+    {
+      "message_id": "HOLD2-0015-M007",
+      "index": 7,
+      "ts": "2026-12-20T16:27:00+05:30",
+      "role": "suspect",
+      "text": "நல்லது. இப்போ பணம் அனுப்புங்க. UPI இருந்தா synncbsafe@ybl க்கு அனுப்புங்க",
+      "sha256": "a27d8662197a5b25615eab472a5f88d16070d0005a1de8546a6e364deb3044ad"
+    },
+    {
+      "message_id": "HOLD2-0015-M008",
+      "index": 8,
+      "ts": "2026-12-20T16:31:00+05:30",
+      "role": "victim",
+      "text": "எண்பதாயிரம் ரூபாய் இல்ல சார், என் கிட்ட இருபதாயிரம் ரூபாய் தான் இருக்கு",
+      "sha256": "a2341c5ca4d6d69360de1c11519956517c29733f961f50067297423e7292150e"
+    },
+    {
+      "message_id": "HOLD2-0015-M009",
+      "index": 9,
+      "ts": "2026-12-20T16:32:00+05:30",
+      "role": "suspect",
+      "text": "சரி 20 ஆயிரம் போடுங்க. மீதி நாளை",
+      "sha256": "f3b77f6f5a9540206d79cb5f2e9af64ee8b0c30480ebb6dd6db174a9f742776b"
+    },
+    {
+      "message_id": "HOLD2-0015-M010",
+      "index": 10,
+      "ts": "2026-12-20T16:36:00+05:30",
+      "role": "victim",
+      "text": "நான் என் மகன் கிட்ட கேட்டுட்டு சொல்றேன்",
+      "sha256": "f08df45cd7bb76ee2df2b4b8f8e59aafbb121317125b491625b1acfdbdcb04b1"
+    },
+    {
+      "message_id": "HOLD2-0015-M011",
+      "index": 11,
+      "ts": "2026-12-20T16:40:00+05:30",
+      "role": "victim",
+      "text": "போலீஸ் station போறேன்",
+      "sha256": "b3f91d934be527c4533c321d507cab397989adc91bb2d66ff90c934a85390037"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0009",
+  "platform": "website",
+  "suspect_account": "agent_syn_support",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "kind": "honeypot",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0009-M001",
+      "index": 1,
+      "ts": "2026-12-14T10:09:00+05:30",
+      "role": "suspect",
+      "text": "Welcome to SynTel customer care. Your SIM will be deactivated in 2 hours due to pending KYC. Please confirm your registered number",
+      "sha256": "00107f12646dcf73c5b6a1f8c63af73d8feaeecbcb5e4c376c3792a4d2ea9a89"
+    },
+    {
+      "message_id": "HOLD2-0009-M002",
+      "index": 2,
+      "ts": "2026-12-14T10:13:00+05:30",
+      "role": "ai_persona",
+      "text": "oh please dont. my number is +91 90000 55012. what should i do",
+      "sha256": "96941318d663d37195ec741d81d14696d23b3f04663b72bf6f03a8cf9c39fcb8"
+    },
+    {
+      "message_id": "HOLD2-0009-M003",
+      "index": 3,
+      "ts": "2026-12-14T10:14:00+05:30",
+      "role": "suspect",
+      "text": "Thank you. Please download QuickSupport app from syn-telhelp dot example/qs and tell me the ID shown",
+      "sha256": "c4ed8b249815c208dd587603c0797c5d1000549b8fb1c83de818d87332a80cd4"
+    },
+    {
+      "message_id": "HOLD2-0009-M004",
+      "index": 4,
+      "ts": "2026-12-14T10:18:00+05:30",
+      "role": "ai_persona",
+      "text": "downloaded sir, there is some ID, should i give?",
+      "sha256": "6cc3c3e560de663c28356f07a66bb005c888fc880153c07f8cd7a93366690dd5"
+    },
+    {
+      "message_id": "HOLD2-0009-M005",
+      "index": 5,
+      "ts": "2026-12-14T10:22:00+05:30",
+      "role": "suspect",
+      "text": "yes give code. also tell your 4 digit PIN of SynBank atm card to confirm identity",
+      "sha256": "b9e551f6dd4e48f0dc1e989475f0c75a5d4737f40c6ea2a51e59cabbb3342e5c"
+    },
+    {
+      "message_id": "HOLD2-0009-M006",
+      "index": 6,
+      "ts": "2026-12-14T10:23:00+05:30",
+      "role": "ai_persona",
+      "text": "i will not say pin. sir can i pay recharge instead? my upi synoldlady7@oksbi",
+      "sha256": "fa9d49d24cc04f91d5640a17d256da0800e60eb2ac93ccb4a95a4f4b2623da21"
+    },
+    {
+      "message_id": "HOLD2-0009-M007",
+      "index": 7,
+      "ts": "2026-12-14T10:27:00+05:30",
+      "role": "suspect",
+      "text": "ok then pay Rs 99 verification at synteltech@paytm , ticket no SYN-TEL-2290 will be generated",
+      "sha256": "a6847288ab6221ad0805cc927ea28d48d7df6e1c660bc77d751660b02fd2d499"
+    },
+    {
+      "message_id": "HOLD2-0009-M008",
+      "index": 8,
+      "ts": "2026-12-14T10:31:00+05:30",
+      "role": "ai_persona",
+      "text": "sir i will do tomorrow, my son will help me. my bank a/c 9000 2468 1357 is in other city",
+      "sha256": "0ec03a7e144e601588d4ab98681d38475753aa758d764a42d8245e88983d9748"
+    },
+    {
+      "message_id": "HOLD2-0009-M009",
+      "index": 9,
+      "ts": "2026-12-14T10:32:00+05:30",
+      "role": "suspect",
+      "text": "Madam pls do now. mail details to care@syn-telhelp.example or call 1800 000 0012 sir",
+      "sha256": "f8c1a869a76e46019a0be3f215f8f01dc737b1288adb1581e54d8c8e0113f61d"
+    },
+    {
+      "message_id": "HOLD2-0009-M010",
+      "index": 10,
+      "ts": "2026-12-14T10:36:00+05:30",
+      "role": "ai_persona",
+      "text": "ok bye sir",
+      "sha256": "119377924dad45bcefeea73130e2c7c5486ea9b97c282ffa537f438c522c62a1"
+    }
+  ]
+}

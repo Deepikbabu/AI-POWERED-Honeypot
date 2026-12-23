@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0011",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 88123",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0011-M001",
+      "index": 1,
+      "ts": "2026-12-16T12:09:00+05:30",
+      "role": "suspect",
+      "text": "Mr Kumar your SynLoan Rs 4,500 is overdue 3 days. pay today or we send morphed photos to all contacts",
+      "sha256": "f927ff5d6a2b5b108d53d2a846304d97c0fd3767744dfa267113950d21396749"
+    },
+    {
+      "message_id": "HOLD2-0011-M002",
+      "index": 2,
+      "ts": "2026-12-16T12:13:00+05:30",
+      "role": "victim",
+      "text": "i took only 3000 only. app deducted fees already!! my phone IMEI 860123456789012 also locked",
+      "sha256": "dea11b4c2f88ddda89cdd6a45c33717ee377e3253d4490afa8b381be1e223fbc"
+    },
+    {
+      "message_id": "HOLD2-0011-M003",
+      "index": 3,
+      "ts": "2026-12-16T12:14:00+05:30",
+      "role": "suspect",
+      "text": "no excuses. pay Rs.7000 to synloanrec@oksbi. loan id SYNLN-30045 ok",
+      "sha256": "9a909c6a5da6628e83c6ba9cefec45d99817a0fb48e96d5d4b306a7dc632e4f8"
+    },
+    {
+      "message_id": "HOLD2-0011-M004",
+      "index": 4,
+      "ts": "2026-12-16T12:18:00+05:30",
+      "role": "victim",
+      "text": "ok ok i paid Rs 5,000 yesterday to different upi, check",
+      "sha256": "7726c23bf134e4a8efe6ba087e989e645ee1f96a4e9942c662ebdedf62682ddd"
+    },
+    {
+      "message_id": "HOLD2-0011-M005",
+      "index": 5,
+      "ts": "2026-12-16T12:22:00+05:30",
+      "role": "suspect",
+      "text": "we dont see. pay again. call legal dept 90000-88-123 now",
+      "sha256": "37a51d296775268c94b7d58aa830c3b6707b1755c41c3f334069a70eaeb960f4"
+    },
+    {
+      "message_id": "HOLD2-0011-M006",
+      "index": 6,
+      "ts": "2026-12-16T12:23:00+05:30",
+      "role": "victim",
+      "text": "i have paid. i will visit police. you are threatening me. is this your number +91 90000 88123?",
+      "sha256": "04825d3bcd56c776ce48f98c50d3e90cda136cfc29632dbee7f77889f689b2bb"
+    },
+    {
+      "message_id": "HOLD2-0011-M007",
+      "index": 7,
+      "ts": "2026-12-16T12:27:00+05:30",
+      "role": "suspect",
+      "text": "police wont help. transfer to a/c no. 9000 6677 8899 IFSC: SYNR0 667788 . last warning",
+      "sha256": "42fbe9f91459b6869b4f032acc19b2ffb09347464ccba9a2afd9fcec9de6e843"
+    },
+    {
+      "message_id": "HOLD2-0011-M008",
+      "index": 8,
+      "ts": "2026-12-16T12:31:00+05:30",
+      "role": "victim",
+      "text": "i am blocking and reporting. i dont know if my 5000 will be refunded",
+      "sha256": "11d3ba44fab5818c436e0d486558ee9fbb1e972e7fa9b2d28194497a0274bfd7"
+    },
+    {
+      "message_id": "HOLD2-0011-M009",
+      "index": 9,
+      "ts": "2026-12-16T12:32:00+05:30",
+      "role": "suspect",
+      "text": "ok last chance email proof to legal@syn-loanrecovery.example by 6 pm",
+      "sha256": "8017a6d2794c59ac56fca0e3d3c383cdccd191df5f09e76d5434bd13efef6185"
+    },
+    {
+      "message_id": "HOLD2-0011-M010",
+      "index": 10,
+      "ts": "2026-12-16T12:36:00+05:30",
+      "role": "victim",
+      "text": "no. my bike TN09AB1234 not mortgage, and my email is not user@localhost type, stop",
+      "sha256": "552cc85d93f29de86cbaecc1e5e2a16f37aff088d83689761b117070fe03ab5d"
+    }
+  ]
+}

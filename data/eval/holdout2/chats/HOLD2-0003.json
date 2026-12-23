@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0003",
+  "platform": "whatsapp",
+  "suspect_account": "+91 90000 33410",
+  "case_id": null,
+  "language": "tanglish",
+  "synthetic": true,
+  "kind": "honeypot",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0003-M001",
+      "index": 1,
+      "ts": "2026-12-17T12:09:00+05:30",
+      "role": "suspect",
+      "text": "sir instant loan approved 50k!! download SynCash v2.4.1.8 app apk https://syn-cashloan.example/app.apk?fbclid=IwAR9x no cibil check",
+      "sha256": "df3b674f6e69d88037e6477c9c6b8542521a3ebd82fd7bc335c0d72ec5dec09d"
+    },
+    {
+      "message_id": "HOLD2-0003-M002",
+      "index": 2,
+      "ts": "2026-12-17T12:13:00+05:30",
+      "role": "ai_persona",
+      "text": "ok sir, enna process? en number 9000012345 la otp varum ah",
+      "sha256": "497b854f20fa263ca07a6b2c75ad051d56347f6bc7013c27867d8e0e271f0124"
+    },
+    {
+      "message_id": "HOLD2-0003-M003",
+      "index": 3,
+      "ts": "2026-12-17T12:14:00+05:30",
+      "role": "suspect",
+      "text": "yes sir varum. loan id SYNL-77Q-905 nu note pannunga. processing fee Rs 1,999 anuppunga",
+      "sha256": "9f1cacbc074ab00ccae4084610d9a67e8089ca7af34467c9f2eaf994fad536f9"
+    },
+    {
+      "message_id": "HOLD2-0003-M004",
+      "index": 4,
+      "ts": "2026-12-17T12:18:00+05:30",
+      "role": "ai_persona",
+      "text": "fee eppadi anupurathu? gpay la panren, en upi synpersona01@okaxis",
+      "sha256": "39ed29d9e1c599a6dba8f4efc61b65c5d65e491f0ee036d283811db3e1466755"
+    },
+    {
+      "message_id": "HOLD2-0003-M005",
+      "index": 5,
+      "ts": "2026-12-17T12:22:00+05:30",
+      "role": "suspect",
+      "text": "UPI id: syncash99 at ybl pay panunga.. or acct 9000 5566 7788 ifsc SYNR0 556677",
+      "sha256": "9cab2398f29b675cea7717c808197e28acea39f7237fccdfbc5142b3800f2abd"
+    },
+    {
+      "message_id": "HOLD2-0003-M006",
+      "index": 6,
+      "ts": "2026-12-17T12:23:00+05:30",
+      "role": "ai_persona",
+      "text": "ok sir fee anupidren. loan amount evlo?",
+      "sha256": "72c6e9fa5e1814ecffc0ca961d2387f257ee7364a3376a9f3592f6cf8ca5b305"
+    },
+    {
+      "message_id": "HOLD2-0003-M007",
+      "index": 7,
+      "ts": "2026-12-17T12:27:00+05:30",
+      "role": "suspect",
+      "text": "50 k sir. but first 1.2L security deposit also needed, RBI rule 🙏",
+      "sha256": "c1af2027cc4f7fb475760ac38c540a844e811272f5b7aa4157a43de9bc183602"
+    },
+    {
+      "message_id": "HOLD2-0003-M008",
+      "index": 8,
+      "ts": "2026-12-17T12:31:00+05:30",
+      "role": "ai_persona",
+      "text": "athu romba athigam sir. en account la 9000 4040 2020 iruku, athula anupunga",
+      "sha256": "209aa93fdf6818a2157185008f67bc0fd20bc44a2d86437d16bd432a7342ae19"
+    },
+    {
+      "message_id": "HOLD2-0003-M009",
+      "index": 9,
+      "ts": "2026-12-17T12:32:00+05:30",
+      "role": "suspect",
+      "text": "no sir you pay us. send screenshot. Telegram @syn_cashhelp_01 support",
+      "sha256": "5e4e28286ef371e185c95ea24c03252d4f0d10b41a6b75ebcb9db90c30012112"
+    },
+    {
+      "message_id": "HOLD2-0003-M010",
+      "index": 10,
+      "ts": "2026-12-17T12:36:00+05:30",
+      "role": "ai_persona",
+      "text": "ok sir seri, naalaiku pesalam @ 6pm",
+      "sha256": "bbd6ad682b2a8925a18fb22c8f13bcea9481c48f512492183d400c6a5de14e5f"
+    }
+  ]
+}

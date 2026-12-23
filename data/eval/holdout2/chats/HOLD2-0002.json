@@ -1,0 +1,92 @@
+{
+  "conversation_id": "HOLD2-0002",
+  "platform": "sms",
+  "suspect_account": "+91 90000 21877",
+  "case_id": null,
+  "language": "en",
+  "synthetic": true,
+  "kind": "complaint_style",
+  "authored_by": "blind sub-agent (no access to the extraction code)",
+  "messages": [
+    {
+      "message_id": "HOLD2-0002-M001",
+      "index": 1,
+      "ts": "2026-12-16T11:09:00+05:30",
+      "role": "suspect",
+      "text": "Dear customer your SynBank a/c will be BLOCKED today. Update KYC now: syn-bankkyc[dot]example/update?utm_source=sms&id=88 or call 90000-21877",
+      "sha256": "b6085842f088872361c49679d97d3ae10bf8d8f729c1f0039fcf768ad325cfbf"
+    },
+    {
+      "message_id": "HOLD2-0002-M002",
+      "index": 2,
+      "ts": "2026-12-16T11:13:00+05:30",
+      "role": "victim",
+      "text": "is this real? i got kyc mail also from support@syn-bankkyc.example",
+      "sha256": "e59dc2cf20a17ec05528d4272b76970dde5fec79d034159ec2e1428ef524c77b"
+    },
+    {
+      "message_id": "HOLD2-0002-M003",
+      "index": 3,
+      "ts": "2026-12-16T11:14:00+05:30",
+      "role": "suspect",
+      "text": "yes sir real. KYC ref no KYC/2026/4471 . share card number and OTP to verify",
+      "sha256": "5a9097fd6bfae15d7dddbb360eb2f3d4d37d74de63fd0f5a38cb87cbd768bef5"
+    },
+    {
+      "message_id": "HOLD2-0002-M004",
+      "index": 4,
+      "ts": "2026-12-16T11:18:00+05:30",
+      "role": "victim",
+      "text": "i dont share otp. my friend lost 15000 last month to same type fraud",
+      "sha256": "18afae37d88e772a901ecf7e1518577236209fdb076331d609380cafb10a799d"
+    },
+    {
+      "message_id": "HOLD2-0002-M005",
+      "index": 5,
+      "ts": "2026-12-16T11:22:00+05:30",
+      "role": "suspect",
+      "text": "no problem sir, verification fee only Rs 10 to a/c 9000 1234",
+      "sha256": "1f99c0bb27821caedef86419ee0fb180c0e39115f41c07f93eb0f6756c12e286"
+    },
+    {
+      "message_id": "HOLD2-0002-M006",
+      "index": 6,
+      "ts": "2026-12-16T11:23:00+05:30",
+      "role": "suspect",
+      "text": "567 ifsc synr0 004512 . do fast",
+      "sha256": "98ef49474d37c484cfaa48d6cbe4935e25ed90f1dacc94a00a73841f9c53f7fb"
+    },
+    {
+      "message_id": "HOLD2-0002-M007",
+      "index": 7,
+      "ts": "2026-12-16T11:27:00+05:30",
+      "role": "victim",
+      "text": "sent Rs 10 done. now what",
+      "sha256": "17b023a25ed96bc1e7db89c0fe907d14abf1814f5c5ef7b0bee6ffc246f4b222"
+    },
+    {
+      "message_id": "HOLD2-0002-M008",
+      "index": 8,
+      "ts": "2026-12-16T11:31:00+05:30",
+      "role": "suspect",
+      "text": "now ur account verified. also pay Rs.2,500 processing",
+      "sha256": "6ddb11ccbd261eee979b5c7342b159c1d6dfbdfdfd23645ae42f2c8c5d46d418"
+    },
+    {
+      "message_id": "HOLD2-0002-M009",
+      "index": 9,
+      "ts": "2026-12-16T11:32:00+05:30",
+      "role": "victim",
+      "text": "paid. total i have sent 2510 only. now my app shows nothing",
+      "sha256": "dded5c6ac1167be3f95f8e82ed4b5af814158174c63339573e54d4d649c2bfc1"
+    },
+    {
+      "message_id": "HOLD2-0002-M010",
+      "index": 10,
+      "ts": "2026-12-16T11:36:00+05:30",
+      "role": "victim",
+      "text": "this is not bank number right?? i will go branch. will mail the manager @ home, not some yourname@domain thing",
+      "sha256": "8f5511ec224c2a1a8fbed343661d75c563f1e88e559fca479cab09634488bd5e"
+    }
+  ]
+}
