@@ -6,3 +6,17 @@ dist/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+web/node_modules/
+web/dist/
+.venv/
+venv/
+.uv-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pkl
+*.gguf
+*.safetensors
+data/store/
+results/
+!results/examples/
