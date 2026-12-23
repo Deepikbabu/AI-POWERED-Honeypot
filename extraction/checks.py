@@ -305,8 +305,15 @@ def rule_outcome(conv: dict, hits: list[Hit], secrets: list[SecretSpan]) -> Outc
     msg = next(m for m in conv["messages"] if m["index"] == loss["index"])
     spans = [(s.start, s.end) for s in secrets if s.index == msg["index"]]
     lo, hi = max(0, loss["start"] - 20), min(len(msg["text"]), loss["end"] + 60)
-    return Outcome(money_lost=True, amount_inr=loss["amount_inr"], message_id=msg["message_id"], index=msg["index"],
-                   evidence=redact_text(msg["text"][lo:hi].strip(), spans, offset=lo), decided_by="rule")
+    out = Outcome(money_lost=True, amount_inr=loss["amount_inr"], message_id=msg["message_id"], index=msg["index"],
+                  evidence=redact_text(msg["text"][lo:hi].strip(), spans, offset=lo), decided_by="rule")
+    if loss.get("amount_index") is not None:            # the amount was named in the previous victim message
+        amsg = next(m for m in conv["messages"] if m["index"] == loss["amount_index"])
+        aspans = [(s.start, s.end) for s in secrets if s.index == amsg["index"]]
+        alo, ahi = max(0, loss["amount_start"] - 20), min(len(amsg["text"]), loss["amount_end"] + 20)
+        out.amount_message_id, out.amount_index = amsg["message_id"], amsg["index"]
+        out.amount_evidence = redact_text(amsg["text"][alo:ahi].strip(), aspans, offset=alo)
+    return out
 
 
 def _outcome(c: _Ctx, raw) -> None:
@@ -412,4 +419,6 @@ def verify_result(conv: dict, result) -> list[str]:
     o = result.outcome
     if o.index is not None:
         check("outcome", o.index, o.message_id or "", o.evidence)
+    if o.amount_index is not None:
+        check("outcome amount", o.amount_index, o.amount_message_id or "", o.amount_evidence)
     return problems

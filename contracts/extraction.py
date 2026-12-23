@@ -90,6 +90,10 @@ class Outcome(BaseModel):
     index: int | None = None
     decided_by: Literal["rule", "llm", "none"] = "none"
     conflict: str | None = None                # set when the model disagreed with the rule
+    # set only when the loss phrase has no amount of its own and the amount comes from the previous victim message
+    amount_message_id: str | None = None
+    amount_index: int | None = None
+    amount_evidence: str | None = None
 
 
 class Summary(BaseModel):

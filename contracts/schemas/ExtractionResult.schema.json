@@ -321,6 +321,42 @@
           ],
           "default": null,
           "title": "Conflict"
+        },
+        "amount_message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Message Id"
+        },
+        "amount_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Index"
+        },
+        "amount_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Evidence"
         }
       },
       "title": "Outcome",
@@ -516,7 +552,10 @@
         "message_id": null,
         "index": null,
         "decided_by": "none",
-        "conflict": null
+        "conflict": null,
+        "amount_message_id": null,
+        "amount_index": null,
+        "amount_evidence": null
       }
     },
     "summary": {

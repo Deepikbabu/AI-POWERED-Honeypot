@@ -15,6 +15,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
+from extraction.loss import find_loss
 from extraction.tamil_numbers import parse_amounts as parse_tamil_amounts
 from extraction.validators import fold_digits, normalize_url, validate_identifier
 
@@ -144,7 +145,13 @@ def _money_near(scan: str, start: int, end: int) -> bool:
 # a bare 3-7 digit number right next to a word for sending money: "send 12000", "12000 அனுப்புங்க"
 _BARE_BEFORE = re.compile(r"(?i)(?:\bsend|\bsent|\bpay|\bpaid|\btransfer(?:red)?|\bdeposit(?:ed)?|\bfee|\bcharges?|\bamount|\bkattu\w*)\W{0,3}$")
 _BARE_AFTER = re.compile(r"^\s{0,2}(?:அனுப்ப|கட்ட|செலுத்த|போட்ட|bhej|kattu)")
-_BARE_NOT_MONEY_AFTER = re.compile(r"(?i)^\s*(?:%|am\b|pm\b|days?\b|hrs?\b|hours?\b|min\w*\b|people\b|members\b|items\b|pcs\b|kg\b|gb\b|mb\b|km\b|times\b)")
+# a number followed by one of these is a count of people, things or units, not money ("25,000 soldiers", "5000 people")
+_COUNT_NOUN = (r"%|am\b|pm\b|days?\b|hrs?\b|hours?\b|min\w*\b|people\b|persons?\b|members?\b|items?\b|pcs\b|kg\b|gb\b|mb\b|km\b|"
+               r"miles?\b|times\b|years?\b|soldiers?\b|troops?\b|personnel\b|men\b|women\b|students?\b|employees?\b|"
+               r"workers?\b|passengers?\b|visitors?\b|users?\b|votes?\b|verses?\b|residents?\b|fans?\b|followers?\b|"
+               r"subscribers?\b|views?\b|likes?\b|copies\b|units?\b|pieces?\b|casualt\w+\b|victims?\b|deaths?\b|"
+               r"prisoners?\b|refugees?\b|families\b|households?\b|inhabitants?\b|civilians?\b|crore\s+(?:passengers|people|users)\b")
+_BARE_NOT_MONEY_AFTER = re.compile(r"(?i)^\s*(?:" + _COUNT_NOUN + r")")
 _BARE_NOT_MONEY_BEFORE = re.compile(r"(?i)(?:\bno\.?|number|\bid|code|otp|pin|ref|order|ticket|case|#)\s*$")
 _BARE_AMOUNT_RE = re.compile(r"(?<![\w.:/,\-$£€])(\d{4,7})(?![\w.:/,\-]\d|\w)")
 _TAMIL_NUM = {"ஒன்று": 1, "இரண்டு": 2, "மூன்று": 3, "நான்கு": 4, "ஐந்து": 5, "ஆறு": 6, "ஏழு": 7,
@@ -152,11 +159,41 @@ _TAMIL_NUM = {"ஒன்று": 1, "இரண்டு": 2, "மூன்று
 _TAMIL_MULT = {"ஆயிரம்": 1_000, "லட்சம்": 100_000, "கோடி": 10_000_000}
 _AMOUNT_TAMIL_RE = re.compile(
     r"(" + "|".join(_TAMIL_NUM) + r")\s+(" + "|".join(_TAMIL_MULT) + r")(?:\s+ரூபாய்)?")
+# A reference (ticket, case, order, tracking, loan, KYC, application ... number) is read only when a context word sits in
+# front of it. "Strong" words are references on their own; "weak" words ("loan 500000" is an amount, not a reference)
+# also need a filler such as "no", "id", "#" or ":" before a digits-only code.
+_REF_STRONG = (r"ref(?:erence)?|ticket|tkt|case|complaint|order|txn|transaction|booking|tracking|awb|consignment|docket|"
+               r"pnr|ack(?:nowledg(?:e)?ment)?|grievance|வழக்கு|புகார்|டிக்கெட்|ஆர்டர்")
+_REF_WEAK = (r"loan|application|kyc|policy|claim|request|token|invoice|receipt|enquiry|inquiry|shipment|parcel|"
+             r"பதிவு|குறிப்பு|எண்")
+_REF_FILLER = r"(?:no\b\.?|num(?:ber)?\b|nu\b|id\b|ref(?:erence)?\b|code\b|எண்|நம்பர்|[#:=\-–])"
 _REF_KEYWORD_RE = re.compile(
-    r"(?i)\b(?:ticket|ref(?:erence)?|case|complaint|order|txn|transaction|booking)\b\s*(?:no\.?|number|id|#)?\s*[:#]?\s*"
-    r"([A-Z0-9][A-Z0-9\-]{3,19})\b")
+    r"(?i)(?<![A-Za-z0-9_])(?:(?P<strong>" + _REF_STRONG + r")|(?P<weak>" + _REF_WEAK + r"))(?![A-Za-z])"
+    r"(?P<fill>(?:\s*" + _REF_FILLER + r"){0,3})\s*"
+    r"(?P<code>[A-Za-z0-9]+(?:(?:[/\-_]|(?<=\d)\.(?=\d))[A-Za-z0-9]+)*)")
+_REF_DOMAIN_END = re.compile(r"(?i)\.(?:com|in|net|org|co|example|io|app|xyz|top|info|biz|me|link|site|online|shop|store|apk)$")
+# "Rs2000", "Rs5Lac", "5k": an amount stuck to the context word ("request Rs2000", "Claim Rs85,000"), not a reference
+_REF_AMOUNT_SHAPE = re.compile(r"(?i)^(?:rs|inr|rupees?|usd|us)\.?\d|^\d+(?:\.\d+)?(?:k|l|lac|lacs|lakh|lakhs|cr|crore|crores)$")
+_REF_DATE = re.compile(r"^\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}$|^\d{4}[/\-.]\d{1,2}[/\-.]\d{1,2}$")
+
+
+def _reference_ok(code: str, strong: bool, filled: bool) -> bool:
+    """Is this code a plausible reference number? (a context word was already found in front of it)"""
+    if not 4 <= len(code) <= 30 or not re.search(r"\d", code):
+        return False
+    if _REF_DOMAIN_END.search(code) or _REF_DATE.match(code) or _REF_AMOUNT_SHAPE.match(code):
+        return False
+    has_letter = bool(re.search(r"[A-Za-z]", code))
+    if not has_letter:
+        digits = re.sub(r"\D", "", code)
+        if code.isdigit():
+            if len(digits) < 6 or (len(digits) == 4 and 1900 <= int(digits) <= 2100):
+                return False
+            return strong or filled                       # "loan 500000" is an amount; "loan no 500000" is a reference
+        return len(digits) >= 5 and (strong or filled)     # 2026/4471 style: digits with separators
+    return strong or filled or bool(re.search(r"[A-Za-z]", code) and re.search(r"\d", code))
 _REF_WORDS = re.compile(r"(?i)\b(?:ticket|ref(?:erence)?|case|note|id|order|txn|transaction|complaint|fir|ack(?:nowledg\w*)?|booking|token|application|claim|request|file)\b")
-_REF_CODE_RE = re.compile(r"\b[A-Z]{2,6}-\d{2,6}(?:-\d{2,4})?\b")
+_REF_CODE_RE = re.compile(r"\b[A-Z]{2,6}[/\-]\d{2,6}(?:[/\-]\d{2,4})?\b")
 _APP_NAMED_RE = re.compile(r"(?:செயலி|\bapp\s+called|\bapp\s+named|\bapplication\s+called)\s+([A-Z][A-Za-z0-9]{3,24})\b")
 _APK_RE = re.compile(r"(?i)([A-Za-z0-9_\-]{3,40})\.apk\b")
 # file names that say nothing about which app it is ("app.apk", "install.apk"): not reported as an app name
@@ -180,26 +217,6 @@ _CARD_WORD = re.compile(r"(?i)\bcards?\b|கார்டு|கார்ட்|�
 _CARD_RE = re.compile(r"(?<![\w\-])(?:\d[ \-]?){13,19}(?![\w\-])")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ \-]?\d{4}[ \-]?\d{4}(?!\d)")
-
-# phrases that state a loss that already happened (victim side), English / Tamil / Tanglish
-_LOSS_RES = [
-    re.compile(r"(?i)\b(?:i|we)\b[^.!?\n]{0,30}?\b(?:transferred|sent|paid|deposited|lost|wired|remitted)\b"),
-    re.compile(r"(?i)\b(?:is|was|are|were|got)\s+gone\b"),
-    re.compile(r"(?i)\bdebit(?:ed)?\b"),
-    re.compile(r"(?i)\b(?:anuppi(?:tt|t)en|anupinen|pannitten|panninen|kattitten|kattinen|senditten|ilandhuten|ilanthuten)\b"),
-    re.compile(r"அனுப்பிவிட்டேன்|அனுப்பினேன்|செலுத்தினேன்|செலுத்திவிட்டேன்|இழந்தேன்|இழந்துவிட்டேன்"),
-]
-_LOSS_NEGATION = re.compile(r"(?i)\b(?:not|never|won'?t|didn'?t|haven'?t|no)\b|மாட்டேன்|இல்லை|pannala|anuppala")
-
-
-def _negated(text: str, m: re.Match) -> bool:
-    """True if the loss phrase is negated ("I will not send ..."). Looks only inside the same sentence."""
-    seg = text[m.start():m.end() + 20]
-    cut = re.search(r"[.!?\n]", seg[m.end() - m.start():])
-    if cut:
-        seg = seg[:m.end() - m.start() + cut.start()]
-    return bool(_LOSS_NEGATION.search(seg))
-
 
 # ---- scanning ------------------------------------------------------------------------
 
@@ -508,18 +525,20 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
     for m in _AMOUNT_K_RE.finditer(scan):
-        if m.group(1) == "401" or not _money_near(scan, m.start(), m.end()):
+        if m.group(1) == "401" or not _money_near(scan, m.start(), m.end()) or _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 16]):
             continue                          # "401k" is a US retirement plan; "4K video" is a resolution
         val = _amount_value(m.group(1), "k")
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
     for m in _AMOUNT_L_RE.finditer(scan):
-        if not _money_near(scan, m.start(), m.end()):
+        if not _money_near(scan, m.start(), m.end()) or _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 16]):
             continue                          # "5L" is also five litres
         val = _amount_value(m.group(1), "l")
         if val is not None:
             hits.append(_make_hit("amount", (m.start(), m.end()), message, sha, normalized=str(val)))
     for m in _AMOUNT_GROUPED_RE.finditer(scan):
+        if _BARE_NOT_MONEY_AFTER.search(scan[m.end():m.end() + 16]):
+            continue                          # "25,000 soldiers", "9,000 verses": a count of things, not money
         if not re.search(r",\d{2},", m.group(1)) and not _money_near(scan, m.start(), m.end()):
             continue                          # "population 2,356,000", "8,840 m": a plain count, not money
         hits.append(_make_hit("amount", (m.start(1), m.end(1)), message, sha, normalized=str(int(m.group(1).replace(",", ""))),
@@ -539,10 +558,17 @@ def extract_message(message: dict) -> tuple[list[Hit], list[SecretSpan]]:
 
     # -- references --------------------------------------------------------------------------
     for m in _REF_KEYWORD_RE.finditer(scan):
-        val = m.group(1)
-        if re.search(r"\d", val) and len(val) >= 4:
-            hits.append(_make_hit("reference", (m.start(1), m.end(1)), message, sha, normalized=val.upper(),
-                                  validation="unchecked"))
+        code = m.group("code")
+        if scan[m.end():m.end() + 1] == "@" or scan[max(0, m.start("code") - 1):m.start("code")] == "@":
+            continue                              # part of an e-mail address or UPI ID
+        if re.match(r"\.[A-Za-z]", scan[m.end():m.end() + 2]):
+            continue                              # "syn-shop2.example": the code is the start of a host name
+        if re.match(r",\d{2,3}\b", scan[m.end():m.end() + 4]):
+            continue                              # "Rs85,000": the number goes on, so this is an amount
+        if not _reference_ok(code, bool(m.group("strong")), bool(m.group("fill").strip())):
+            continue
+        hits.append(_make_hit("reference", (m.start("code"), m.end("code")), message, sha, normalized=code.upper(),
+                              validation="unchecked"))
     for m in _REF_CODE_RE.finditer(scan):
         around = scan[max(0, m.start() - 40):m.end() + 25]
         if not _REF_WORDS.search(around):
@@ -728,24 +754,7 @@ def extract_conversation(conv: dict) -> tuple[list[Hit], list[SecretSpan]]:
 def loss_statement(conv: dict, hits: list[Hit]) -> dict | None:
     """If a victim message states a completed loss AND names an amount, return the evidence.
 
-    Rule-based on purpose: the model is not trusted to decide this. Negations ("I will not send more")
-    never count.
+    Rule-based on purpose: the model is not trusted to decide this. The phrase families, the negation / future /
+    question rules and the amount lookup live in `extraction/loss.py`.
     """
-    best: dict | None = None
-    for msg in conv["messages"]:
-        if msg["role"] != "victim":
-            continue
-        text = fold_digits(msg["text"])
-        amounts = [h for h in hits if h.type == "amount" and h.message_id == msg["message_id"]]
-        if not amounts:
-            continue
-        for rx in _LOSS_RES:
-            for m in rx.finditer(text):
-                if _negated(text, m):
-                    continue
-                nearest = min(amounts, key=lambda a: min(abs(a.start - m.end()), abs(a.end - m.start())))
-                cand = {"index": msg["index"], "message_id": msg["message_id"],
-                        "amount_inr": int(nearest.normalized), "start": m.start(), "end": m.end()}
-                if best is None or cand["amount_inr"] > best["amount_inr"]:
-                    best = cand
-    return best
+    return find_loss(conv, hits)
