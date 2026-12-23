@@ -15,6 +15,7 @@ from api.main import create_app  # noqa: E402
 from scripts.seed_data import seed  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
+BOT_TOKEN = "test-only-bot-token"           # synthetic; never a real secret
 INV, INV2, SUP, ADM = "OFF-INV-01", "OFF-INV-02", "OFF-SUP-01", "OFF-ADM-01"
 
 
@@ -37,9 +38,9 @@ def clock():
 def make_client(tmp_path, clock, allow_self_approval=False):
     store_dir = tmp_path / "store"
     seed(store_dir)
-    settings = Settings(store_dir=store_dir, allow_self_approval=allow_self_approval)
+    settings = Settings(store_dir=store_dir, allow_self_approval=allow_self_approval, bot_service_token=BOT_TOKEN)
     app = create_app(settings, clock)
-    return TestClient(app), app.state.service
+    return TestClient(app, headers={"X-Service-Token": BOT_TOKEN}), app.state.service
 
 
 @pytest.fixture()

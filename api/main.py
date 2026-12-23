@@ -12,9 +12,11 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from contracts.models import FraudCategory, IdentifierType, Objective, Platform
+from correlation.links import LinkError
 from store.jsonl import JsonlStore
 
 from .config import Settings, load_config
+from .corr_service import check_service_token
 from .service import Service, ServiceError
 
 
@@ -89,6 +91,43 @@ class DismissIn(BaseModel):
     reason: str
 
 
+class ExtractionRunIn(BaseModel):
+    conversation_id: str
+    mode: Literal["rules_only", "full"] = "rules_only"
+
+
+class NotRelatedIn(BaseModel):
+    record_id: str
+    reason: str
+
+
+class GroupDecisionIn(BaseModel):
+    decision: Literal["correct", "not_correct"]
+    reason: str = ""
+    not_related: list[NotRelatedIn] = Field(default_factory=list)
+
+
+class MemberIn(BaseModel):
+    reason: str
+
+
+class SendIn(BaseModel):
+    group_ids: list[str] = Field(default_factory=list)
+    link_ids: list[str] = Field(default_factory=list)       # accepted as another name for group_ids
+
+
+class GroupApprovalIn(BaseModel):
+    decision: Literal["approve", "send_back"]
+    remarks: str = ""
+
+
+class RunLinksIn(BaseModel):
+    kind: Literal["past", "web"] = "past"
+    conversation_id: str | None = None
+    case_id: str | None = None
+    complaint_id: str | None = None
+
+
 class CheckIn(BaseModel):
     plan_id: str
     platform: str
@@ -101,6 +140,10 @@ def create_app(settings: Settings | None = None, clock: Callable[[], datetime] |
     svc = Service(JsonlStore(settings.store_dir), settings, load_config(settings.config_dir), clock)
     app = FastAPI(title="AI-Powered Honeypot API", version="0.1.0")
     app.state.service = svc
+
+    @app.exception_handler(LinkError)
+    async def _link_error(_: Request, exc: LinkError):
+        return JSONResponse(status_code=exc.status, content={"detail": exc.message})
 
     @app.exception_handler(ServiceError)
     async def _service_error(_: Request, exc: ServiceError):
@@ -212,13 +255,73 @@ def create_app(settings: Settings | None = None, clock: Callable[[], datetime] |
         return plan_view(svc.revoke_plan(me(x_officer_id), plan_id, body.remarks))
 
     # ---------------------------------------------------------------- hand-off to the conversation bot
+    def bot_only(token: str | None):
+        denied = check_service_token(svc.settings.bot_service_token, token)
+        if denied:
+            raise ServiceError(*denied)
+
     @app.get("/api/engagements/active")
-    def active():
+    def active(x_service_token: str | None = Header(None)):
+        bot_only(x_service_token)
         return svc.active_engagements()
 
     @app.post("/api/engagements/check")
-    def check(body: CheckIn):
+    def check(body: CheckIn, x_service_token: str | None = Header(None)):
+        bot_only(x_service_token)
         return svc.check_engagement(body.plan_id, body.platform, body.account, body.direction)
+
+    # ---------------------------------------------------------------- extraction ("Details found")
+    @app.post("/api/extraction/run")
+    def run_extraction_route(body: ExtractionRunIn, x_officer_id: str | None = Header(None)):
+        return svc.corr.run_extraction(me(x_officer_id), body.conversation_id, body.mode)
+
+    @app.get("/api/extraction/{conversation_id}")
+    def get_extraction(conversation_id: str, x_officer_id: str | None = Header(None)):
+        me(x_officer_id)
+        return svc.corr.get_extraction(conversation_id)
+
+    # ---------------------------------------------------------------- links: one GROUP per shared value
+    @app.get("/api/links")
+    def list_links(kind: Literal["past", "live", "web"] | None = None, q: str | None = None,
+                   x_officer_id: str | None = Header(None)):
+        me(x_officer_id)
+        return [dump(g) for g in svc.corr.list_groups(kind, q)]
+
+    @app.post("/api/links/run")
+    def run_links(body: RunLinksIn, x_officer_id: str | None = Header(None)):
+        target = {k: v for k, v in body.model_dump().items() if k != "kind"}
+        return [dump(g) for g in svc.corr.run_links(me(x_officer_id), body.kind, **target)]
+
+    @app.post("/api/links/send-for-approval")
+    def send_for_approval(body: SendIn, x_officer_id: str | None = Header(None)):
+        ids = list(dict.fromkeys(body.group_ids + body.link_ids))
+        if not ids:
+            raise ServiceError(422, "Please choose at least one group to send.")
+        return [dump(g) for g in svc.engine.groups.send_for_approval(ids, me(x_officer_id))]
+
+    @app.get("/api/links/{group_id}")
+    def link_detail(group_id: str, x_officer_id: str | None = Header(None)):
+        me(x_officer_id)
+        return svc.corr.group_detail(group_id)
+
+    @app.post("/api/links/{group_id}/decision")
+    def group_decision(group_id: str, body: GroupDecisionIn, x_officer_id: str | None = Header(None)):
+        return dump(svc.engine.groups.decide(group_id, me(x_officer_id), body.decision, body.reason,
+                                             [n.model_dump() for n in body.not_related]))
+
+    @app.post("/api/links/{group_id}/members/{record_id}/not-related")
+    def member_not_related(group_id: str, record_id: str, body: MemberIn, x_officer_id: str | None = Header(None)):
+        return dump(svc.engine.groups.mark_not_related(group_id, me(x_officer_id), record_id, body.reason))
+
+    @app.post("/api/links/{group_id}/approval")
+    def group_approval(group_id: str, body: GroupApprovalIn, x_officer_id: str | None = Header(None)):
+        return dump(svc.engine.groups.approval(group_id, me(x_officer_id), body.decision, body.remarks))
+
+    # ---------------------------------------------------------------- reports
+    @app.get("/api/reports/{case_id}/evidence")
+    def report_evidence(case_id: str, x_officer_id: str | None = Header(None)):
+        me(x_officer_id)
+        return dump(svc.engine.groups.build_report_evidence(case_id))
 
     # ---------------------------------------------------------------- audit
     @app.get("/api/audit")

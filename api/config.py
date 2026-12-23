@@ -16,6 +16,9 @@ class Settings:
     config_dir: Path = field(default_factory=lambda: ROOT / "config")
     # Demo switch: lets an investigator approve their OWN plan. Default off. Every use is audit-flagged.
     allow_self_approval: bool = field(default_factory=lambda: os.environ.get("ALLOW_SELF_APPROVAL", "false").lower() == "true")
+    # Secret shared with the conversation bot (header X-Service-Token). Not set = the bot endpoints refuse everyone.
+    bot_service_token: str | None = field(default_factory=lambda: os.environ.get("BOT_SERVICE_TOKEN") or None)
+    conversation_dir: Path = field(default_factory=lambda: Path(os.environ.get("HONEYPOT_CONVERSATION_DIR", ROOT / "data" / "synthetic" / "conversations")))
 
 
 @dataclass

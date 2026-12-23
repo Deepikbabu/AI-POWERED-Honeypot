@@ -12,11 +12,13 @@ from typing import Callable
 
 from contracts.models import (AuditEntry, CaseRecord, EngagementPlan, IntakeCheck, IntakeDecision,
                               Officer, RelatedRef, SuspectLead)
+from correlation.engine import CorrelationEngine
 from correlation.intake import run_intake
 from extraction.validators import validate_identifier
 from store.base import Store
 
 from .config import ConfigData, Settings
+from .corr_service import CorrService
 
 log = logging.getLogger("honeypot.service")
 
@@ -46,6 +48,9 @@ class Service:
                  clock: Callable[[], datetime] | None = None):
         self.store, self.settings, self.config = store, settings, config
         self.now = clock or (lambda: datetime.now(timezone.utc))
+        self.engine = CorrelationEngine(store, config.common_domains, clock=self.now,
+                                        allow_self_approval=settings.allow_self_approval)
+        self.corr = CorrService(store, self.engine, settings.conversation_dir, self.audit)
 
     # ------------------------------------------------------------------ officers / audit
     def officer(self, officer_id: str | None) -> Officer:
