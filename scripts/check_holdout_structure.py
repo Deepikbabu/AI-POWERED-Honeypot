@@ -3,7 +3,7 @@
 It prints file ids and the KIND of problem, never message text or identifier values, so the hold-out can be
 checked without anyone reading it. It does not import or run any extraction code.
 
-  python scripts/check_holdout_structure.py
+  python scripts/check_holdout_structure.py [--holdout2]
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 HOLD = Path(__file__).resolve().parent.parent / "data" / "eval" / "holdout"
+PREFIX = "HOLD"
 PLATFORMS = {"whatsapp", "telegram", "instagram", "sms", "website"}
 LANGS = {"en", "ta", "tanglish"}
 ROLES = {"suspect", "ai_persona", "victim", "officer"}
@@ -47,10 +48,13 @@ def synthetic_ok(t: str, n) -> bool:
 
 
 def main() -> int:
+    global HOLD, PREFIX
+    if "--holdout2" in sys.argv:                 # the second blind set: data/eval/holdout2, ids HOLD2-0001 ...
+        HOLD, PREFIX = HOLD.parent / "holdout2", "HOLD2"
     problems: list[str] = []
     chats, golds = {}, {}
     for kind, store in (("chats", chats), ("gold", golds)):
-        for p in sorted((HOLD / kind).glob("HOLD-*.json")):
+        for p in sorted((HOLD / kind).glob(f"{PREFIX}-*.json")):
             try:
                 store[p.stem] = json.loads(p.read_text(encoding="utf-8"))
             except Exception as e:  # noqa: BLE001

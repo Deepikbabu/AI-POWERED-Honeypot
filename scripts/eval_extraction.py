@@ -34,6 +34,7 @@ from extraction.pipeline import CONVERSATIONS, load_conversation, run_extraction
 from extraction.validators import fold_digits  # noqa: E402
 
 GOLD_DIR = ROOT / "data" / "eval" / "gold"
+HOLDOUT2_DIR = ROOT / "data" / "eval" / "holdout2"   # second blind set (written after the first round of fixes)
 HOLDOUT_DIR = ROOT / "data" / "eval" / "holdout"   # blind set: chats/ and gold/ written without seeing the rules
 RESULTS_DIR = ROOT / "results" / "extraction"
 TARGETS = {"recall": 0.95, "precision": 0.90}
@@ -249,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm", choices=["ollama", "fake"], default="ollama", help="with --full: real Ollama or saved fixtures")
     ap.add_argument("--model", help="override the model name in config/llm.yaml")
     ap.add_argument("--holdout", action="store_true", help="score data/eval/holdout (blind set) instead of the tuning set")
+    ap.add_argument("--holdout2", action="store_true", help="score data/eval/holdout2 (the second blind set). Run it ONCE; see its README")
     ap.add_argument("--only", nargs="*", help="conversation ids to run (default: all with a gold file)")
     ap.add_argument("--write-results", action="store_true", help=f"also write results/extraction/<id>.json")
     ap.add_argument("--json", help="also save the metrics as JSON to this path")
@@ -257,7 +259,14 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
 
-    gold_dir, chat_dir, prefix = (HOLDOUT_DIR / "gold", HOLDOUT_DIR / "chats", "HOLD-") if args.holdout else (GOLD_DIR, CONVERSATIONS, "HCONV-")
+    if args.holdout and args.holdout2:
+        ap.error("use --holdout or --holdout2, not both")
+    if args.holdout2:
+        gold_dir, chat_dir, prefix = HOLDOUT2_DIR / "gold", HOLDOUT2_DIR / "chats", "HOLD2-"
+    elif args.holdout:
+        gold_dir, chat_dir, prefix = HOLDOUT_DIR / "gold", HOLDOUT_DIR / "chats", "HOLD-"
+    else:
+        gold_dir, chat_dir, prefix = GOLD_DIR, CONVERSATIONS, "HCONV-"
     ids = sorted(p.stem for p in gold_dir.glob(f"{prefix}*.json"))
     if not ids:
         print(f"No gold files found in {gold_dir}.", file=sys.stderr)
@@ -293,7 +302,9 @@ def main(argv: list[str] | None = None) -> int:
     rep = evaluate(results, convs, golds)
     name = "rules_only" if args.rules_only else ("full (saved fixtures)" if args.llm == "fake" else "full")
     if args.holdout:
-        name += ", HOLD-OUT set"
+        name += ", HOLD-OUT set (not blind: used for fixing)"
+    if args.holdout2:
+        name += ", HOLD-OUT 2 set"
     print(format_report(rep, "rules_only" if args.rules_only else "full", len(ids), total,
                         per_conv if args.full and args.llm == "ollama" else None).replace("mode: rules_only", f"mode: {name}"))
     if args.full and args.llm == "fake":
