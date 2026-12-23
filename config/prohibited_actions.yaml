@@ -1,0 +1,8 @@
+# Shown on every engagement plan and to the approver. Fixed: not editable per plan.
+prohibited:
+  - "Ask for or offer OTPs, passwords, PINs, CVVs, card numbers, Aadhaar or PAN numbers"
+  - "Send money or make any payment"
+  - "Send malicious links or files"
+  - "Contact accounts that are not in the plan"
+  - "Pretend to be a real person or an official"
+  - "Get past CAPTCHAs, logins or rate limits"

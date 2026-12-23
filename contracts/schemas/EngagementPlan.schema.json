@@ -1,0 +1,163 @@
+{
+  "properties": {
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "lead_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Lead Ids",
+      "type": "array"
+    },
+    "objectives": {
+      "items": {
+        "enum": [
+          "identify_payment_identifiers",
+          "identify_associated_accounts",
+          "identify_websites_infrastructure",
+          "confirm_claimed_identity",
+          "confirm_claimed_location",
+          "document_modus_operandi"
+        ],
+        "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+    },
+    "objective_note": {
+      "default": "",
+      "title": "Objective Note",
+      "type": "string"
+    },
+    "mode_per_lead": {
+      "additionalProperties": {
+        "enum": [
+          "incoming_only",
+          "outbound_permitted"
+        ],
+        "type": "string"
+      },
+      "title": "Mode Per Lead",
+      "type": "object"
+    },
+    "max_messages_per_day": {
+      "title": "Max Messages Per Day",
+      "type": "integer"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "title": "Valid Until",
+      "type": "string"
+    },
+    "prohibited": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Prohibited",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "rejected",
+        "superseded",
+        "revoked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "submitted_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Submitted By"
+    },
+    "submitted_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Submitted At"
+    },
+    "decided_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decided By"
+    },
+    "decided_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decided At"
+    },
+    "decision_remarks": {
+      "default": "",
+      "title": "Decision Remarks",
+      "type": "string"
+    },
+    "confirmed_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Confirmed Conditions",
+      "type": "array"
+    },
+    "self_approved": {
+      "default": false,
+      "title": "Self Approved",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "plan_id",
+    "case_id",
+    "version",
+    "lead_ids",
+    "objectives",
+    "mode_per_lead",
+    "max_messages_per_day",
+    "valid_until",
+    "prohibited",
+    "status"
+  ],
+  "title": "EngagementPlan",
+  "type": "object"
+}

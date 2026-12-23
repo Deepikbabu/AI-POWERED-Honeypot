@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "Indicator": {
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message Id"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "conversation_id": {
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "whatsapp",
+        "telegram",
+        "instagram",
+        "messenger",
+        "x",
+        "ecommerce",
+        "phone_call",
+        "sms",
+        "email",
+        "other"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "suspect_account": {
+      "title": "Suspect Account",
+      "type": "string"
+    },
+    "indicators": {
+      "items": {
+        "$ref": "#/$defs/Indicator"
+      },
+      "title": "Indicators",
+      "type": "array"
+    },
+    "synthetic": {
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "platform",
+    "suspect_account"
+  ],
+  "title": "ChatRecord",
+  "type": "object"
+}

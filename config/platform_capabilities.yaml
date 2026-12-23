@@ -1,0 +1,49 @@
+# What the system may do per platform. EVERY entry is UNVERIFIED (verified: false) until the
+# connector teammate confirms it against the platform's current rules. Until then the safest
+# reading applies: when in doubt, incoming only. Never work around a platform restriction.
+#
+# outbound_allowed: true | false | conditional
+#   false        -> only "incoming_only" can be chosen
+#   conditional  -> "outbound_permitted" can be chosen, but the approver must tick that the
+#                   condition below is met for that account
+platforms:
+  telegram:
+    outbound_allowed: false
+    condition: "A bot cannot message a user first. Incoming only, unless the user has started the bot."
+    verified: false
+  messenger:
+    outbound_allowed: false
+    condition: "Replies are allowed only inside the platform's messaging window after the user writes first. Incoming only."
+    verified: false
+  instagram:
+    outbound_allowed: false
+    condition: "Replies are allowed only inside the platform's messaging window after the user writes first. Incoming only."
+    verified: false
+  whatsapp:
+    outbound_allowed: conditional
+    condition: "Business-initiated messages need an approved message template and the user's opt-in."
+    verified: false
+  x:
+    outbound_allowed: conditional
+    condition: "Depends on the recipient's direct-message settings and the API access level."
+    verified: false
+  ecommerce:
+    outbound_allowed: conditional
+    condition: "Only through the site's own chat or enquiry form, and only if the site has one."
+    verified: false
+  phone_call:
+    outbound_allowed: false
+    condition: "Not supported by the system. Manual handling only."
+    verified: false
+  sms:
+    outbound_allowed: false
+    condition: "Not supported by the system. Manual handling only."
+    verified: false
+  email:
+    outbound_allowed: false
+    condition: "Not supported by the system. Manual handling only."
+    verified: false
+  other:
+    outbound_allowed: false
+    condition: "Not supported by the system. Manual handling only."
+    verified: false

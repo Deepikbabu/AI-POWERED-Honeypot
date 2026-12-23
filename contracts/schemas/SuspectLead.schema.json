@@ -1,0 +1,125 @@
+{
+  "properties": {
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "platform": {
+      "enum": [
+        "whatsapp",
+        "telegram",
+        "instagram",
+        "messenger",
+        "x",
+        "ecommerce",
+        "phone_call",
+        "sms",
+        "email",
+        "other"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "identifier_type": {
+      "enum": [
+        "phone",
+        "username",
+        "profile_url",
+        "messaging_id",
+        "website_url",
+        "upi",
+        "email",
+        "bank_account",
+        "crypto_wallet",
+        "other"
+      ],
+      "title": "Identifier Type",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "string"
+    },
+    "normalized_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Normalized Value"
+    },
+    "validation": {
+      "default": "unchecked",
+      "enum": [
+        "valid",
+        "invalid",
+        "unchecked"
+      ],
+      "title": "Validation",
+      "type": "string"
+    },
+    "validation_note": {
+      "default": "",
+      "title": "Validation Note",
+      "type": "string"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "complaint",
+        "officer",
+        "intelligence"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "created_by": {
+      "title": "Created By",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "removed": {
+      "default": false,
+      "title": "Removed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "lead_id",
+    "case_id",
+    "platform",
+    "identifier_type",
+    "value",
+    "source",
+    "created_by",
+    "created_at"
+  ],
+  "title": "SuspectLead",
+  "type": "object"
+}

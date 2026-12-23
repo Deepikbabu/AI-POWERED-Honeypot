@@ -1,0 +1,31 @@
+# Domains that are never matched (too common to mean anything). One per line, lower case.
+# The registrable domain is compared, so mail.google.com is covered by google.com.
+# --- big sites
+amazon.in
+amazon.com
+flipkart.com
+google.com
+youtube.com
+facebook.com
+instagram.com
+whatsapp.com
+telegram.org
+t.me
+x.com
+twitter.com
+linkedin.com
+wikipedia.org
+gov.in
+nic.in
+npci.org.in
+# --- URL shorteners (a short link says nothing about who made it)
+bit.ly
+tinyurl.com
+t.co
+goo.gl
+is.gd
+cutt.ly
+rb.gy
+ow.ly
+shorturl.at
+wa.me

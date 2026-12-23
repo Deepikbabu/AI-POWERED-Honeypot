@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "match_id": {
+      "title": "Match Id",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "accepted",
+        "dismissed"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "decided_by": {
+      "title": "Decided By",
+      "type": "string"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "case_id",
+    "match_id",
+    "decision",
+    "decided_by",
+    "decided_at"
+  ],
+  "title": "IntakeDecision",
+  "type": "object"
+}

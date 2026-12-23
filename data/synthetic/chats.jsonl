@@ -1,0 +1,2 @@
+{"conversation_id": "CONV-S1-TG-001", "platform": "telegram", "case_id": "CASE-2026-000142", "suspect_account": "@syn_apex_work94", "indicators": [{"type": "upi", "value": "synvijay758@ybl", "message_id": "CONV-S1-TG-001-M007"}], "synthetic": true}
+{"conversation_id": "CONV-S5-WEB-001", "platform": "ecommerce", "case_id": "CASE-2026-000150", "suspect_account": "seller-syn-0150", "indicators": [{"type": "url", "value": "https://syn-shopzone.example/contact", "message_id": "CONV-S5-WEB-001-M002"}], "synthetic": true}

@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "officer_id": {
+      "title": "Officer Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "rank": {
+      "title": "Rank",
+      "type": "string"
+    },
+    "police_station": {
+      "title": "Police Station",
+      "type": "string"
+    },
+    "district": {
+      "title": "District",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "investigator",
+        "supervisor",
+        "admin"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "required": [
+    "officer_id",
+    "name",
+    "rank",
+    "police_station",
+    "district",
+    "role"
+  ],
+  "title": "Officer",
+  "type": "object"
+}

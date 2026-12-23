@@ -1,0 +1,7 @@
+[
+  {"officer_id": "OFF-INV-01", "name": "Test Investigator One", "rank": "Sub-Inspector", "police_station": "Synthetic Cyber Crime PS", "district": "Coimbatore", "role": "investigator"},
+  {"officer_id": "OFF-INV-02", "name": "Test Investigator Two", "rank": "Sub-Inspector", "police_station": "Synthetic Cyber Crime PS", "district": "Madurai", "role": "investigator"},
+  {"officer_id": "OFF-SUP-01", "name": "Test Inspector One", "rank": "Inspector", "police_station": "Synthetic Cyber Crime PS", "district": "Coimbatore", "role": "supervisor"},
+  {"officer_id": "OFF-SUP-02", "name": "Test Inspector Two", "rank": "Inspector", "police_station": "Synthetic Cyber Crime PS", "district": "Madurai", "role": "supervisor"},
+  {"officer_id": "OFF-ADM-01", "name": "Test Admin", "rank": "Administrator", "police_station": "Synthetic Cyber Crime PS", "district": "Chennai", "role": "admin"}
+]

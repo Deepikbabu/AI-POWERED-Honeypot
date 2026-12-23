@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "Indicator": {
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message Id"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "complaint_id": {
+      "title": "Complaint Id",
+      "type": "string"
+    },
+    "district": {
+      "title": "District",
+      "type": "string"
+    },
+    "complaint_date": {
+      "format": "date",
+      "title": "Complaint Date",
+      "type": "string"
+    },
+    "fraud_category": {
+      "enum": [
+        "task_part_time_job",
+        "trading_investment",
+        "fake_job",
+        "customer_care_kyc",
+        "loan_app",
+        "fake_ecommerce",
+        "sextortion",
+        "digital_arrest",
+        "other"
+      ],
+      "title": "Fraud Category",
+      "type": "string"
+    },
+    "amount_inr": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Amount Inr"
+    },
+    "reported_identifiers": {
+      "items": {
+        "$ref": "#/$defs/Indicator"
+      },
+      "title": "Reported Identifiers",
+      "type": "array"
+    },
+    "victim_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Victim Name"
+    },
+    "victim_phone": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Victim Phone"
+    },
+    "background": {
+      "default": "",
+      "title": "Background",
+      "type": "string"
+    },
+    "synthetic": {
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "complaint_id",
+    "district",
+    "complaint_date",
+    "fraud_category"
+  ],
+  "title": "ComplaintRecord",
+  "type": "object"
+}

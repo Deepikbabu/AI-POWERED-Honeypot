@@ -1,0 +1,6 @@
+# Tamil Nadu districts (dropdown for the case form).
+districts: [Ariyalur, Chengalpattu, Chennai, Coimbatore, Cuddalore, Dharmapuri, Dindigul, Erode,
+  Kallakurichi, Kancheepuram, Kanniyakumari, Karur, Krishnagiri, Madurai, Mayiladuthurai,
+  Nagapattinam, Namakkal, Nilgiris, Perambalur, Pudukkottai, Ramanathapuram, Ranipet, Salem,
+  Sivagangai, Tenkasi, Thanjavur, Theni, Thiruvallur, Thiruvarur, Thoothukudi, Tiruchirappalli,
+  Tirunelveli, Tirupathur, Tiruppur, Tiruvannamalai, Vellore, Villupuram, Virudhunagar]

@@ -1,0 +1,49 @@
+{
+  "properties": {
+    "ref_type": {
+      "enum": [
+        "complaint",
+        "case",
+        "intelligence",
+        "other"
+      ],
+      "title": "Ref Type",
+      "type": "string"
+    },
+    "ref_id": {
+      "title": "Ref Id",
+      "type": "string"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    },
+    "added_by": {
+      "title": "Added By",
+      "type": "string"
+    },
+    "added_at": {
+      "format": "date-time",
+      "title": "Added At",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "officer",
+        "intake_match"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ref_type",
+    "ref_id",
+    "added_by",
+    "added_at",
+    "source"
+  ],
+  "title": "RelatedRef",
+  "type": "object"
+}

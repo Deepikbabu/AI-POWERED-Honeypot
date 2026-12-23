@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "RelatedRef": {
+      "properties": {
+        "ref_type": {
+          "enum": [
+            "complaint",
+            "case",
+            "intelligence",
+            "other"
+          ],
+          "title": "Ref Type",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "added_by": {
+          "title": "Added By",
+          "type": "string"
+        },
+        "added_at": {
+          "format": "date-time",
+          "title": "Added At",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "officer",
+            "intake_match"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id",
+        "added_by",
+        "added_at",
+        "source"
+      ],
+      "title": "RelatedRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "isr_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Isr No"
+    },
+    "case_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Ref"
+    },
+    "ncrp_ack_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ncrp Ack No"
+    },
+    "fir_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fir No"
+    },
+    "complaint_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Complaint Date"
+    },
+    "district": {
+      "title": "District",
+      "type": "string"
+    },
+    "police_station": {
+      "title": "Police Station",
+      "type": "string"
+    },
+    "fraud_category": {
+      "enum": [
+        "task_part_time_job",
+        "trading_investment",
+        "fake_job",
+        "customer_care_kyc",
+        "loan_app",
+        "fake_ecommerce",
+        "sextortion",
+        "digital_arrest",
+        "other"
+      ],
+      "title": "Fraud Category",
+      "type": "string"
+    },
+    "background": {
+      "default": "",
+      "title": "Background",
+      "type": "string"
+    },
+    "related_refs": {
+      "items": {
+        "$ref": "#/$defs/RelatedRef"
+      },
+      "title": "Related Refs",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "leads_entered",
+        "pending_approval",
+        "approved",
+        "active",
+        "paused",
+        "closed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "created_by": {
+      "title": "Created By",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_by": {
+      "title": "Updated By",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "version",
+    "district",
+    "police_station",
+    "fraud_category",
+    "status",
+    "created_by",
+    "created_at",
+    "updated_by",
+    "updated_at"
+  ],
+  "title": "CaseRecord",
+  "type": "object"
+}
